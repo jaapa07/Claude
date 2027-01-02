@@ -189,6 +189,15 @@ func _sai(x: float, falta_ar: bool) -> void:
 	_mostra(false); dentro = false; Game.cam.dist = _antes.cam.dist; Game.cam.altura = _antes.cam.altura; _p = Vector2.ZERO; _v = Vector2.ZERO; Game.missoes.mergulho = null; j.set_physics_process(true); j.aparece(fim, lado); j.corpo.base("loco", 0.15); j.estado = PlayerController.CENA if Game.cena else PlayerController.LIVRE; Sound.toca("pouso"); Game.hud.tira_dica(); saiu.emit(lado)
 	if falta_ar and Game.hud.voz: Game.hud.voz.ja("tinta", "A areia devolveu você. Respira, e vamos de novo.")
 
+## Saiu sem ver o achado da história: a areia o entrega na boca. Diz se havia um.
+func acha_sozinho() -> bool:
+	for c in coisas:
+		if c.vale and c.que == "achado":
+			c.vale = false
+			if is_instance_valid(c.no): c.no.queue_free()
+			Sound.toca("premio"); Game.combate.fx.clarao(Game.jogador.centro(), 2.0, 0.5, 1.0, 1.2); pegou.emit(-1); return true
+	return false
+
 # ---------------------------------------------------------------- para o robô e para a ajuda: para onde nadar agora
 var quer_sair := 1.0                            # qual boca (-1 ou 1) a história quer
 func rumo() -> Vector2:

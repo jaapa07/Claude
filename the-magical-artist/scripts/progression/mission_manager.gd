@@ -448,7 +448,7 @@ func _lacuna(p: Dictionary) -> void:
 	alvo_x = INF; if p.has("voz"): Game.hud.voz.ja(p.voz[0], p.voz[1])
 	await _pinta_lacuna(g)
 
-## Atravessar um braço do mar de baixo. {id, itens (SandDive.enche), sai: 1 ou -1 (a boca que vale), conchas: quantas a história pede, falas: {"entra": .., "1": .., "falta": ..}}
+## Atravessar um braço do mar de baixo. {id, itens (SandDive.enche), sai: 1 ou -1 (a boca que vale), conchas: quantas a história comenta (não prende), falas: {"entra": .., "1": .., "falta": ..}}
 func _mergulho(p: Dictionary) -> void:
 	var c: SandDive = _lacunas()[p.id]; var j := Game.jogador; var lado: float = p.get("sai", 1.0); c.enche(p.get("itens", [])); c.quer_sair = lado; if lado > 0.0 and _muro < c.b + 5.0: _muro = c.b + 5.0; _limites()
 	var disse := {}; var falas: Dictionary = p.get("falas", {})
@@ -457,9 +457,10 @@ func _mergulho(p: Dictionary) -> void:
 	while is_inside_tree():
 		alvo_x = c.bocas()[0 if lado > 0.0 else 1]; while is_inside_tree() and not c.dentro: await get_tree().physics_frame
 		alvo_x = INF; if falas.has("entra") and not disse.has("entra"): disse.entra = true; Game.hud.voz.ja(falas.entra[0], falas.entra[1])
-		var s: float = await c.saiu; if s == lado and c.conchas >= precisa: break
-		if s == lado: if falas.has("falta"): Game.hud.voz.ja(falas.falta[0], falas.falta[1])
-		if s == lado: lado = -lado; c.quer_sair = lado; lado = -lado                       # volta por onde veio, para buscar o que falta
+		var s: float = await c.saiu; if s != lado: continue
+		if c.acha_sozinho(): await get_tree().create_timer(1.2, false).timeout              # o achado da história vem junto: ninguém fica preso por não ter visto
+		elif c.conchas < precisa and falas.has("falta"): Game.hud.voz.ja(falas.falta[0], falas.falta[1])
+		break                                                                              # chegou do outro lado: a história segue, com ou sem conchas
 	c.pegou.disconnect(conta); alvo_x = INF
 	for q: Array in p.get("leva", []): _muda_gente([q[0], j.global_position.x - lado * float(q[1]), q[2], lado])
 

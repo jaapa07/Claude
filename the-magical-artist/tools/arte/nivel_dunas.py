@@ -37,7 +37,7 @@ def dunas():
     for n, x, z, yw, e in (('rocha_a', -13., -4.6, 20, .9), ('rocha_c', 12.2, -4.6, 0, 1.1), ('vaso', 21.8, -3.4, 0, 1.1), ('rolos', 57.4, -3.4, 10, 1.), ('barril', 59.6, -3.6, 0, 1.), ('caixote', 64.0, -3.7, 14, 1.), ('vaso', 80.6, -3.5, 0, 1.2), ('lanterna_pedra', 115.0, -3.4, 0, 1.15), ('barril', 131.8, -3.7, 0, 1.), ('caixote', 127.4, -4.0, 18, .95), ('rolos', 137.0, -3.6, -8, 1.), ('rocha_a', 146.4, -4.6, 60, .9), ('rocha_c', 184.0, -3.8, 30, 1.2), ('rocha_a', 224.0, -5.6, 0, 1.1)): P(n, x, z, yw, e)
     for k, x in (('inicio', -6.), ('dylan', 18.6), ('vila', 72.), ('duelo', 167.), ('ferroes', 212.)): f.marcos[k] = [x, X(x), 0, 0]
     # as paredes: por cima não se passa
-    for x, w in ((41.0, 7.), (97.6, 5.), (193.4, 3.4)): f.caixa(x, X(x) + 3.4, 0, w, 7.4, 6.4)
+    for x, w in ((41.0, 11.), (97.9, 14.4), (193.6, 7.2)): f.caixa(x, X(x) + 3.4, 0, w, 7.4, 6.4)
     f.mascaras = lambda x, z: (0 * x + .5, 0 * x, 0 * x); fora = lambda x, z: abs(z) > 2.7 and not any(c['a'] - 14 < x < c['b'] + 14 and z > 2 for c in CANAIS)
     f.semeia(-16, FIM, [(-7.5, -2.8), (2.8, 5.)], .13, [5, 11, 11], ['seco', 'seco', 'moita'], (.35, .75), fora)
     Z = lambda nome, a, b, **k: dict(dict(nome=nome, x=[a, b], fundo='bg_deserto', nevoa=[.98, .88, .72, .74], sombra=[.40, .42, .80], sol=[1., .955, .86], alcance=[-15, -58], bruma=.42, copas=0., cam=[12.6, 5.4, 2.55], vale=[-4., 6.]), **k)
