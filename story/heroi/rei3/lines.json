@@ -107,16 +107,16 @@
   },
   {
    "voice": "narradora",
-   "text": "Naquela noite, ele levou um presente para o rei. O machado do Leif.",
+   "text": "Naquela noite, ele foi até o rei. Levando o machado do Leif.",
    "key": {
     "rei": "yellow",
     "machado": "yellow"
    },
    "must": [
-    "presente",
+    "levando",
     "machado"
    ],
-   "say": "Naquela noite, ele levou um presente para o rei. O machado do Leif."
+   "say": "Naquela noite, ele foi até o rei. Levando o machado do Leif."
   },
   {
    "voice": "corvo",
@@ -145,7 +145,7 @@
   },
   {
    "voice": "leif",
-   "text": "É verdade, vô. Ela não é inimiga. Ela é sua neta.",
+   "text": "É verdade. Ela não é inimiga. Ela é sua neta.",
    "key": {
     "neta": "yellow"
    },
@@ -153,7 +153,7 @@
     "verdade",
     "inimiga"
    ],
-   "say": "É verdade, vô. Ela não é inimiga. Ela é sua neta."
+   "say": "É verdade. Ela não é inimiga. Ela é sua neta."
   },
   {
    "voice": "narradora",
@@ -194,7 +194,7 @@
   },
   {
    "voice": "narradora",
-   "text": "O rei tremeu. Ele queria acreditar. Mas o Corvo falou mais baixo.",
+   "text": "O rei tremeu. Ele queria acreditar. Mas aí, o Corvo falou mais baixo.",
    "key": {
     "acreditar": "yellow",
     "baixo": "red"
@@ -203,7 +203,7 @@
     "queria",
     "acreditar"
    ],
-   "say": "O rei tremeu. Ele queria acreditar. Mas o Corvo falou mais baixo."
+   "say": "O rei tremeu. Ele queria acreditar. Mas aí, o Corvo falou mais baixo."
   },
   {
    "voice": "corvo",
@@ -219,7 +219,7 @@
   },
   {
    "voice": "narradora",
-   "text": "A lei do gelo era clara. Quem ajuda o inimigo vai para o exílio.",
+   "text": "A lei do reino era clara. Quem ajuda o inimigo vai para o exílio.",
    "key": {
     "exílio": "yellow"
    },
@@ -227,7 +227,7 @@
     "inimigo",
     "exílio"
    ],
-   "say": "A lei do gelo era clara. Quem ajuda o inimigo vai para o exílio."
+   "say": "A lei do reino era clara. Quem ajuda o inimigo vai para o exílio."
   },
   {
    "voice": "leif",

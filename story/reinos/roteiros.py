@@ -69,16 +69,16 @@ corvo|Majestade, os celtas vão _atacar_!
 corvo|Majestade, os nórdicos vão _atacar_!
 narradora|Ele só trocava o *chapéu*.|.7
 narradora|Há doze anos, o Corvo vendia raiva para os dois *lados*. E a guerra pagava _bem_.
-narradora|Naquela noite, ele levou um presente para o *rei*. O *machado* do Leif.
+narradora|Naquela noite, ele foi até o *rei*. Levando o *machado* do Leif.
 corvo|Achei embaixo da ponte. O seu neto tem uma amiga _celta_.|.7
 torvald|Isso é *mentira*!
-leif|É verdade, vô. Ela não é inimiga. Ela é sua *neta*.
+leif|É verdade. Ela não é inimiga. Ela é sua *neta*.
 narradora|O salão inteiro parou de _mastigar_.|.9
 olaf|Ele disse que ela é *neta*?
 leif|Olha o medalhão! A minha mãe teve *dois* bebês!
-narradora|O rei tremeu. Ele queria *acreditar*. Mas o Corvo falou mais _baixo_.
+narradora|O rei tremeu. Ele queria *acreditar*. Mas aí, o Corvo falou mais _baixo_.
 corvo|Foram os celtas que levaram a sua filha, majestade. Agora querem levar o _neto_.
-narradora|A lei do gelo era clara. Quem ajuda o inimigo vai para o *exílio*.
+narradora|A lei do reino era clara. Quem ajuda o inimigo vai para o *exílio*.
 leif|Vô? O senhor me ensinou a *nadar*. Lembra?|.7
 torvald|Tirem ele da minha _frente_.
 narradora|Um rei não pode chorar. Então, ele virou de *costas*.|1.1
