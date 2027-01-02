@@ -35,7 +35,7 @@ leif|Não roubei. Estava comigo quando eu *nasci*.
 narradora|A Nia ficou branca. E puxou do pescoço a *outra metade*.|1.2
 narradora|As duas encaixaram. E, pela primeira vez em doze anos, parou de *nevar*.|.9'''
 E[2]='''
-narradora|Dois inimigos. Um medalhão. E um lobo que acabou de fazer xixi na _ponte_.
+narradora|Dois inimigos. Um medalhão. E um lobo que acabou de fazer pipi na _ponte_.
 nia|Se alguém perguntar, eu _acabei_ com você.
 leif|E se alguém perguntar, eu *corri*. Vão acreditar.
 narradora|Combinaram de se ver de novo. À noite. Embaixo da *ponte*.
