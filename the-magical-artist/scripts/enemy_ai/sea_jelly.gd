@@ -61,7 +61,7 @@ func _ia(dt: float) -> void:
 		"tonta": vel.y = lerpf(vel.y, -0.35, dt * 3.0); if t > 1.5: muda("espera")
 
 func _descarrega() -> void:
-	var fx := Game.combate.fx; var c := centro(); Sound.toca("estalo", 0.0, 0.8); fx.clarao(c, CHOQUE * 2.0, 0.22, 1.3, 1.6); Game.cam.treme(0.25)
+	var fx := Game.combate.fx; var c := centro(); Sound.toca("estoura", -2.0, 1.25); fx.clarao(c, CHOQUE * 2.0, 0.22, 1.3, 1.6); Game.cam.treme(0.25)
 	for k in 9: var g := TAU * k / 9.0; fx.respingo(c + Vector3(cos(g), sin(g), 0.1) * CHOQUE * 0.55, Vector3(cos(g), sin(g), 0), 4.5, 5, [Color("f3d8ff"), Color("b43cff")], 0.10, 0.35, 0.2)
 	if lugar and Game.jogador.centro().distance_to(c) < CHOQUE + 0.15: lugar.fere(ficha.dano, c)
 
