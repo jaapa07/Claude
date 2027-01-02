@@ -46,7 +46,7 @@ func _segura(a: String) -> Resource:
 
 ## Os materiais simples das cenas: cada combinação é um efeito diferente para o aparelho.
 ## SO_EM: os que só um punhado de capítulos usa (tools/testes/estreias.gd mostra os que ficaram de fora). A onda do capítulo 11 travou quase meio segundo no iPhone por causa de um destes.
-const SO_EM := {"btz": [11, 12, 18, 23], "ta": [11, 13], "x": [17], "bl": [18], "btna": [19, 20, 21, 22, 23, 24, 25, 26, 27], "btl": [19, 21, 24, 26], "ble": [21], "tz": [26], "bt": [26]}
+const SO_EM := {"btz": [11, 12, 18, 23], "ta": [11, 13, 16], "x": [17], "bl": [18], "btna": [19, 20, 21, 22, 23, 24, 25, 26, 27], "btl": [19, 21, 24, 26], "ble": [21], "tz": [26], "bt": [26]}
 static func _simples(capitulo := 0) -> Dictionary:
 	var l := {}
 	for k: String in ["c", "", "cb", "b", "ct", "t", "ctz", "cn", "n", "nb", "tp", "cs"] + SO_EM.keys().filter(func(q: String) -> bool: return capitulo == 0 or capitulo in SO_EM[q]):                                             # c: cor nos vértices; b: some de costas; t: deixa ver através; z: na frente de tudo; n: sem névoa; p: brilho que olha para a câmera; s: cor da pintura; a: brilho parado; x: recortado; l: recebe luz; e: aceso por dentro
@@ -118,7 +118,7 @@ func _prepara(capitulo: int) -> void:
 	var l := {}; var cl := CanvasLayer.new(); v.add_child(cl)                     # chave -> o que fazer
 	for a: String in _nomes(SOMBREADORES, ".gdshader"):
 		var n := a.get_file().get_basename()
-		if int(DESDE.get(n, 1)) > capitulo or n in ["pos_final", "pos_fundo"]: continue
+		if int(DESDE.get(n, 1)) > capitulo or n in ["pos_final", "pos_fundo"] or n == "rascunho" and not usa.has("rascunho"): continue
 		l[a] = _efeito.bind(cl, a)
 	if rubro: for a: String in _nomes("res://assets/creatures/raiva/", ".gdshader"): l[a] = _efeito.bind(cl, a)
 	if Chapters.fase(capitulo) in ["deserto", "dunas", "navio", "biblioteca", "mar"]:
@@ -184,6 +184,7 @@ func _prepara(capitulo: int) -> void:
 	for k: String in InkWeapon.TIPOS: if (k == "pincel") == (Game.quem != "heroi") and (k != "escudo2" or capitulo < MUNDO_3 or usa.has("defensor")): l["arma " + k] = _modelo.bind(InkWeapon.TIPOS[k].glb, InkWeapon.TIPOS[k].tex)
 	for a: String in _nomes("res://assets/creatures/", ".glb"): if usa.has(a.get_file().get_basename()): l[a] = _modelo.bind(a, a.replace(".glb", "_cor.png"))
 	for a: String in _nomes("res://assets/creatures/", "_sombra.glb"): if usa.has(a.get_file().trim_suffix("_sombra.glb")): l[a] = _segura.bind(a)
+	if usa.has("rascunho"): l["res://assets/story/rascunhos.png"] = _pintura.bind(cl, "res://assets/story/rascunhos.png")
 	if usa.has("marionete"): l["res://assets/creatures/palco_cor.png"] = _pintura.bind(cl, "res://assets/creatures/palco_cor.png")
 	var novas: Array = PAGINAS_DO_DESERTO.keys().filter(func(p: String) -> bool: return usa.has(p) and (capitulo >= int(PAGINAS_DO_DESERTO[p]) or p in Game.dados.paginas))
 	if not novas.is_empty(): for a: String in [BookBody.ATLAS_2, PageCard.NIVEIS_2]: l[a] = _pintura.bind(cl, a)

@@ -54,6 +54,10 @@ def fonte():
     """A bacia de pedra com a bica de bambu."""
     p = Peca(); p.tub('ruina', [(0, 0, 0), (0, .5, 0), (0, .62, 0)], [.62, .66, .58], 12, frente=(1, 0, 0)); p.bola('papiro_azul', (0, .62, 0), (.48, .03, .48), 14, 4, traco=.3); p.tub('tatame', [(-1.0, 0, -.2), (-1.0, 1.35, -.2)], .07, 7); p.tub('tatame', [(-1.05, 1.2, -.2), (-.15, .95, -.02)], .055, 7); p.tub('janela', [(-.13, .93, -.02), (-.05, .64, 0)], .022, 5, False, traco=.2); [p.bola('pedra', (x, .10, z), (.32, .2, .26), 8, 5) for x, z in ((.85, .3), (.6, .75), (-.5, .75), (-.95, .5))]; return p
 
+def bacia():
+    """A bacia baixa com água, no suporte de madeira: gira e devolve a luz do sol (capítulo 16)."""
+    p = Peca(); [B(p, 'madeira', (.34 * np.cos(a), .22, .34 * np.sin(a)), (.09, .46, .09)) for a in (.6, 2.1, 3.7, 5.3)]; p.tub('madeira', [(0, .42, 0), (0, .50, 0)], [.44, .44], 12, frente=(1, 0, 0)); p.tub('ruina', [(0, .50, 0), (0, .62, 0), (0, .74, 0), (0, .76, 0)], [.34, .50, .56, .50], 14, frente=(1, 0, 0)); p.bola('papiro_azul', (0, .745, 0), (.49, .02, .49), 14, 4, traco=.3); return p
+
 # ================================================================ por dentro
 def cs_at_entrada():
     """A entrada: degrau, sandálias, guarda-chuvas, o cabide com os aventais. 10 m."""
@@ -92,5 +96,5 @@ def cs_at_mestre():
     andon(p, 2.45, -2.4, 1.25); andon(p, -7.2, -2.9, 1.1); [p.lanterna((x, 3.3, -2.0), .24, .7) for x in (-5.4, 5.6)]; return p
 def biombo_solto(): p = Peca(); biombo(p, 0, 0, 4, .9, 1.9, 'onda', 'papel'); return p
 
-PECAS = ['fachada', 'ala', 'fonte', 'biombo_solto', 'cs_at_entrada', 'cs_at_portas', 'cs_at_portas_b', 'cs_at_aula', 'cs_at_varal', 'cs_at_varal_b', 'cs_at_varanda', 'cs_at_corredor', 'cs_at_mestre']
+PECAS = ['fachada', 'ala', 'fonte', 'bacia', 'biombo_solto', 'cs_at_entrada', 'cs_at_portas', 'cs_at_portas_b', 'cs_at_aula', 'cs_at_varal', 'cs_at_varal_b', 'cs_at_varanda', 'cs_at_corredor', 'cs_at_mestre']
 if __name__ == '__main__': faz(globals(), PECAS, 'at_', sys.argv[1:])

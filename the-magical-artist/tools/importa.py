@@ -2,7 +2,7 @@
 Rode depois da primeira importação e importe de novo.   uso: python3 tools/importa.py"""
 import glob, os, re
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-SEM_PERDA = ('letras.png', 'tinta.png', 'selo.png')
+SEM_PERDA = ('letras.png', 'tinta.png', 'selo.png', 'rascunhos.png')
 SO_2D = ('assets/ui/', 'assets/story/')
 for a in glob.glob(R + '/assets/**/*.png.import', recursive=True) + glob.glob(R + '/assets/**/*.webp.import', recursive=True) + glob.glob(R + '/assets/**/*.jpg.import', recursive=True):
     s = o = open(a).read(); r = os.path.relpath(a, R)

@@ -72,6 +72,8 @@ As lacunas da fase que não aparecem em nenhum passo são opcionais: perto de um
 
 **Ritmo.** Entre uma coisa e outra para as mãos fazerem (bater, quebrar, pular, pintar, pegar) não passe de 20 segundos. O robô mede: `--ritmo` joga no passo de uma pessoa e lista os maiores intervalos.
 
+**Pedidos.** O que alguém pede no caminho, e ele só faz se quiser. Ficam na lista `pedidos` do capítulo, fora das missões (o número da missão no jogo salvo não muda): `{id, x, de, ate, raio, convite, objetivo, chama: [quem, texto], passos: [passos de missão], premio: {vida, tinta, gotas, pena}, depois: [quem, texto]}`. O convite só aparece enquanto a história espera num passo `ir` ou `apanha`, a partir da missão `de`, e sempre em "Continuar explorando". O que foi feito fica em `pedidos` no jogo salvo (`scripts/progression/requests.gd`).
+
 ## Passos de cena
 
 | Passo | Campos |
@@ -209,6 +211,15 @@ godot --headless --path . --fixed-fps 60 -- --robo
 | `--desvia` | anda para o lado errado, passa do ponto e recusa o que é opcional |
 | `--estreias` | escreve cada arquivo e cada efeito que aparece pela primeira vez no meio do jogo; `[pronto]` é o que já tinha sido preparado |
 | `--criterios --missao=8` | não joga a história: mede os critérios da seção 18 do GDD (página pelo livro e por atalho, duração de cada invocação, onça achando o alvo, escudo, resposta do Sakray com três invocações, peso da luta cheia). Com tela e `--fotos=pasta`, fotografa a página virando volume |
+
+**Teste padrão de um capítulo.** Nesta ordem, sempre com `--toque` para ser a tela do celular. Tudo tem de acabar com "travado 0", sem `DEFEITO` e sem `SCRIPT ERROR`:
+
+1. `--robo --toque --capitulo=N` (o caminho certo) e o mesmo com `--dedos`;
+2. `--rumo`: leia o que a tela diz em cada espera. Se em alguma parada não houver objetivo, convite ou seta, alguém vai ficar perdido ali;
+3. `--desvia`: quem anda para o lado errado e recusa tudo ainda chega ao fim;
+4. `--cai`, `--continua` e `--maluco`: cair, voltar do jogo salvo e apertar tudo;
+5. `--estreias`: o que estreia no meio do jogo sem `[pronto]` pode dar uma travada no celular;
+6. `python3 tools/testes/confere_dados.py`.
 
 Fotos de um momento exato (precisa de tela; em servidor, use `xvfb-run`):
 

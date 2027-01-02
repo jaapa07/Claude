@@ -82,7 +82,7 @@ Depois, nesta ordem:
 - Todo texto com {papel}, nunca com o nome escrito.
 
 ## 5. Celular e jogo salvo
-- **Peso.** Os cenários são os mesmos e nenhuma pintura grande entra. Meta por capítulo: no máximo 2 MB a mais de textura, medido com `tools/testes/texturas.gd` antes e depois. O alvo de 220 MB ainda **não** é cumprido por todo o mundo 2 (o 16 dava 365 no aparelho de teste, antes do modo leve da página): o bloco de cada capítulo começa por essa medida. A exceção é a Arraia, com até 4 MB.
+- **Peso.** Os cenários são os mesmos e nenhuma pintura grande entra. Meta por capítulo: no máximo 2 MB a mais de textura, medido com `tools/testes/texturas.gd` antes e depois. O alvo de 220 MB ainda **não** é cumprido por todo o mundo 2 (no aparelho de teste, sem o modo leve da página, o 16 desceu de 363 para 210; os outros ficam entre 283 e 342): o bloco de cada capítulo começa por essa medida. A exceção é a Arraia, com até 4 MB.
 - **Travadas.** Toda missão nova passa por `--estreias`, que mostra o que aparece pela primeira vez no meio do jogo, e entra no preparo.
 - **Jogo salvo.** O jogo guarda **o número** da missão em que se parou. Por isso nenhuma missão entra no meio da lista. Há dois jeitos seguros:
   1. **Passos novos dentro de uma missão que já existe.** O número não muda. É o caso das lutas.

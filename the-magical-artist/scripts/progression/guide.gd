@@ -21,6 +21,7 @@ const COMO := {
 	"drawn_pair": "Sozinho não dá: pinte quem falta e puxe o outro lado.",
 	"fog_eyes": "Olhos fechados, ande. Olhos abertos, não se mexa.",
 	"statues": "Com a música, ande. No silêncio, não se mexa.",
+	"light_bowls": "Chegue perto de uma bacia e vire. A luz pula de uma para a outra.",
 	"tiptoe": "Ele puxa o ar: ande. Ele solta: pare."}
 var t := 0.0                                    # há quanto tempo ele não avança
 var vezes := 0
