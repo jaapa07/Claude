@@ -141,6 +141,7 @@ func invoca(pagina: String, onde: Variant = null, custo := -1.0) -> bool:
 	if not is_inside_tree(): return false
 	d.vira_volume(); _chamando.erase(pagina); var s: SummonAI = load(IA[f.tipo]).new(); s.pagina = pagina; s.ficha = f; s.position = p; add_child(s); veste(pagina, s.mats); ativos.append(s); s.acabou.connect(_saiu)
 	Game.combate.fx.clarao(p + Vector3(0, f.desenho * 0.5, 0.3), f.desenho * 1.7, 0.3, 1.1, 1.2); Game.combate.fx.respingo(p + Vector3(0, 0.4, 0), Vector3.UP, 5.0, 22, InkFx.AZUL, 0.16, 0.8); Game.combate.fx.onda(p, 1.4 + f.desenho * 0.6); Sound.toca("invoca"); if pagina != "copia" and ativa("copia"): _dobra(pagina, f, p, l)
+	if pagina == "lobo" and Game.dados.get("matilha", false): _matilha(f, p, l)
 	invocou.emit(pagina); mudou.emit()
 	await _espera(0.2)
 	if is_inside_tree() and _chamando.is_empty() and not (j.especial and is_instance_valid(j.especial)) and not Game.cena: c.alvo_livro = 0.0; c.livro.alvo_luz = 0.0; if c.mix.cima.nome == "invocar": c.solta_gesto()
@@ -156,6 +157,15 @@ func _dobra(pagina: String, f: SummonData, p: Vector3, l: float) -> void:
 	if not Game.nivel.buraco_em(q.x).is_empty(): q.x = p.x
 	q.y = Game.nivel.altura(q.x); var s: SummonAI = load(IA[f.tipo]).new(); s.pagina = pagina; s.ficha = g; s.duplo = true; s.position = q; add_child(s); s.cores(COPIA); ativos.append(s); s.acabou.connect(_saiu)
 	Game.combate.fx.clarao(q + Vector3(0, f.desenho * 0.5, 0.3), f.desenho * 1.6, 0.35, 1.0, 1.2); Game.combate.fx.respingo(q + Vector3(0, 0.5, 0), Vector3.UP, 5.0, 20, [Color("4a1a8c"), Color("ffd873")], 0.15, 0.8); Sound.toca("copia", -2.0)
+
+## A Matilha (capítulo 28): o Lobo nunca caçou sozinho. Mais dois, menores, saem da mesma página e vão embora junto com ele.
+func _matilha(f: SummonData, p: Vector3, l: float) -> void:
+	for k in 2:
+		await _espera(0.22); if not is_inside_tree() or ativa("lobo") == null: return
+		var g: SummonData = f.duplicate(); g.dano *= 0.45; g.escala *= 0.80 - 0.08 * k; var j := Game.jogador; var q := p + Vector3(-l * (1.4 + 1.2 * k), 0, 0.75 if k == 0 else -1.0); if j.limite.x > -1e8: q.x = clampf(q.x, j.limite.x + 0.6, j.limite.y - 0.6)
+		if not Game.nivel.buraco_em(q.x).is_empty(): q.x = p.x
+		q.y = Game.nivel.altura(q.x); var s: SummonAI = load(IA[g.tipo]).new(); s.pagina = "lobo"; s.ficha = g; s.duplo = true; s.ordem = ativa("lobo").ordem; s.position = q; add_child(s); ativos.append(s); s.acabou.connect(_saiu)
+		Game.combate.fx.clarao(q + Vector3(0, 0.7, 0.3), 1.9, 0.3, 1.0, 1.1); Game.combate.fx.respingo(q + Vector3(0, 0.3, 0), Vector3.UP, 4.0, 14, InkFx.AZUL, 0.13, 0.7)
 
 const ANDAM := ["onca", "golem", "lobo", "escorpiao"]
 ## A cópia de um bicho não anda por dentro do primeiro.

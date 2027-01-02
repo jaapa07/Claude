@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemy_ai/enemy_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+nome = "Traça-mãe"
+vida = 390.0
+dano = 15.0
+velocidade = 3.0
+raio = 1.5
+alto = 2.6
+escala = 2.6
+tinta = 50.0
+brilho = 40.0
+imagens = 0
+pagina = ""

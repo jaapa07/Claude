@@ -37,7 +37,7 @@
 	"escultor": {"nome": "O Escultor", "titulo": "Nunca acertou o sorriso", "cor": "6f93d8", "retrato": "escultor", "voz": 0.78},
 	"edvin": {"nome": "Edvin", "titulo": "Nunca acertou o sorriso", "cor": "6f93d8", "retrato": "escultor", "voz": 0.78},
 	"signe": {"nome": "Signe", "titulo": "Queria ver a neve", "cor": "6fb4d8", "retrato": "signe", "voz": 1.15},
-	"gunnar": {"nome": "Gunnar", "titulo": "O garoto lobo", "cor": "6a7486", "retrato": "gunnar", "voz": 1.1, "preso": true, "mundo": 4},
+	"gunnar": {"nome": "Gunnar", "titulo": "O garoto lobo", "cor": "6a7486", "retrato": "gunnar", "modelo": "menino", "voz": 1.1, "preso": true, "volta_em": 31, "mundo": 4},
 	"astrid": {"nome": "Astrid", "titulo": "A feiticeira dos chifres", "cor": "2f9e8a", "retrato": "astrid", "voz": 1.15, "preso": true, "mundo": 5},
 	"brigid": {"nome": "Brigid", "titulo": "A garota do canhão de tinta", "cor": "cf4a6a", "retrato": "brigid", "voz": 1.4, "preso": true, "mundo": 5}
 }

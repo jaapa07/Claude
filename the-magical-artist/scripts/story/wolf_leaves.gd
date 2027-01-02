@@ -1,0 +1,11 @@
+extends StoryScene
+## O Lobo sai sozinho (capítulo 28): o menino derruba o Sakray e exige o lobo de volta; o livro se abre sem ninguém mandar. Foi procurando por ele que o Lobo perdeu a pata.
+## passo: {quem, x, cai: falas, exige: falas, sai: falas, pata: falas, fim: falas}
+func _cena(p: Dictionary) -> void:
+	var v: Villager = m.gente[p.quem]; var x: float = p.x; var o := Vector3(x, chao(x), 0.1); Sound.musica("", 0.6); j.vira(o + Vector3(3, 0, 0)); cam.cena(o + Vector3(0.9, 1.9, 7.2), o + Vector3(0.9, 1.0, -0.3), 0.7, 42.0); await espera(0.9)
+	v.visible = true; v.poe_estado(1); WolfHood.veste(v); Game.poe_rosto(p.quem, 1); v.poe(Vector3(x + 2.1, chao(x), -0.1), -1.0); Sound.toca("bote", 0.0, 1.0); Sound.toca("rosna", -2.0, 1.3); cam.treme(0.7); fx.respingo(o + Vector3(1.0, 0.8, 0.2), Vector3(-1, 0.5, 0), 5.0, 18, InkFx.SOMBRA, 0.13, 0.7); j.corpo.base("ajoelhado", 0.12); v.gesto("soca", 1.2); await espera(0.9); v.gesto("medo", 99.0)
+	await falas(p.cai); hud.cala(); j.corpo.base("levantar", 0.2); await espera(0.7); j.corpo.base("loco", 0.3); await falas(p.exige); hud.cala()
+	var c := j.corpo; c.alvo_livro = 1.0; c.livro.folheia("lobo", 3, 0.5); c.livro.alvo_luz = 1.4; Sound.toca("livro"); await espera(0.7); var l := WolfActor.new(0.92); Game.nivel.add_child(l); l.perna(1.0); l.poe(Vector3(x + 0.5, chao(x), -1.25), 1.0); l.corpo.param("some", 1.0); l._some = 1.0; l._some_quer = 1.0
+	fx.clarao(l.centro(), 3.2, 0.4, 1.2, 1.3); fx.respingo(l.centro(), Vector3.UP, 4.4, 24, InkFx.AZUL, 0.15, 0.9); Sound.toca("invoca"); l.aparece(0.7); cam.cena(o + Vector3(1.1, 1.75, 6.2), o + Vector3(1.1, 0.95, -0.5), 1.0, 42.0); await espera(0.9); c.alvo_livro = 0.0; c.livro.alvo_luz = 0.0; await falas(p.sai); hud.cala()
+	v._para(); await l.vai_para(Vector3(x + 1.15, 0, -0.75), "anda"); l.olha(v); l.gesto("fareja", 1.0); await espera(1.0); v.gesto("triste", 99.0); Sound.musica("triste", 2.0); await l.gesto("senta"); await falas(p.pata); hud.cala()
+	v.gesto("fala2", 2.0); l.gesto("carinho"); await espera(0.8); fx.respingo(l.cabeca(), Vector3.UP, 1.6, 8, InkFx.AZUL, 0.07, 0.9); await falas(p.fim); hud.cala(); v._para(); await l.some(0.7); await m.rito.para_o_livro("lobo", l.centro(), 1.2); l.queue_free(); c.base("loco", 0.3)

@@ -500,6 +500,9 @@ func _luta_(dt: float) -> void:
 		if _no_cerco(j): return
 		var u: InkEnemy = Game.missoes.cerco.call("urgente"); if u: e = u
 	if Game.missoes.portas and _nas_portas(j): return
+	if e == null and Game.missoes.guia != Vector3.INF and Game.missoes.pede_golpe:           # o chefe está onde a arma não chega: vai fazer o que o traz para baixo
+		var g := Game.missoes.guia - p; _segura("defender", false); _anda(signf(g.x) if absf(g.x) > 1.2 else 0.0, 0.0); if absf(g.x) < 1.6 and not _toque.has("atacar") and float(_pausa.get("atacar", 0.0)) <= 0.0: _aperta("atacar", 3); _pausa["atacar"] = 0.24
+		return
 	if e == null: _anda(0); return
 	var claro := e.clara > 0.5 or not Game.missoes.noite.ativa
 	for q: InkEnemy in c.inimigos: if q.vivo() and q.estado == "sopra": e = q; claro = true

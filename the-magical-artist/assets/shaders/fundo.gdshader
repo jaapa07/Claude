@@ -14,6 +14,11 @@ varying vec3 v_wp;
 float sorte(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 // O mesmo quadro de noite: azul fundo, estrelas de pincel e a lua que o Sakray pintou.
 vec3 de_noite(vec3 c, vec2 u, vec2 tela) {
+	if (luz_cor.w > 1.5) {      // o Abismo: papel preto com risco de prata, e lá no alto o buraco por onde ele caiu
+		float r0 = length((u - lua.xy) * vec2(2.4, 1.0) / lua.z), m0 = texture(ink_tex, (u - lua.xy) * 3.0).r - 0.5;
+		vec3 p0 = papel_preto(c) * mix(0.35, 1.05, smoothstep(0.02, 0.62, u.y)); p0 += vec3(0.05, 0.16, 0.26) * exp(-r0 * 0.34) * lua.w;
+		return mix(p0, vec3(0.72, 0.88, 0.96), smoothstep(1.06, 0.94, r0 + m0 * 0.5) * lua.w);
+	}
 	float l = lum(c), quente = smoothstep(0.10, 0.45, c.r - c.b) * smoothstep(0.35, 0.8, l), alt = smoothstep(0.52, 0.02, u.y);
 	vec3 n = mix(vec3(l), c, 0.35) * vec3(0.085, 0.16, 0.50) * mix(0.75, 1.0, l); n = mix(n, mix(vec3(0.010, 0.022, 0.105), vec3(0.045, 0.100, 0.330), smoothstep(-0.2, 0.45, u.y)) + n * 0.45, alt * 0.75);
 	for (int k = 0; k < 2; k++) {

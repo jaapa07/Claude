@@ -39,10 +39,11 @@ func prepara(k: float, como: Dictionary) -> void:
 
 func _process(dt: float) -> void:
 	if not ativa or get_tree().paused: return
+	if m.mundo.breu: return                                                             # no Abismo não há grilo
 	_grilo -= dt; if _grilo <= 0.0: _grilo = randf_range(2.5, 6.5); if not m.em_luta and m.sala == null: Sound.toca("grilo", randf_range(-12.0, -4.0), randf_range(0.92, 1.08))
 
 # ---------------------------------------------------------------- a regra da luz na luta
-func na_luz(p: Vector3) -> bool: return not ativa or not m.no_escuro() or m.mundo.luz_em(p) > 0.5
+func na_luz(p: Vector3) -> bool: return not ativa or m.mundo.breu != null or not m.no_escuro() or m.mundo.luz_em(p) > 0.5
 
 ## O golpe atravessa? Orbe devolvido e Portal das Luzes acertam em qualquer lugar: eles são luz.
 func atravessa(e: InkEnemy, golpe: String) -> bool: return ativa and e.hostil and golpe not in ["devolvido", "especial", "lanterna", "arco"] and not na_luz(e.centro())

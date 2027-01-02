@@ -53,6 +53,7 @@ void fragment() {
 	if (do_mundo) {
 		float b;
 		c = mix(vec3(0.30, 0.27, 0.32), c, cor_do_mundo(v_wp, b));
+		if (noite * (luz_cor.w - 1.0) > 0.01) c = mix(c, vec3(0.16, 0.46, 0.70), noite * (1.0 - luz_da_noite(v_wp)) * (1.0 - 0.75 * ar(v_wp)));      // no Abismo o contorno é de prata
 		if (neblina.x > 0.001) { float nd = neblina_d(v_wp), nk = neblina_k(nd); if (nk > 0.001) c = mix(c, na_neblina(v_wp, nd, 1.0), nk); }
 	}
 	ALBEDO = c;

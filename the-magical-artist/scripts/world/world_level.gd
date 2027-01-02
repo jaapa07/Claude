@@ -24,6 +24,7 @@ var feitos: Array[MapWork] = []        # o que nasceu do mapa (capítulo 5): tam
 var gelo: Cold                         # o frio, a neve e a gente parada (mundo 3: scripts/world/cold.gd)
 var espelho: Node3D                            # as paredes e o chão que refletem (capítulo 25: scripts/world/mirror.gd)
 var degelo: Node3D                            # a água que sobe, a enxurrada e as placas de gelo (capítulo 27: scripts/world/thaw.gd)
+var breu: Node3D                                # o escuro do Abismo, em que a luz é o traço dele (mundo 4: scripts/world/deep_dark.gd)
 var papel: PaperFloor                          # o chão que vira papel e some (capítulo 22: scripts/world/paper_floor.gd)
 var deserto: Node3D                    # sol que seca a tinta, sombras e toldos (só no Deserto dos Papiros: scripts/world/desert.gd)
 var sol: DirectionalLight3D
@@ -82,6 +83,7 @@ func monta(nome: String) -> void:
 	if dados.has("papel"): papel = PaperFloor.new(); add_child(papel); papel.monta(self, dados.papel)
 	if dados.has("espelho"): espelho = load("res://scripts/world/mirror.gd").new(); add_child(espelho); espelho.monta(self, dados.espelho)
 	if dados.has("degelo"): degelo = load("res://scripts/world/thaw.gd").new(); add_child(degelo); degelo.monta(self, dados.degelo)
+	if dados.has("breu"): breu = load("res://scripts/world/deep_dark.gd").new(); add_child(breu); breu.monta(self, dados.breu)
 	if dados.has("oficina"): Workshop.new().monta(self, dados.oficina)                # as estátuas e os blocos que caem (capítulo 26)
 	if dados.has("pares"): load("res://scripts/world/pair_work.gd").monta_todos(self, dados.pares)
 

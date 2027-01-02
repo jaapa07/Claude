@@ -42,7 +42,7 @@ func _corta(e: InkEnemy) -> void:
 	v.corre(e.global_position.x + s * (e.raio + 1.0)); var t := 0.0
 	while _pode(e) and absf(v.global_position.x - e.global_position.x) > e.raio + 1.6 and t < 1.6: await get_tree().process_frame; t += get_process_delta_time()
 	if not _pode(e): return
-	v._para(); v.olha(e.global_position); v.gesto("luta1" if randf() < 0.5 else "luta2"); await get_tree().create_timer(0.28, false).timeout
+	v._para(); v.olha(e.global_position); v.gesto(("luta1" if randf() < 0.5 else "luta2") if v.ap and v.ap.has_animation("luta1") else "soca"); await get_tree().create_timer(0.28, false).timeout
 	if _pode(e): var c := e.centro(); Sound.toca("corte", -3.0, 1.2); Game.combate.fx.clarao(c, 2.4, 0.18, 1.2, 1.4); Game.combate.acerta(e, _forca(e), 3.0, c, v.centro(), true, "corte_amigo")
 	await get_tree().create_timer(0.5, false).timeout; if is_instance_valid(v): v._olha = null
 

@@ -1,0 +1,14 @@
+extends StoryScene
+## A Traça-mãe só estava com fome (capítulo 28). Em vez do último golpe, um desenho. Ela come, fica azul e sobe para o buraco lá no alto, acesa: a primeira luz que alguém de cima vai ver.
+## passo: {quem, antes, oferece, come, fim}
+const SOL := [[[0.38, 0.0], [0.27, 0.27], [0.0, 0.38], [-0.27, 0.27], [-0.38, 0.0], [-0.27, -0.27], [0.0, -0.38], [0.27, -0.27], [0.38, 0.02]], [[-0.15, -0.08], [0.0, -0.18], [0.15, -0.08]]]
+func _cena(p: Dictionary) -> void:
+	var b := DeepDark.aqui(); var e: InkEnemy = m.chefe_e; var v: Villager = m.gente[p.quem]; WolfHood.veste(v); var x := clampf(e.global_position.x, 130.0, 148.0); e.global_position.x = x; e.global_position.z = -1.0; var y := chao(x); b.preso = 0.9; Sound.musica("triste", 1.6)
+	await hud.pincel.cobre(0.4); j.aparece(Vector3(x - 3.0, chao(x - 3.0) + 0.05, 0.2), 1.0); j.entra_em_cena(); v.segue(0.0); v.poe(Vector3(x - 4.5, chao(x - 4.5), -0.5), 1.0); v.gesto("soca", 99.0); cam.cena(Vector3(x - 1.1, y + 2.4, 10.2), Vector3(x - 1.1, y + 1.4, -0.4), 0.05, 42.0); cam.salta(); await hud.pincel.lava(0.4)
+	await falas(p.antes); hud.cala(); v._para(); await falas(p.oferece); hud.cala()
+	var plano := Node3D.new(); Game.nivel.add_child(plano); plano.global_position = Vector3(x - 1.75, y + 1.55, 0.3); var l: Array = []
+	for t: Array in SOL: l.append(preload("res://scripts/story/pack_wall.gd")._macio(PackedVector2Array(t.map(func(a: Array) -> Vector2: return Vector2(a[0], a[1])))))
+	m.rito.sozinho = Game.auto; m.rito.cores = [Color("ffc24a"), Color("fff2b0")]; await m.rito.conduz("", plano, l, func(_u: float) -> void: pass, 0.5); m.rito.cores = []; m.rito.guarda(); plano.queue_free(); j.corpo.base("loco", 0.3)
+	var d := MeshInstance3D.new(); var q := QuadMesh.new(); q.size = Vector2(1.0, 1.0); d.mesh = q; var mt := DeepDark._tinta("sol"); d.material_override = mt; d.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; Game.nivel.add_child(d); d.global_position = Vector3(x - 1.75, y + 1.55, 0.3); var tw := d.create_tween(); tw.tween_property(d, "global_position", Vector3(x - 0.1, y + 1.5, 0.1), 0.9).set_trans(Tween.TRANS_SINE); tw.parallel().tween_property(d, "scale", Vector3.ONE * 0.3, 0.9).set_ease(Tween.EASE_IN); await espera(0.9); d.queue_free(); Sound.toca("completo"); fx.clarao(Vector3(x, y + 1.5, 0.4), 3.6, 0.5, 1.2, 1.4)
+	e.cores(InkEnemy.AMIGO); e.param("energia", 1.6); var q2 := e as MothQueen; q2.corpo.abre = 1.0; q2.corpo.bate = 3.5; q2._quer_alto = 1.9; q2.estado = "cena"; await espera(0.6); await falas(p.come); hud.cala()
+	var chama := NightFlame.new(0.6, 1.4); chama.so_clarao(); chama.cor(Color("1c4fff"), Color("d8f6ff"), Color("7fc4ff")); e.add_child(chama); q2.corpo.bate = 8.0; q2._quer_alto = 26.0; Sound.toca("folhas", 2.0, 0.7); cam.cena(Vector3(x - 1.1, y + 2.0, 9.6), Vector3(x - 0.6, y + 5.2, -1.0), 2.2, 46.0); await espera(2.2); await falas(p.fim); hud.cala(); e.queue_free(); Game.combate.tira(e); m.chefe_e = null; b.preso = -1.0

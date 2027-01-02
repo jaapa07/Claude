@@ -3,7 +3,7 @@ extends StoryScene
 func _cena(p: Dictionary) -> void:
 	var l: Array[FriendFighter] = []
 	for q: String in (p.quem if p.quem is Array else [p.quem]):
-		var v: Villager = m.gente[q]; v.segue(0.0); var f := FriendFighter.new(v, p.get("jeito", {"sigrid": "corte", "bjorn": "palma"}.get(q, "paginas")), p.get("dano", 16.0), p.get("cada", 2.4)); m.add_child(f); l.append(f)
+		var v: Villager = m.gente[q]; v.segue(0.0); var f := FriendFighter.new(v, p.get("jeito", {"sigrid": "corte", "bjorn": "palma", "gunnar": "corte"}.get(q, "paginas")), p.get("dano", 16.0), p.get("cada", 2.4)); m.add_child(f); l.append(f)
 	var fim := [false]; _conversa(p.get("falas", []), fim)
 	if p.luta.tipo == "chefe": await m._chefe(p.luta)
 	else: await m._luta(p.luta)

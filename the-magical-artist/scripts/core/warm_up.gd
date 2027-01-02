@@ -149,6 +149,11 @@ func _prepara(capitulo: int) -> void:
 		for a: String in ["res://assets/environments/gelo/borda.webp", "res://assets/environments/deserto/areia.webp"]: l[a] = _pintura.bind(cl, a)
 		for a: String in ["world/cold", "world/bonfire", "world/mirror", "story/mirror_stroke", "enemy_ai/icicle_enemy", "enemy_ai/mirror_boss", "summoning/swords_summon"]: l[a] = _segura.bind("res://scripts/%s.gd" % a)
 		usa["sincelo"] = true
+	if Chapters.fase(capitulo) == "queda":         # a queda (capítulo 28): o escuro em que a luz é o traço dele, as traças e a Matilha
+		for a: String in ["oculto", "folha", "pele"]: l["res://assets/environments/abismo/%s.gdshader" % a] = _efeito.bind(cl, "res://assets/environments/abismo/%s.gdshader" % a)
+		for a: String in ["res://assets/environments/abismo/ocultos.png", "res://assets/creatures/traca_cor.png"]: l[a] = _pintura.bind(cl, a)
+		for a: String in ["world/deep_dark", "npc/wolf_hood", "npc/wolf_actor", "story/pack_wall", "story/sniffed", "enemy_ai/moth_body", "enemy_ai/moth_enemy", "enemy_ai/moth_queen", "enemy_ai/howl_enemy"]: l[a] = _segura.bind("res://scripts/%s.gd" % a)
+		usa["lobo"] = true
 	if Chapters.fase(capitulo) == "mosteiro":      # o mosteiro (capítulo 21): o mesmo inverno, o círculo do som, as paredes de gelo e os monges
 		for a: String in ["neve", "mundo_neve", "casca", "som"]: l["res://assets/environments/gelo/%s.gdshader" % a] = _efeito.bind(cl, "res://assets/environments/gelo/%s.gdshader" % a)
 		for a: String in ["res://assets/environments/gelo/borda.webp", "res://assets/environments/deserto/areia.webp"]: l[a] = _pintura.bind(cl, a)

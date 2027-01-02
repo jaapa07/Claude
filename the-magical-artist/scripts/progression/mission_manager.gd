@@ -115,6 +115,7 @@ func simula(n: int, cap := capitulo) -> Dictionary:
 					elif p.que == "vida": d.vida_max += float(p.quanto)
 					elif p.que == "tinteiro": d.tinteiros.append(p.cor)
 					elif p.que == "pesado": d.pesado = true
+					elif p.que == "matilha": d.matilha = true
 				"jogo" when p.get("nome", "") == "mirror_bridge": d.lacunas.append(p.id)
 				"jogo": for q: String in p.get("simula", []): if q not in d.acordados: d.acordados.append(q)
 				"cena":
@@ -124,7 +125,7 @@ func simula(n: int, cap := capitulo) -> Dictionary:
 					elif p.nome == "blue_house": d.vida_max += 20.0
 					elif p.nome in ["first_blue", "first_red"]: d.artefatos.append(p.nome_dele)
 					elif p.nome == "first_lantern": d.paginas.append("lanterna")
-					elif p.nome == "fox_caught": d.rostos[p.quem] = maxi(int(d.rostos.get(p.quem, 0)), 1)
+					elif p.nome in ["fox_caught", "wolf_leaves"]: d.rostos[p.quem] = maxi(int(d.rostos.get(p.quem, 0)), 1)
 					elif p.nome == "learn_page": d.paginas.append(p.pagina); if p.has("na_mao"): na_mao[int(p.na_mao)] = p.pagina
 					elif p.nome == "first_gold": d.artefatos.append(p.nome_dele); d.paginas.append("copia")
 	if not real.is_empty():
@@ -685,6 +686,7 @@ func _ganha(p: Dictionary) -> void:
 		"ordens": Game.invocacoes.ordens = true; Game.aviso.emit("As páginas agora obedecem ordens"); Sound.toca("cheio")
 		"montaria": Game.aviso.emit("A Onça agora leva você"); Sound.toca("cheio")
 		"pesado": Game.dados.pesado = true; Game.aviso.emit("Golpe pesado: segure e solte"); Sound.toca("cheio")
+		"matilha": Game.dados.matilha = true; Game.aviso.emit("O Lobo agora traz a Matilha"); Sound.toca("cheio")
 		"cura": j.cura(999.0); j.tinta.valor = j.tinta.maximo
 		"tinteiro": if p.cor not in Game.dados.tinteiros: Game.dados.tinteiros.append(p.cor); Game.aviso.emit("Tinteiro novo: %s" % String(p.cor).capitalize()); Sound.toca("cheio")
 	Game.mudou.emit()

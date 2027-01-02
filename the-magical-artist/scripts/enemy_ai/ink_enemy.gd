@@ -145,7 +145,7 @@ const VENENO := [Color("1a0a4a"), Color("8a5cff")]
 func _process(dt: float) -> void:
 	if (_preso > 0.0 or _lerdo > 0.0 or _ven > 0.0) and not _morto: dt *= _tinta_no_corpo(dt)
 	if _de_noite() and not _morto:                                                     # a luz prende: dentro dela tudo nele anda mais devagar
-		clara = move_toward(clara, Game.nivel.luz_em(centro()), dt * 6.0); if firme > 0.0: dt *= lerpf(1.0, float(Game.ajuste.noite.lento), clara)
+		clara = move_toward(clara, Game.nivel.luz_em(centro()), dt * 6.0); if firme > 0.0 and Game.nivel.breu == null: dt *= lerpf(1.0, float(Game.ajuste.noite.lento), clara)
 	else: clara = 1.0
 	bravo -= dt; if meta and bravo < 0.4 and firme > 0.0 and Game.jogador.global_position.distance_to(global_position) < 1.5: bravo = 0.9
 	t += dt; _flash = maxf(_flash - dt * 7.0, 0.0); param("flash", _flash * 0.85)

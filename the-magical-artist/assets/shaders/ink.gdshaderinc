@@ -32,10 +32,15 @@ float luz_da_noite(vec3 wp) {
 	}
 	return l;
 }
+// O Abismo (mundo 4): luz_cor.w = 2. Fora da luz o mundo é papel preto, e o que era risco escuro vira risco de prata.
+vec3 papel_preto(vec3 c) {
+	float l = lum(c), risco = smoothstep(0.095, 0.016, l), meio = smoothstep(0.05, 0.60, l);
+	return vec3(0.007, 0.010, 0.030) + mix(vec3(0.006, 0.022, 0.064), vec3(0.040, 0.140, 0.240), meio) + vec3(0.20, 0.52, 0.78) * risco * 0.80;
+}
 // A mesma cor vista de noite: azul de lua no escuro, morna perto da luz. `ve` = quanto ainda se enxerga no escuro.
 vec3 noturno_com(vec3 c, float luz, float ve) {
 	if (noite < 0.001) return c;
-	vec3 lua = mix(vec3(lum(c)), c, 0.55) * vec3(0.24, 0.38, 0.86) * ve + vec3(0.004, 0.009, 0.034);
+	vec3 lua = luz_cor.w > 1.5 ? papel_preto(c) * ve : mix(vec3(lum(c)), c, 0.55) * vec3(0.24, 0.38, 0.86) * ve + vec3(0.004, 0.009, 0.034);
 	return mix(c, mix(lua, c * luz_cor.rgb, luz), noite);
 }
 float luz_se_noite(vec3 wp) { return noite < 0.001 ? 0.0 : luz_da_noite(wp); }
