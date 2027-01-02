@@ -66,7 +66,9 @@ func _process(dt: float) -> void:
 	if aberto and not preso and absf(j.global_position.x - aberto.x) > aberto.raio + FOLGA + 0.8 and not m.em_cena(): fecha()
 	var l := perto(j.global_position.x) if tem and aberto == null and not m.em_cena() and not m._pintando and not m.em_luta and j.livre() and j.is_on_floor() else null
 	if l and _tem_bau(j.global_position): l = null
-	if l: m.convite_extra = "Pôr o orbe"; if Input.is_action_just_pressed("usar"): m.convite_extra = ""; abre(l)
+	if l:
+		m.convite_extra = "Pôr o orbe"
+		if Input.is_action_just_pressed("usar"): m.convite_extra = ""; abre(l)
 	elif m.convite_extra == "Pôr o orbe": m.convite_extra = ""
 
 func _tem_bau(p: Vector3) -> bool: return Game.missoes.fechaduras().values().any(func(f: Node3D) -> bool: return not f.feita and f.pode() and f.perto(p))

@@ -120,6 +120,6 @@ func fala(nome: String, sim: bool) -> void:
 ## Um gesto pedido por uma fala: só para quem está de pé e à toa.
 func gesto(nome: String, qual: String) -> void:
 	var c := corpo_de(nome)
-	if c is MaskMaker: if (c as MaskMaker)._clip.trim_suffix("_s") in ["parado", "fala", "fala2"] and c.has_method(qual): c.call(qual)
-	elif c is MaskFather: if String(c.ap.current_animation) in ["parado_gente", "fala_gente"]: c.toca(qual, 0.35)
-	elif c is FestivalBody: if c.ap.current_animation in ["parado", "fala_a", "fala_b"]: c.toca(qual, 0.25)
+	if c is MaskMaker and (c as MaskMaker)._clip.trim_suffix("_s") in ["parado", "fala", "fala2"] and c.has_method(qual): c.call(qual)
+	elif c is MaskFather and String(c.ap.current_animation) in ["parado_gente", "fala_gente"]: c.toca(qual, 0.35)
+	elif c is FestivalBody and c.ap.current_animation in ["parado", "fala_a", "fala_b"]: c.toca(qual, 0.25)

@@ -91,7 +91,9 @@ func _mostra(k: float) -> void:
 # ---------------------------------------------------------------- a casca
 func recebe(dano: float, dir: Vector3, forca: float) -> void:
 	if inteira and estado != "nasce":
-		if com_que in RACHAM: vida = maxf(vida - dano, 1.0); _flash = 1.0; racha(AJOELHA); if vida <= 1.0: inteira = false; super.recebe(99.0, dir, forca)
+		if com_que in RACHAM:
+			vida = maxf(vida - dano, 1.0); _flash = 1.0; racha(AJOELHA)
+			if vida <= 1.0: inteira = false; super.recebe(99.0, dir, forca)
 		else: vida -= minf(dano * ABAFA, maxf(vida - vida_max * 0.35, 0.0)); _flash = 0.25; _tine(dir)
 		return
 	super.recebe(dano * (1.0 if com_que not in RACHAM else 1.25), dir, forca * 0.5)

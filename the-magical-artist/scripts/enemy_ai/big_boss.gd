@@ -126,7 +126,9 @@ func _onde() -> Vector3:
 
 func _golpeia(dt: float) -> void:
 	var u := t * _pr(); var de := float(_g.get("de", 0.8)); var ate := float(_g.get("ate", de + 0.1)); var fx := Game.combate.fx; var dano: float = ficha.dano * float(_g.get("dano", 1.0)); vel = vel.move_toward(Vector3(lado * float(_g.get("passo", 0.0)), 0, 0) if u > de - 0.2 and u < ate and _g.que != "investida" else Vector3.ZERO, dt * 26.0)
-	if u < de: param("energia", 1.0 + 2.4 * smoothstep(0.0, de, u)); if u < de - 0.42 and not _g.get("marca", false): vira_para(alvo_pos(), dt, 5.0); _dir = lado
+	if u < de:
+		param("energia", 1.0 + 2.4 * smoothstep(0.0, de, u))
+		if u < de - 0.42 and not _g.get("marca", false): vira_para(alvo_pos(), dt, 5.0); _dir = lado
 	else: param("energia", 1.0)
 	if u >= de and not _marcou.has("fez"): _marcou.fez = true; fez.emit(golpe); if _g.has("bate"): Sound.toca(_g.bate, 0.0, _g.get("tom_bate", 1.0))
 	match _g.que:

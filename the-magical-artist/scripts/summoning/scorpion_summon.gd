@@ -31,7 +31,9 @@ func _age(dt: float) -> void:
 				vira_para(_al.global_position, dt, 11.0); ir = _al.global_position - Vector3(lado * (perto + _al.raio), 0, -0.12); var la := absf(_al.global_position.x - global_position.x) - _al.raio
 				if la < perto + 0.35 and absf(_al.global_position.z - global_position.z) - _al.raio < 0.45 and _cansa <= 0.0: muda("pinca" if _al.envenenado() and _al._ven > 1.4 else "ferrao"); return
 			var d := ir - global_position; d.y = 0.0; var l := d.length(); vel = vel.move_toward(d.normalized() * clampf(l * 3.4, 0.0, 6.8 if _al or l > 4.0 else 4.6) if l > 0.25 else Vector3.ZERO, dt * 30.0); global_position += vel * dt
-			if vel.length() > 0.6: corpo.toca("anda", 0.12, clampf(vel.length() / 5.0, 0.5, 1.5)); _passo -= dt * vel.length(); if _al == null: vira_para(global_position + vel, dt, 9.0)
+			if vel.length() > 0.6:
+				corpo.toca("anda", 0.12, clampf(vel.length() / 5.0, 0.5, 1.5)); _passo -= dt * vel.length()
+				if _al == null: vira_para(global_position + vel, dt, 9.0)
 			else: corpo.toca("parado", 0.2); if _al == null: vira_para(global_position + Vector3(j.lado, 0, 0.5), dt, 4.0)
 			if _passo <= 0.0: _passo = 1.6; Sound.toca("raspa", -26.0, 2.4)
 		"pinca":

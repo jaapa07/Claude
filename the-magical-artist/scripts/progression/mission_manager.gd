@@ -127,7 +127,9 @@ func simula(n: int, cap := capitulo) -> Dictionary:
 					elif p.nome in ["first_blue", "first_red"]: d.artefatos.append(p.nome_dele)
 					elif p.nome == "first_lantern": d.paginas.append("lanterna")
 					elif p.nome in ["fox_caught", "wolf_leaves"]: d.rostos[p.quem] = maxi(int(d.rostos.get(p.quem, 0)), 1)
-					elif p.nome == "learn_page": d.paginas.append(p.pagina); if p.has("na_mao"): na_mao[int(p.na_mao)] = p.pagina
+					elif p.nome == "learn_page":
+						d.paginas.append(p.pagina)
+						if p.has("na_mao"): na_mao[int(p.na_mao)] = p.pagina
 					elif p.nome == "first_gold": d.artefatos.append(p.nome_dele); d.paginas.append("copia")
 	if not real.is_empty():
 		if dela.get(feitas[-1].id) == cap: d.atalhos = (d.paginas as Array).slice(0, 4); d.emprestado = Game.pele(d); d.emprestado.capitulo = cap

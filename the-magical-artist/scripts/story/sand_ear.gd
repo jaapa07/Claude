@@ -13,7 +13,9 @@ func _cena(p: Dictionary) -> void:
 				if perto: fez = true
 				break
 		m.pede = ""
-		if fez: n += 1; Sound.toca("nota", -2.0, PaintGap.ESCALA[n]); fx.onda(c, 2.2 + 0.6 * n, Color("7fd0ff"), 1.1); fx.respingo(c, Vector3.UP, 2.0 + n, 8 * n, InkFx.AZUL, 0.08, 0.7); if p.falas.has(str(n)): hud.voz.ja(p.falas[str(n)][0], p.falas[str(n)][1])
+		if fez:
+			n += 1; Sound.toca("nota", -2.0, PaintGap.ESCALA[n]); fx.onda(c, 2.2 + 0.6 * n, Color("7fd0ff"), 1.1); fx.respingo(c, Vector3.UP, 2.0 + n, 8 * n, InkFx.AZUL, 0.08, 0.7)
+			if p.falas.has(str(n)): hud.voz.ja(p.falas[str(n)][0], p.falas[str(n)][1])
 		else: erros += 1; Sound.toca("areia", -8.0); if erros == 2: hud.voz.ja("tinta", "Espere o anel grande encostar no pequeno. Eu ouço com você.")
 		await m.get_tree().create_timer(1.0, false).timeout
 	alvo.queue_free(); vem.queue_free(); j.corpo.base("levantar", 0.15); await espera(0.6); j.corpo.base("loco", 0.2); await acaba()
