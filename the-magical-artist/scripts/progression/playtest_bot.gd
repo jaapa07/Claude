@@ -579,6 +579,7 @@ func _luta_(dt: float) -> void:
 		return
 	if j.brilho >= 100.0 and l < 9.0 and j.is_on_floor(): if not _toque.has("especial") and float(_pausa.get("especial", 0.0)) <= 0.0: _especiais += 1; _aperta("especial")
 	if _toque.has("especial"): return
+	if e.get("leve") == true and float(e.get("agua")) <= 0.0 and Game.molhado <= 0.0: _segura("defender", false); if not _toque.has("tinteiro") and float(_pausa.get("tinteiro", 0.0)) <= 0.0: _aperta("tinteiro", 4); _pausa["tinteiro"] = 1.0
 	var qual := -1; var nota := -9
 	for i in 4:                                                                          # entre as páginas prontas, a que o monstro mais teme
 		var pg := Game.invocacoes.atalho(i); if pg == "" or Game.invocacoes.impede(pg) != "" or _t_passo <= 1.5: continue

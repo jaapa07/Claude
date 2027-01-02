@@ -12,6 +12,10 @@ var _bateu := false
 var _folego := 0.6
 var _girou := 0.0
 var _fita: InkTrail
+var leve := false                              # papel seco: qualquer golpe o faz voar, e a arma mal pega (Papel molhado, capítulo 12)
+var agua := 0.0                                # segundos encharcado de Azul: pesado, lento e sem girar
+const ENCHARCA := 9.0
+static var _disse := 0.0
 
 func _corpo() -> void:
 	boneco = PaperSakray.new(); add_child(boneco); modelo = boneco; mats = boneco.mats; firme = 0.8; boneco.scale = Vector3.ONE * escala
@@ -30,6 +34,24 @@ func _entra(e: String) -> void:
 		"gira": toca("esquivar", 0.05); Sound.toca("esquiva", -9.0, 1.1); alvejavel = false
 		"dobra": toca("cair_vencido", 0.1, 1.2); param("brilho", 0.0)
 		"dano": toca("dano", 0.04)
+
+## Pincel molhado no Azul encharca o papel. Seco e leve, ele sai com o vento do golpe.
+func recebe(dano: float, dir: Vector3, forca: float) -> void:
+	if Game.molhado > 0.0:
+		if agua <= 0.0: Sound.toca("molha", -3.0, 0.8); Game.combate.fx.respingo(centro(), Vector3.UP, 3.6, 18, InkFx.AZUL, 0.12, 0.7); Game.combate.fx.mancha(Vector3(global_position.x, chao(), global_position.z), 1.5, InkFx.AZUL, 3.0); if Game.hud and leve: Game.hud.palavras.diz("Encharcou!", centro() + Vector3(0, 1.1, 0), Color("8fe6ff"), 46)
+		agua = ENCHARCA
+	if agua > 0.0: dano *= 1.25 if leve else 1.0
+	elif leve:
+		dano *= 0.30; var agora := Time.get_ticks_msec() / 1000.0
+		if Game.hud and agora - _disse > 9.0 and not Game.hud.voz.ocupada(): _disse = agora; Game.hud.voz.fala("tinta", "Papel seco voa com o golpe. Molhe o pincel no Azul!"); Game.hud.dica("tinteiro", "Toque na gota para molhar o pincel" if Game.toque else "Molhar o pincel no Azul")
+	super.recebe(dano, dir, forca)
+
+func _process(dt: float) -> void:
+	if agua > 0.0 and not _morto: agua -= dt; dt *= 0.62; if randf() < dt * 7.0: Game.combate.fx.respingo(centro() + Vector3(randf_range(-0.3, 0.3), 0.1, 0.25), Vector3.DOWN, 0.5, 1, InkFx.AZUL, 0.08, 0.5)
+	_umido = move_toward(_umido, 1.0 if agua > 0.0 else 0.0, dt * 3.0); if _umido != _posto: _posto = _umido; param("agua", _umido)
+	super._process(dt)
+var _umido := 0.0
+var _posto := 0.0
 
 func _ia(dt: float) -> void:
 	var d := ate_jogador(); var l := Vector2(d.x, d.z).length(); _girou -= dt; global_position.y = chao()
@@ -61,7 +83,7 @@ func _ia(dt: float) -> void:
 func _mao() -> Vector3: return (boneco.skel.global_transform * boneco.skel.get_bone_global_pose(boneco.skel.find_bone("hand_R"))).origin
 func _apanhou(_d: float) -> void:
 	if randf() < 0.5: Game.combate.fx.respingo(centro(), Vector3(0, 1, 0.4), 3.0, 6, [Color("eadfc4"), Color("b9a57e")], 0.12, 0.7)
-	if estado in ["espera", "anda"] and _girou <= 0.0: _girou = 3.4; vel = Vector3(-lado * 5.4, 0, randf_range(-1.2, 1.2)); muda("gira")
+	if agua <= 0.0 and estado in ["espera", "anda"] and (_girou <= 0.0 or leve): _girou = 3.4; vel = Vector3(-lado * 5.4, 0, randf_range(-1.2, 1.2)); muda("gira")
 	elif estado not in ["dobra", "gira", "nasce", "corta"]: muda("dano")
 func derruba(_seg := 1.1) -> void: if estado not in ["nasce", "gira"]: muda("dobra")
 func _desfaz() -> void: Sound.toca("desfaz", -3.0, 1.3); Sound.toca("papel", 0.0); Game.combate.fx.respingo(centro(), Vector3.UP, 4.5, 22, [Color("eadfc4"), Color("d8c79c"), Color("3c2a7a")], 0.17, 1.0); toca("cair_vencido", 0.05, 1.6)

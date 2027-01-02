@@ -73,6 +73,7 @@ static func _nomes_do_capitulo(n: int) -> Dictionary:
 	elif n >= MUNDO_2 and Game.quem == "heroi": for p: String in BookScreen.ORDEM: if n >= int(PAGINAS_DO_DESERTO.get(p, 1)) or p in Game.dados.paginas: l[p] = true                          # do mundo 1 ele só traz as páginas do livro: os bichos e a gente de lá não vêm junto
 	for k in range(n if Game.quem != "heroi" else MUNDO_3 if n >= MUNDO_3 else MUNDO_2 if n >= MUNDO_2 else 1, n + 1): for m in r.search_all(JSON.stringify(Chapters.le(k)) + JSON.stringify(Chapters.brindes(k))): l[m.get_string()] = true
 	for q: String in Chapters.le(n).get("nao_vem", []): l.erase(q)                              # palavras das falas ("a menina da bola") e bichos de outro capítulo que têm nome de pintura
+	if not '["rascunho",' in JSON.stringify(Chapters.le(n)): for p: String in ["rascunho", "grind_ink", "light_bowls", "cape_sketch"]: l.erase(p)      # os desenhos da mãe são só do 16: os nomes de um capítulo valem até o fim do mundo dele
 	return l
 
 ## Quem mora neste capítulo (e nos anteriores do mesmo lugar) e os fundos pintados do cenário. As pinturas deles são as maiores do jogo.

@@ -224,7 +224,7 @@ func recebe(dano: float, de: Vector3) -> String:
 	if arma.guardando():
 		var pt := arma.global_position
 		if arma.t < 0.24:                      # aparou na hora certa
-			tinta.soma(12.0); soma_brilho(16.0); Game.congela(0.11); Game.cam.treme(0.35); Game.combate.fx.clarao(pt, 2.8, 0.3, 1.5, 1.6); Game.combate.fx.onda(global_position, 1.8); Sound.toca("aparada"); inv = 0.35; Game.combate.traco.conta("aparada")
+			tinta.soma(17.0 if Game.quem == "heroi" and "marcas_na_pedra" in Game.dados.pedidos else 12.0); soma_brilho(16.0); Game.congela(0.11); Game.cam.treme(0.35); Game.combate.fx.clarao(pt, 2.8, 0.3, 1.5, 1.6); Game.combate.fx.onda(global_position, 1.8); Sound.toca("aparada"); inv = 0.35; Game.combate.traco.conta("aparada")
 			return "aparou"
 		Game.combate.fx.clarao(pt, 1.5, 0.18); Sound.toca("bloqueio"); dano *= 0.22; tinta.soma(-6.0); velocity.x += signf(global_position.x - de.x) * 2.5
 		_perde(dano); return "defendeu"

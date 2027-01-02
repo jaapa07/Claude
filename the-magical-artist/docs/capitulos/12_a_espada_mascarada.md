@@ -17,3 +17,12 @@ Uma folha cai entre os dois. **Quando ela toca o chão, corte.** O vento a levan
 
 ## O Papel de Sakray
 Bate com os três golpes dele, na mesma ordem, e gira para fugir. Nunca espera: depois do terceiro golpe, ou aparado, dobra e fica sem defesa por um segundo e meio. Não faz sombra (pista do capítulo 18).
+
+## Papel molhado
+Antes do duelo, os papéis vêm secos e leves (`{"leve": true}` na onda): qualquer golpe os faz voar, e a arma quase não pega. Com o pincel molhado no Azul, o golpe encharca: a folha escurece, pesa, para de girar e leva o dano inteiro. Vale para todo Papel do jogo, leve ou não.
+
+## Os dois pedidos
+- **A menina de papel** (`paper_child`, `paper_fix`), a partir de "Quem sabe esperar". A cópia torta só sabe acenar. O jogador escolhe e pinta o rosto, escolhe o jeito (pular, rodopiar, dançar), e a {menina} empresta a pipa. Depois ela corre na duna e aponta o baú que falta abrir. Dá uma pena.
+- **As marcas na pedra** (`stone_marks`, `stone_cuts`), a partir de "Um golpe só". Três pedras, com 2, 3 e 4 cortes: ver a ordem e repetir na mesma direção, com o dedo ou com direção e ataque. No fim falta uma marca: é a hora de defender. A defesa na hora certa passa a devolver 17 de tinta em vez de 12, até o fim do jogo (só para ele, não para a mãe no 16).
+
+Teste com toque de verdade: `--robo --toque --capitulo=12 --missao=2 --criterios=res://tools/testes/pedidos12.gd`.

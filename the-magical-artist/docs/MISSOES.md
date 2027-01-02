@@ -72,7 +72,7 @@ As lacunas da fase que não aparecem em nenhum passo são opcionais: perto de um
 
 **Ritmo.** Entre uma coisa e outra para as mãos fazerem (bater, quebrar, pular, pintar, pegar) não passe de 20 segundos. O robô mede: `--ritmo` joga no passo de uma pessoa e lista os maiores intervalos.
 
-**Pedidos.** O que alguém pede no caminho, e ele só faz se quiser. Ficam na lista `pedidos` do capítulo, fora das missões (o número da missão no jogo salvo não muda): `{id, x, de, ate, raio, convite, objetivo, chama: [quem, texto], passos: [passos de missão], premio: {vida, tinta, gotas, pena}, depois: [quem, texto]}`. O convite só aparece enquanto a história espera num passo `ir` ou `apanha`, a partir da missão `de`, e sempre em "Continuar explorando". O que foi feito fica em `pedidos` no jogo salvo (`scripts/progression/requests.gd`).
+**Pedidos.** O que alguém pede no caminho, e ele só faz se quiser. Ficam na lista `pedidos` do capítulo, fora das missões (o número da missão no jogo salvo não muda): `{id, x, de, ate, raio, convite, objetivo, chama: [quem, texto], passos: [passos de missão], premio: {vida, tinta, gotas, pena}, depois: [quem, texto]}`. `vivo` é quem ou o que fica na fase por causa do pedido (um roteiro de `scripts/story/`). O convite só aparece enquanto a história espera num passo `ir` ou `apanha`, a partir da missão `de`, e sempre em "Continuar explorando". O que foi feito fica em `pedidos` no jogo salvo (`scripts/progression/requests.gd`).
 
 ## Passos de cena
 
