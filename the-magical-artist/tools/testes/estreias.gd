@@ -10,6 +10,7 @@ var _primeira := true
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS; _arquivos("res://")
 	for m: Material in WarmUp._simples().values(): _prontos[_nome(m)] = true
+	_prontos[_nome(WarmUp._simples().ct) + " lote"] = true
 
 func _arquivos(d: String) -> void:
 	for a in DirAccess.get_files_at(d):

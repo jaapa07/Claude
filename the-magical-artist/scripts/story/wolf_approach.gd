@@ -17,7 +17,7 @@ func _cena(p: Dictionary) -> void:
 			if chamou > 9.0: chamou = 0.0; hud.voz.fala("tinta", p.chama)
 		m.quieto = true; l.gesto("rosna", 2.6); hud.palavras.diz("!", l.cabeca() + Vector3(0, 0.6, 0.2), Color("ff9a5a"), 64, 1.0); Sound.toca("rosna", -1.0, 0.62); cam.treme(0.08); await m.get_tree().create_timer(FOLGA, false).timeout; t = 0.0; var ok := true
 		while t < PARADO and ok:                                                                 # ele rosna: parado
-			await _quadro(); t += m.get_physics_process_delta_time(); if _brusco() or Vector2(j.velocity.x, j.velocity.z).length() > 1.0: ok = false
+			await _quadro(); t += m.get_physics_process_delta_time(); if _brusco() or _sustos < 6 and Vector2(j.velocity.x, j.velocity.z).length() > 1.0: ok = false
 		if not ok: await _susto(l, p); continue
 		var f: Array = p.falas[feitas % (p.falas as Array).size()]; feitas += 1; Sound.toca("nota", -6.0, PaintGap.ESCALA[feitas]); hud.voz.fala(f[0], f[1]); fx.onda(j.global_position, 1.8, Color("ffe0a8"), 0.8, 0.12)
 	m.quieto = false; m.alvo_x = INF; j.limite = lim; l.para()
@@ -25,7 +25,8 @@ func _cena(p: Dictionary) -> void:
 func _quadro() -> void: await m.get_tree().physics_frame; if not m.is_inside_tree(): await m.nunca
 
 ## Qualquer gesto de briga conta: olha os botões, não o golpe. A intenção já assusta.
-func _brusco() -> bool: return ["atacar", "esquivar", "pular", "especial"].any(func(a: String) -> bool: return Input.is_action_just_pressed(a))
+## Depois de três sustos só golpe conta (pulo e esquiva não); depois de seis, ele já entendeu quem é, e nada o assusta mais. Ninguém fica preso aqui.
+func _brusco() -> bool: return _sustos < 6 and (["atacar", "especial"] if _sustos >= 3 else ["atacar", "esquivar", "pular", "especial"]).any(func(a: String) -> bool: return Input.is_action_just_pressed(a))
 
 func _susto(l: WolfActor, p: Dictionary) -> void:
 	_sustos += 1; m.sustos += 1; Sound.toca("ruge", -5.0, 1.15); cam.treme(0.35); fx.respingo(l.boca(), Vector3(signf(j.global_position.x - l.global_position.x), 0.4, 0.2), 4.0, 12, InkFx.SOMBRA, 0.08, 0.5); j.ag.solta(); m.quieto = true
