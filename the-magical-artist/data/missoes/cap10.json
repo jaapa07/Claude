@@ -11,6 +11,9 @@
 	"quedas": ["Respira. A sombra espera por você.", "Levanta. Areia não machuca ninguém.", "De novo. Tire o chapéu dele primeiro.", "Devagar. Dá para pintar um toldo no meio da briga."],
 	"fim": {"frase": "Não havia mar nenhum. Mesmo assim, a onda quebrou."},
 	"depois": {"x": 126.0, "lado": -1, "porta": 130.0, "gente": [["menina", 124.6, -0.9, -1], ["mapeiro", 88.0, -1.4, 1]], "objetivo": "Volte ao que ficou fechado (%d)", "acabou": "Volte para a crista", "sair": "Encerrar", "voz": ["tinta", "De noite eu não seco. Ficou coisa fechada nesta areia, e eu quero saber o que é."], "voz_fim": ["tinta", "Não sobrou nada fechado por aqui."]},
+	"pedidos": [
+		{"id": "sombra_para_tres", "x": 61.0, "raio": 1.9, "de": "a_sombra_que_anda", "vivo": "paper_three", "convite": "Fazer sombra para eles", "objetivo": "Há três de papel parados no sol", "chama": ["menina", "Olha. Aqueles ali já viraram papel. E ficaram no sol."], "passos": [{"tipo": "cena", "nome": "three_shades", "antes": [["menina", "Eles não têm mais sede. Por que não saem daqui?"], ["heroi", "Estão esperando. É o que eles sabem fazer."], ["tinta", "Então que esperem na sombra. Nenhum bambu por perto. Você vai ter de inventar o pano inteiro."]], "escolhe": ["menina", "Qual primeiro? Você escolhe."], "desenha": ["tinta", "Do formato que você quiser. A sombra sai igual ao desenho."], "falta": [["tinta", "Ficou bonito. Mas o pé dele está no sol. Continue."], ["menina", "Falta um pedaço! Em volta da luz!"]], "formas": {"comprido": ["menina", "Comprido! Parece um peixe esticado!"], "pequeno": ["menina", "Pequenininho. Mas é só dele."], "enorme": ["menina", "Cabe a vila inteira aí embaixo!"], "solto": ["menina", "Que bicho é esse? Adorei!"], "redondo": ["menina", "Uma nuvem! Você fez uma nuvem!"]}, "cada": [["tinta", "Ele baixou o braço. Não precisa mais se cobrir."], ["menina", "Esse é do meu tamanho. Agora tem casa."], ["tinta", "Ouvi um papel suspirar. Juro."]], "fim": [["menina", "Três sombras, e nenhuma é igual."], ["heroi", "Ninguém espera igual."], ["tinta", "Eles deixaram uma gota para mim. Acho que é obrigado."]]}], "premio": {"tinta": 10}, "depois": ["menina", "Quando a gente voltar, eles ainda vão ter sombra?"]}
+	],
 	"missoes": [
 		{"id": "a_porta_fechada", "titulo": "A porta fechada por dentro", "inicio": {"x": -6.6, "z": 0.4, "lado": -1, "noite": 0.0, "muro": -5.6, "gente": [["menina", -7.9, -1.1, -1], ["mapeiro", 31.4, -1.5, -1]]}, "passos": [
 			{"tipo": "musica", "nome": "triste", "seg": 1.2},
@@ -134,6 +137,9 @@
 			{"tipo": "muro", "x": 91.0},
 			{"tipo": "voz", "quem": "menina", "texto": "Os de chapéu... são eles, não são?"},
 			{"tipo": "voz", "quem": "heroi", "texto": "Eram. Alguém raspou o nome, e sobrou a sede."},
+			{"tipo": "voz", "quem": "menina", "texto": "Tem chapéu vindo dos dois lados!", "ja": true},
+			{"tipo": "objetivo", "texto": "Use a sombra do mastro"},
+			{"tipo": "jogo", "nome": "sun_hand", "mastro": 72.0, "vai": [67.6, 79.4], "cada": 5.0, "luta": {"tipo": "luta", "arena": [63.6, 79.8], "ondas": [[["sedento", 78.4, 0.2], ["respingo", 67.0, -0.4]], [["sedento", 65.0, 0.2], ["sedento", 78.6, -0.2]]], "musica": "cacada", "depois": "deserto", "dist": 12.4}, "ensina": ["tinta", "A corda ainda está no mastro! Pinte o vento: a sombra corre para onde você olhar."], "falas": {"foge": ["menina", "O vento levou o chapéu! Agora ele só tem a sombra da vela!"], "seca": ["tinta", "Está secando sozinho. Deixe o sol trabalhar."], "volta": ["tinta", "Ele achou a sombra. Tire ela de cima dele!"]}, "fim": [["mapeiro", "Meio-dia, três da tarde, meio-dia de novo. Perdi a hora do almoço."]]},
 			{"tipo": "objetivo", "texto": "Siga pela areia"},
 			{"tipo": "apanha", "grupo": 5, "n": 4, "falas": {}},
 			{"tipo": "ir", "x": 83.0},
