@@ -28,7 +28,7 @@ func comeca(p: Dictionary, ja: bool) -> void:
 		n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		for s in n.mesh.get_surface_count(): var v := n.get_surface_override_material(s) as ShaderMaterial; if v: var mt := ShaderMaterial.new(); mt.shader = c; mt.next_pass = k; mt.set_shader_parameter("tex", v.get_shader_parameter("tex")); n.set_surface_override_material(s, mt); _mts.append(mt)
 	mats.clear(); if corpo_sombra: corpo_sombra.queue_free(); corpo_sombra = null
-	toca("parado", 0.0); _poe_cara("pisca", ""); var x: float = CASA.x + 1.0 if ja else float(p.x) + 0.9; poe(Vector3(x, Game.nivel.altura(x), -2.1 if ja else -1.5), -1.0)
+	toca("parado", 0.0); _poe_cara("pisca", ""); var x: float = CASA.x + 1.0 if ja else float(p.x) + 0.9; poe(Vector3(x, Game.nivel.altura(x), 0.8 if ja else -1.5), -1.0)
 	if ja: var q: Array = Game.dados.marcas.get("papel_menina", [0, 0]); poe_rosto(int(q[0])); jeito = int(q[1]); poe_pipa()
 	else: poe_rosto(-1)
 
@@ -82,7 +82,7 @@ func _process(dt: float) -> void:
 	if _pipa: _voa(dt)
 	var m := Game.missoes; if m == null or m.em_cena() or m.em_luta or m.pedidos.fazendo: return
 	_pausa -= dt; if _pausa > 0.0: return
-	_pausa = randf_range(4.0, 6.5); if _aponta(m): return
+	_pausa = randf_range(4.0, 6.5); if _aponta(m) or _pausa < 1.0: return
 	if randf() < 0.55: corre(randf_range(CASA.x, CASA.y))
 	else: faz(jeito)
 
@@ -95,6 +95,8 @@ func _aponta(m: MissionManager) -> bool:
 	var j := Game.jogador; if absf(j.global_position.x - global_position.x) > 6.5: return false
 	var l := m.para_abrir(); if l.is_empty(): return false
 	l.sort_custom(func(a: Node3D, b: Node3D) -> bool: return absf(a.global_position.x - global_position.x) < absf(b.global_position.x - global_position.x)); var f: Node3D = l[0]; if _apontou.get(f.id, -99.0) > _t - 14.0: return false
+	if Game.hud.voz.ocupada(): _pausa = 0.4; return false
+	var livre := j.global_position.x + 1.7 * signf(f.global_position.x - global_position.x); if absf(livre - global_position.x) > 0.3: corre(livre); _pausa = absf(livre - global_position.x) / 3.2 + 0.2; return false     # do lado dele para onde vai apontar: o braço precisa aparecer
 	_apontou[f.id] = _t; var s := signf(f.global_position.x - global_position.x); lado = s; _olha = global_position + Vector3(s * 4.0, 0, 1.0); gesto("aponta"); var p := centro() + Vector3(s * 0.4, 0.3, 0.2); for i in 7: Game.combate.fx.flui(p, func() -> Vector3: return p + Vector3(s * 5.0, 1.2, 0), 1, 0.9 + 0.08 * i, "luz", 0.10, 0.6)
 	Sound.toca("papel", -6.0, 1.3); if not Game.hud.voz.ocupada(): Game.hud.voz.fala("tinta", "Ela está apontando. Tem coisa fechada para a %s." % ("direita" if s > 0.0 else "esquerda"))
 	return true
