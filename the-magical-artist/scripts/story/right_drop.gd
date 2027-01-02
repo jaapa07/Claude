@@ -16,6 +16,7 @@ func _cena(p: Dictionary) -> void:
 		var t := _quem_teme(a, ja, n > mao.size()); if t == "": continue
 		ja.append(t); var x: float = p.xs[l.size()]; l.append([t, x, 0.2 - 0.4 * (l.size() % 2), {"medo": a}])
 	while l.size() < (p.xs as Array).size(): l.append(["sedento", p.xs[l.size()], 0.1, {"medo": mao[l.size() % mao.size()] if not mao.is_empty() else ""}])
+	var k := 0; for q: String in m.gente: var v: Villager = m.gente[q]; if v.visible and v.global_position.x > float(p.arena[0]) - 1.5: v.segue(0.0); v.corre(float(p.arena[0]) - 2.4 - 0.9 * k); k += 1          # os amigos correm para trás: o meio é da luta
 	inv.embaralha(true); inv.vaza = 2.4; inv.livre_de_custo = true; var cabe := inv.maximo; inv.maximo = 1; inv.descanso.zera()
 	var some := func(pg: String) -> void: _saiu(pg, p)
 	inv.invocou.connect(some); m.get_tree().process_frame.connect(_vigia)
