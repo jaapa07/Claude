@@ -83,7 +83,7 @@ func _abriu(id: String, p: String) -> void: _t_passo = 0.0; _abertas.append("%s:
 
 func _fim_da_parte() -> void:
 	_acabou = true; diz("FIM DA PARTE 1" if Game.missoes.capitulo == 1 else "FIM DO CAPÍTULO %d" % Game.missoes.capitulo); print("noite: %d lanternas pintadas, %d golpes no vazio, %d recomeços sem luz" % [_acendeu, _no_vazio, Game.missoes.noite.sem_luz]); if Game.pedido("segue") and Chapters.existe(Game.missoes.capitulo + 1): _segue_viagem(); return
-	if Game.pedido("baus") and not Game.missoes.para_abrir().is_empty(): _volta_aos_baus(); return
+	if Game.pedido("baus") and (not Game.missoes.para_abrir().is_empty() or Game.missoes.pedidos.faltam() > 0): _volta_aos_baus(); return
 	await get_tree().create_timer(30.0 if "fim@" in Game.valor("passos") else 2.0, true, false, true).timeout; _fecha(0)
 
 ## "Continuar" na tela de fim: o próximo capítulo é montado e outro robô assume.
@@ -556,6 +556,9 @@ func _luta_(dt: float) -> void:
 	if e == null and Game.missoes.guia != Vector3.INF and Game.missoes.pede_golpe:           # o chefe está onde a arma não chega: vai fazer o que o traz para baixo
 		var g := Game.missoes.guia - p; _segura("defender", false); _anda(signf(g.x) if absf(g.x) > 1.2 else 0.0, 0.0); if absf(g.x) < 1.6 and not _toque.has("atacar") and float(_pausa.get("atacar", 0.0)) <= 0.0: _aperta("atacar", 3); _pausa["atacar"] = 0.24
 		return
+	if e == null and Game.missoes.guia != Vector3.INF:                                         # só sobrou quem espera o traço dele (os desenhos do capítulo 16)
+		if _convite(): return
+		var g0 := Game.missoes.guia - p; _segura("defender", false); _anda(signf(g0.x) if absf(g0.x) > 0.9 else 0.0, signf(g0.z) if absf(g0.z) > 0.5 else 0.0); return
 	if e == null: _anda(0); return
 	var claro := e.clara > 0.5 or not Game.missoes.noite.ativa
 	for q: InkEnemy in c.inimigos: if q.vivo() and q.estado == "sopra": e = q; claro = true

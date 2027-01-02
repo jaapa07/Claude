@@ -65,8 +65,9 @@ var brindes := {}                              # gotas, vasos e caixotes do cami
 var segredos: NightSigns                       # desenhos que só a luz mostra
 var _lembrete := ""                            # a página nova abre algo que ficou para trás: a Tinta conta quando ele puder andar
 var explorando := false
+var pedidos := preload("res://scripts/progression/requests.gd").new()    # o que alguém pede no caminho, e ele faz se quiser
 
-func _ready() -> void: Game.missoes = self; add_child(rito); add_child(noite); add_child(pegadas); add_child(bichos); add_child(festa); add_child(passeio); add_child(preload("res://scripts/progression/guide.gd").new()); Game.pagina_ganha.connect(_tem_com_que)
+func _ready() -> void: Game.missoes = self; add_child(rito); add_child(noite); add_child(pegadas); add_child(bichos); add_child(festa); add_child(passeio); add_child(preload("res://scripts/progression/guide.gd").new()); add_child(pedidos); Game.pagina_ganha.connect(_tem_com_que)
 
 func carrega(n: int) -> void:
 	capitulo = n; roteiro = Chapters.le(n).duplicate(); brindes = Chapters.brindes(n); Game.combate.venceu.connect(_conta_imagem)
@@ -231,8 +232,8 @@ func _aquece_portas() -> void: await get_tree().process_frame; load("res://scrip
 func _aquece_mestre() -> void: await get_tree().process_frame; load("res://scripts/story/mask_fight.gd").aquece(self)
 func _aquece_rubro() -> void: await get_tree().process_frame; load("res://scripts/story/red_debut.gd").aquece(self)
 
-func _passo(p: Dictionary) -> void:
-	while _pintando and is_inside_tree(): await get_tree().process_frame                  # ninguém interrompe um desenho no meio
+func _passo(p: Dictionary, de_pedido := false) -> void:
+	while (_pintando or pedidos.fazendo and not de_pedido) and is_inside_tree(): await get_tree().process_frame                  # ninguém interrompe um desenho no meio
 	if p.tipo in CENA and not _em_cena: entra_cena()
 	elif p.tipo in JOGO and _em_cena: await sai_cena()
 	_renova_objetivo(p)
@@ -378,6 +379,7 @@ func _muro_atras(x: float) -> void: _atras = x; _limites()
 func _ir(p: Dictionary) -> void:
 	var j := Game.jogador; alvo_x = float(p.x) + (sala.origem.x if sala else 0.0); var r: float = p.get("raio", 0.5); var perto: bool = p.get("perto", false); sobe = p.get("alto", 0.0)
 	while is_inside_tree():
+		if pedidos.fazendo: await get_tree().physics_frame; continue
 		var falta := alvo_x - j.global_position.x                                     # passar do ponto também vale, a não ser que seja "perto"
 		if passeio.ativo and (absf(falta) if perto else falta) <= r: passeio.desce()                                                     # chegou montado: a história continua a pé
 		if (absf(falta) if perto else falta) <= r and j.is_on_floor() and j.estado == PlayerController.LIVRE and j.global_position.y >= Game.nivel.altura(j.global_position.x) + sobe - 0.2: break
@@ -388,7 +390,8 @@ func _ir(p: Dictionary) -> void:
 func _apanha(p: Dictionary) -> void:
 	var g := Game.combate.gotas; var disse := {}
 	while is_inside_tree() and g.apanhadas(int(p.grupo)) < int(p.n):
-		await get_tree().physics_frame; alvo_x = g.proxima(int(p.grupo), Game.jogador.global_position.x); var n := str(g.apanhadas(int(p.grupo))); if alvo_x == INF: break
+		await get_tree().physics_frame; if pedidos.fazendo: continue
+		alvo_x = g.proxima(int(p.grupo), Game.jogador.global_position.x); var n := str(g.apanhadas(int(p.grupo))); if alvo_x == INF: break
 		if p.get("falas", {}).has(n) and not disse.has(n): disse[n] = true; Game.hud.voz.fala(p.falas[n][0], p.falas[n][1])
 	alvo_x = INF
 
@@ -594,9 +597,10 @@ func explora() -> void:
 	prepara(lista().size()); atual = lista().size() - 1; explorando = true; _muro = INF; _limites(); var d: Dictionary = roteiro.depois; var disse := false; Sound.musica("exploracao", 1.6); if d.has("monta"): joga(d.monta.nome, d.monta)
 	await espera(1.4); Game.hud.voz.fala(d.voz[0], d.voz[1])
 	while is_inside_tree() and explorando:
+		if pedidos.fazendo: await get_tree().physics_frame; continue
 		var j := Game.jogador; var l := para_abrir(); l.sort_custom(func(a: Node3D, b: Node3D) -> bool: return absf(a.global_position.x - j.global_position.x) < absf(b.global_position.x - j.global_position.x))
-		alvo_x = l[0].global_position.x if not l.is_empty() else float(d.porta); Game.hud.objetivo(String(d.objetivo) % l.size() if not l.is_empty() else d.acabou)
-		if l.is_empty() and not disse and not _pintando: disse = true; Game.hud.voz.fala(d.voz_fim[0], d.voz_fim[1])
+		var pd := pedidos.proximo(j.global_position.x) if l.is_empty() else {}; alvo_x = l[0].global_position.x if not l.is_empty() else float(pd.x) if not pd.is_empty() else float(d.porta); Game.hud.objetivo(String(d.objetivo) % l.size() if not l.is_empty() else String(pd.objetivo) if not pd.is_empty() else d.acabou)
+		if l.is_empty() and pd.is_empty() and not disse and not _pintando: disse = true; Game.hud.voz.fala(d.voz_fim[0], d.voz_fim[1])
 		await get_tree().physics_frame
 
 ## As que ainda estão fechadas e ele já sabe abrir.

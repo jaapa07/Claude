@@ -19,6 +19,7 @@ const NOVO := {
 	"entregue": "",                                                                           # a lembrança que ele deu no capítulo 29 (scripts/book/keepsakes.gd): "onca", "capa" ou "meninos"
 	"matilha": false,                                                                         # o Lobo vem com mais dois (capítulo 28)
 	"acordados": [],                                                                          # as cenas paradas que ele pôs para andar (capítulo 23), na ordem
+	"pedidos": [],                                                                            # os pedidos atendidos (campo "pedidos" dos capítulos, scripts/progression/requests.gd)
 	"tempo": 0.0, "quedas": 0, "marcas": {},                                                  # o quanto de cada luta ele já venceu antes de cair
 }
 const OPCOES := "user://opcoes.json"
