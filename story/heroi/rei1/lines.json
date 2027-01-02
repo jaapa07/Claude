@@ -17,8 +17,8 @@
    "ex": 0.75
   },
   "nia": {
-   "ref": null,
-   "pitch": 1.17,
+   "ref": "ref/voz1.wav",
+   "pitch": 1.0,
    "ex": 0.75
   },
   "torvald": {

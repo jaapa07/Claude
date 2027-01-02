@@ -2,7 +2,7 @@
 import sys; sys.path.insert(0,'.')
 from serie import faz
 A,B='ref/voz1.wav','ref/voz2.wav'
-V={'narradora':(None,.92,.55),'leif':(B,1.2,.75),'nia':(None,1.17,.75),'torvald':(B,.68,.65),'brana':(None,.78,.65),'corvo':(A,.76,.6),'astrid':(None,1.03,.5),'olaf':(A,.9,.8),'finn':(B,1.0,.8)}
+V={'narradora':(None,.92,.55),'leif':(B,1.2,.75),'nia':(A,1.0,.75),'torvald':(B,.68,.65),'brana':(None,.78,.65),'corvo':(A,.76,.6),'astrid':(None,1.03,.5),'olaf':(A,.9,.8),'finn':(B,1.0,.8)}
 # voz|texto (*amarelo*, _vermelho_)|pausa depois
 E={}
 E[1]='''
