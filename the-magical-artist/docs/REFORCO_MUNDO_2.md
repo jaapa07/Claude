@@ -108,6 +108,11 @@ Cada bloco é jogável e pode ser publicado sozinho.
 
 Os blocos 1 a 4 trazem mais da metade do ganho, nos capítulos que mais precisam. Dá para parar depois de qualquer um.
 
+### O que ficou de fora do bloco 5 (capítulos 10 e 11)
+- **Lutas antigas, aliviadas depois.** Cinco lutas que já existiam passavam de 300 mil triângulos. Com `"fundo"` no passo (`scripts/story/quiet_ground.gd`) o cenário de trás perde o contorno, e amigos, monstros e invocações usam as versões leves enquanto a luta dura. Picos: no 10, depois do papiro 312 para 258 mil, os chapéus 336 para 278, a rua enterrada 357 para 300 a 328; no 11, a primeira luta da vila 431 para 306 e a do mascarado 481 para 352.
+- **Ainda acima do teto:** a do mascarado e, nos piores instantes, a da rua enterrada e a primeira da vila. Não desceram mais sem mexer na cara do jogo.
+- **Conversa com o copista na vila do porto.** Depois da luta, Sakray fica a uns 6 m do lugar escrito na missão, na beirada do quadro. Já era assim antes do pedido.
+
 ## 7. Decisões do autor
 1. **Obrigatório ou opcional?** Recomendação: as lutas novas e, no 16 e no 13, a primeira missão (Trinta e dois desenhos e Antídoto) fazem parte da história. O resto é pedido, com convite.
 2. **O 16 pode ficar bem maior?** Ele joga com a mãe, sem o livro do Sakray. Recomendação: sim, até uns 20 minutos.
