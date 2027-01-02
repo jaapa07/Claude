@@ -219,15 +219,16 @@
   },
   {
    "voice": "narradora",
-   "text": "A lei do reino era clara. Quem ajuda o inimigo vai para o exílio.",
+   "text": "A lei do reino era clara. Quem ajuda o inimigo vai para o exílio. É expulso. Sozinho. Na neve.",
    "key": {
-    "exílio": "yellow"
+    "exílio": "red",
+    "expulso": "yellow"
    },
    "must": [
-    "inimigo",
-    "exílio"
+    "expulso",
+    "sozinho"
    ],
-   "say": "A lei do reino era clara. Quem ajuda o inimigo vai para o exílio."
+   "say": "A lei do reino era clara. Quem ajuda o inimigo vai para o exílio. É expulso. Sozinho. Na neve."
   },
   {
    "voice": "leif",
@@ -244,15 +245,16 @@
   },
   {
    "voice": "torvald",
-   "text": "Tirem ele da minha frente.",
+   "text": "Abram o portão. Ele vai embora.",
    "key": {
-    "frente": "red"
+    "portão": "yellow",
+    "embora": "red"
    },
    "must": [
-    "minha",
-    "frente"
+    "portão",
+    "embora"
    ],
-   "say": "Tirem ele da minha frente."
+   "say": "Abram o portão. Ele vai embora."
   },
   {
    "voice": "narradora",
@@ -269,15 +271,53 @@
   },
   {
    "voice": "narradora",
-   "text": "Do outro lado, a Nia também contou. E também ninguém acreditou.",
+   "text": "Os guardas abriram o portão. E jogaram o Leif na neve. Sem casaco. Sem ninguém.",
+   "key": {
+    "portão": "yellow",
+    "neve": "red",
+    "ninguém": "yellow"
+   },
+   "must": [
+    "jogaram",
+    "ninguém"
+   ],
+   "say": "Os guardas abriram o portão. E jogaram o Leif na neve. Sem casaco. Sem ninguém."
+  },
+  {
+   "voice": "narradora",
+   "text": "Quase ninguém. O Pulga mordeu o guarda. E foi junto.",
+   "key": {
+    "junto": "yellow"
+   },
+   "must": [
+    "ninguém",
+    "guarda"
+   ],
+   "say": "Quase ninguém. O Pulga mordeu o guarda. E foi junto."
+  },
+  {
+   "voice": "leif",
+   "text": "Você é um lobo muito feroz, sabia?",
+   "key": {
+    "feroz": "red"
+   },
+   "must": [
+    "feroz",
+    "sabia"
+   ],
+   "say": "Você é um lobo muito feroz, sabia?"
+  },
+  {
+   "voice": "narradora",
+   "text": "Enquanto isso, no Reino do Trevo, a Nia contou a mesma verdade. E também ninguém acreditou.",
    "key": {
     "acreditou": "yellow"
    },
    "must": [
-    "ninguém",
+    "enquanto",
     "acreditou"
    ],
-   "say": "Do outro lado, a Nia também contou. E também ninguém acreditou."
+   "say": "Enquanto isso, no Reino do Trevo, a Nia contou a mesma verdade. E também ninguém acreditou."
   },
   {
    "voice": "brana",
@@ -319,51 +359,16 @@
   },
   {
    "voice": "narradora",
-   "text": "Os portões do norte se abriram. E o Leif saiu andando. Sem casaco. Sem ninguém.",
+   "text": "Da janela da torre, a Nia viu o irmão sozinho na tempestade. Depois, ela olhou para o lençol.",
    "key": {
-    "ninguém": "yellow"
-   },
-   "must": [
-    "andando",
-    "ninguém"
-   ],
-   "say": "Os portões do norte se abriram. E o Leif saiu andando. Sem casaco. Sem ninguém."
-  },
-  {
-   "voice": "narradora",
-   "text": "Quase ninguém. O Pulga mordeu o guarda. E foi junto.",
-   "key": {
-    "junto": "yellow"
-   },
-   "must": [
-    "ninguém",
-    "guarda"
-   ],
-   "say": "Quase ninguém. O Pulga mordeu o guarda. E foi junto."
-  },
-  {
-   "voice": "leif",
-   "text": "Você é um lobo muito feroz, sabia?",
-   "key": {
-    "feroz": "red"
-   },
-   "must": [
-    "feroz",
-    "sabia"
-   ],
-   "say": "Você é um lobo muito feroz, sabia?"
-  },
-  {
-   "voice": "narradora",
-   "text": "Lá na torre, a Nia olhou para a tempestade. Depois, para o lençol.",
-   "key": {
+    "irmão": "yellow",
     "lençol": "yellow"
    },
    "must": [
-    "tempestade",
-    "lençol"
+    "sozinho",
+    "tempestade"
    ],
-   "say": "Lá na torre, a Nia olhou para a tempestade. Depois, para o lençol."
+   "say": "Da janela da torre, a Nia viu o irmão sozinho na tempestade. Depois, ela olhou para o lençol."
   },
   {
    "voice": "nia",

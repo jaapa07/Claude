@@ -78,18 +78,18 @@ olaf|Ele disse que ela é *neta*?
 leif|Olha o medalhão! A minha mãe teve *dois* bebês!
 narradora|O rei tremeu. Ele queria *acreditar*. Mas aí, o Corvo falou mais _baixo_.
 corvo|Foram os celtas que levaram a sua filha, majestade. Agora querem levar o _neto_.
-narradora|A lei do reino era clara. Quem ajuda o inimigo vai para o *exílio*.
+narradora|A lei do reino era clara. Quem ajuda o inimigo vai para o _exílio_. É *expulso*. Sozinho. Na neve.
 leif|Vô? O senhor me ensinou a *nadar*. Lembra?|.7
-torvald|Tirem ele da minha _frente_.
+torvald|Abram o *portão*. Ele vai _embora_.
 narradora|Um rei não pode chorar. Então, ele virou de *costas*.|1.1
-narradora|Do outro lado, a Nia também contou. E também ninguém *acreditou*.
+narradora|Os guardas abriram o *portão*. E jogaram o Leif na _neve_. Sem casaco. Sem *ninguém*.
+narradora|Quase ninguém. O Pulga mordeu o guarda. E foi *junto*.
+leif|Você é um lobo muito _feroz_, sabia?
+narradora|Enquanto isso, no Reino do Trevo, a Nia contou a mesma verdade. E também ninguém *acreditou*.
 brana|Um nórdico no meu sangue? _Nunca_!
 nia|Vó, a senhora canta para ele toda *noite*. Só não sabia o _nome_.|1.0
 brana|Tranquem a menina na *torre*!
-narradora|Os portões do norte se abriram. E o Leif saiu andando. Sem casaco. Sem *ninguém*.
-narradora|Quase ninguém. O Pulga mordeu o guarda. E foi *junto*.
-leif|Você é um lobo muito _feroz_, sabia?
-narradora|Lá na torre, a Nia olhou para a tempestade. Depois, para o *lençol*.
+narradora|Da janela da torre, a Nia viu o *irmão* sozinho na tempestade. Depois, ela olhou para o *lençol*.
 nia|Ele é o meu irmão. E eu nunca _erro_.|.8'''
 E[4]='''
 narradora|No exílio do gelo, ninguém dura uma *noite*. O Leif já estava na _segunda_.
