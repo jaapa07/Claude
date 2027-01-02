@@ -1,0 +1,11 @@
+extends StoryScene
+## Alguém escreve no vidro, do outro lado: as letras chegam ao contrário, e só se leem quando a sala se vira (capítulo 25). passo: {x, batidas, antes, texto, nome, le, fim: falas}
+func _cena(p: Dictionary) -> void:
+	hud.cala(); var x: float = p.x; var y := chao(x); await hud.pincel.cobre(0.35); j.aparece(Vector3(x - 1.9, y + 0.05, 0.2), 1.0); var k := 0
+	for v: Villager in m.gente.values(): var gx: float = x + [-3.1, 2.0, -4.1, 3.0][k % 4]; v.segue(0.0); v.poe(Vector3(gx, y, [-0.6, -0.5, -1.0, -0.8][k % 4]), 1.0 if gx < x else -1.0); k += 1
+	cam.cena(Vector3(x - 0.3, y + 2.3, 8.0), Vector3(x - 0.3, y + 1.15, -2.0), 0.1, 44.0); await hud.pincel.lava(0.4)
+	for i in int(p.get("batidas", 0)): await espera(0.75); Sound.toca("cinzel", 0.0, 0.9); cam.treme(0.22); for q in 3: fx.respingo(Vector3(x + randf_range(-4, 4), y + 4.0, -1.0), Vector3.DOWN, 1.6, 5, MirrorBoss.GELO, 0.08, 1.2)
+	await espera(0.6); await falas(p.antes); hud.cala(); var e := Mirror.daqui(); e.embaca(x, 0.7, 0.9); var l := Label3D.new(); l.text = Cast.texto(p.texto); l.font = UiKit.fonte("historia"); l.font_size = 74; l.pixel_size = 0.0040; l.modulate = Color("1a1040"); l.outline_size = 10; l.outline_modulate = Color(0.92, 0.96, 1.0, 0.75); l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; l.no_depth_test = false; l.render_priority = 3; l.outline_render_priority = 2; l.double_sided = true
+	Game.nivel.add_child(l); l.position = Vector3(x, y + 1.95, Mirror.PAREDE + 0.06); l.scale = Vector3(-1, 1, 1); l.modulate.a = 0.0; l.outline_modulate.a = 0.0; var d := Vector3(x, y + 1.9, -3.9); cam.cena(Vector3(x - 0.2, y + 2.1, 3.4), d + Vector3(-0.1, -0.35, 0), 1.3, 42.0); await espera(1.0); Sound.toca("pena", 0.0, 0.7)
+	anima(func(v: float) -> void: l.modulate.a = v; l.outline_modulate.a = v * 0.75, 0.0, 1.0, 1.2); await espera(1.7); await falas(p.vira); hud.cala(); Sound.toca("papel", 0.0, 0.8); anima(func(v: float) -> void: l.scale.x = v, -1.0, 1.0, 0.7); await espera(2.6); await falas(p.le); hud.cala()
+	Sound.toca("escorre", -4.0, 0.9); anima(func(v: float) -> void: l.modulate.a = v; l.outline_modulate.a = v * 0.75, 1.0, 0.0, 0.7); e.embaca(x, 0.0, 1.0); cam.cena(Vector3(x - 0.3, y + 2.3, 8.0), Vector3(x - 0.3, y + 1.0, -2.0), 1.2, 44.0); await espera(0.8); l.queue_free(); await falas(p.fim); hud.cala()

@@ -11,6 +11,7 @@ const NOTAS := [1.0, 1.125, 1.26, 1.5, 1.68, 2.0]
 static var _linhas := {}
 var sozinho := false
 var calado := false                           # cenas tristes: sem elogio e sem nota
+var espelho := false                          # no vidro do capítulo 25 a tinta anda para o outro lado da mão
 var cores: Array = []                         # cor e luz da guia, quando o fundo pede outras
 var _tracos: Array[InkTrail] = []
 var _pediu := false
@@ -34,7 +35,7 @@ static func linhas(nome: String) -> Array:
 ## Devolve a firmeza média da mão, de 0 a 1.
 func conduz(livro: String, plano: Node3D, tracos: Array, leva: Callable, escala := 1.0, fica := false) -> float:
 	var c := Game.jogador.corpo; c.mix.alvo_corpo = 0.0; c.alvo_livro = 1.0; c.livro.folheia(livro, 3, 0.7); c.livro.esvazia(1.0 if livro == "" else 0.0); c.livro.alvo_luz = 0.45; c.alvo_pena = 1.0; c.base("pinta_pronto", 0.35); c.pincel_meio = _meio(plano, tracos); Sound.toca("livro"); await _espera(0.35)
-	var g := BrushGesture.new(); g.sozinho = sozinho; g.escala = escala; g.larg = 0.34 * escala; plano.add_child(g); _gesto = g; if cores.size() == 2: g.cores(cores[0], cores[1])
+	var g := BrushGesture.new(); g.sozinho = sozinho; g.espelho = espelho; g.escala = escala; g.larg = 0.34 * escala; plano.add_child(g); _gesto = g; if cores.size() == 2: g.cores(cores[0], cores[1])
 	g.position.z = 0.03 * escala; var b := GreatBrush.new(); b.esc = 1.25 * escala; add_child(b); _pincel = b; b.surge(c.ponta_da_pena()); b.normal = plano.global_basis.z.normalized(); Sound.toca("nasce", -6.0, 1.3)
 	Game.combate.fx.respingo(c.ponta_da_pena(), Vector3.UP, 2.6, 16, InkFx.AZUL, 0.07, 0.5); var soma := 0.0; var n := tracos.size(); var f: InkTrail = null; var gota := 0.0; var som := 0.0; var fio := 0.0; var est := {"u": 0.0}
 	g.andou.connect(func(k: int, u: float) -> void: est.u = u; leva.call((k + u) / n)); g.fez.connect(func(_k: int, nota: float) -> void: est.nota = nota)

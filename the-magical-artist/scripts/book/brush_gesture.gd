@@ -8,6 +8,7 @@ signal fez(n: int, nota: float)                # traço completo; nota de 0 a 1 
 
 const RAPIDO := 9.0                            # metros por segundo, no máximo, em um desenho de 3 m
 var sozinho := false                           # o robô e o "Pular" pintam sem ninguém
+var espelho := false                           # o dedo vai para um lado e a tinta para o outro; só o rumo conta, nunca a distância
 var larg := 0.32                               # largura da fita de luz
 var escala := 1.0                              # 1 = desenho de uns 3 m
 var ponta := Vector3.ZERO                      # onde o pincel está (mundo)
@@ -116,6 +117,15 @@ func _segue(q: Vector2, folga: float) -> void:
 		a += passo
 	if melhor < folga: _quer = onde; _erro += melhor; _medidas += 1; tocando = true
 
+## No espelho: cada pedaço de risco do dedo, com o lado trocado, empurra a tinta se vai mais ou menos no sentido do traço (até uns 70 graus). Riscar torto só demora mais.
+func _ao_contrario() -> void:
+	for q in _fila:
+		if _ultimo != Vector2.INF:
+			var p := _no_plano(_ultimo); var n := _no_plano(q); var d := (n - p) * Vector2(-1, 1)
+			if d.length() > 1e-4 and d.length() < 9.0: var a := d.normalized().dot(_tan(_quer)); if a > 0.34: _quer = minf(_quer + d.length() * lerpf(0.75, 1.15, a), _total); _medidas += 1; _erro += (1.0 - a) * _folga() * 0.4; tocando = true
+		_ultimo = q
+	_fila.clear(); if _quer > _total * 0.90: _quer = _total
+
 ## Pincel suave: o dedo pode riscar em qualquer canto da tela, sem tapar o desenho. Vale o quanto ele andou no sentido do traço.
 func _de_longe(a: Vector2, b: Vector2) -> void:
 	var p := _no_plano(a); var q := _no_plano(b); if p == Vector2.INF or q == Vector2.INF: return
@@ -127,6 +137,7 @@ func _process(dt: float) -> void:
 	if _ativo:
 		if sozinho: _quer = minf(_quer + dt * 4.6 * escala, _total)
 		elif _ajuda: _quer = minf(_quer + dt * 2.6 * escala, _total)
+		if espelho: _ao_contrario()
 		for q in _fila:
 			var ia := _quer; var de := _ultimo
 			if _ultimo != Vector2.INF:                                                      # um risco rápido chega em poucos pontos: preenche o meio
@@ -135,9 +146,9 @@ func _process(dt: float) -> void:
 			_segue(q, folga); _ultimo = q
 			if suave and _quer - ia < 0.001 * escala and de != Vector2.INF: _de_longe(de, q)
 		_fila.clear(); if suave and not sozinho and _quer > _total * 0.92: _quer = _total
-		_preso = 0.0 if _dedo == -2 or _quer > _antes else _preso + dt; _antes = _quer; if suave and _preso > 2.5: _ajuda = true      # o dedo está ali e a tinta não anda: ela termina sozinha
+		_preso = 0.0 if _dedo == -2 or _quer > _antes else _preso + dt; _antes = _quer; if (suave or espelho) and _preso > (2.5 if suave else 3.5): _ajuda = true      # o dedo está ali e a tinta não anda: ela termina sozinha
 		if _dedo != -1 and not sozinho:                                                   # teclado e controle: apontar no sentido do traço, ou segurar um botão
-			var d := Game.direcao() * Vector2(1, -1); var k := 0.0
+			var d := Game.direcao() * Vector2(-1 if espelho else 1, -1); var k := 0.0
 			if d.length() > 0.3: var a := d.normalized().dot(_tan(_quer)); k = 0.45 + 0.55 * a if a > 0.2 else 0.0
 			elif not Game.toque and (Input.is_action_pressed("atacar") or Input.is_action_pressed("usar") or Input.is_action_pressed("pular")): k = 0.8
 			if k > 0.0: _quer = minf(_quer + dt * 2.7 * k * escala, _total); tocando = true

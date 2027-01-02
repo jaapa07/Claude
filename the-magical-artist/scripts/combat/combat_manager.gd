@@ -70,7 +70,7 @@ func alvo_de(p: Vector3, lado: float, alcance: float) -> InkEnemy:
 	for e in inimigos:
 		if not e.vivo() or not e.alvejavel: continue
 		var d := e.centro() - p; d.y *= 0.5; var l := maxf(d.length() - e.raio, 0.0)
-		if l > alcance: continue
+		if l > alcance or e.miragem and l > 1.9 and alcance < 50.0: continue                     # quem só existe no espelho tem de ser procurado com os olhos
 		if d.x * lado < -0.2: l = l * 1.8 + 1.0
 		if e.clara < 0.5: l += 2.5                                                          # quem está no escuro só é alvo se não houver ninguém na luz
 		if l < nota: nota = l; melhor = e
@@ -84,7 +84,7 @@ func perto_de(p: Vector3, r: float) -> InkEnemy:
 func pontos_de_alvo(p: Vector3, alcance: float) -> Array:
 	var l: Array = []
 	for e in inimigos:
-		if e.vivo() and e.alvejavel and e.centro().distance_to(p) < alcance: l.append(e.centro())
+		if e.vivo() and e.alvejavel and not e.miragem and e.centro().distance_to(p) < alcance: l.append(e.centro())
 	return l
 
 # ---------------------------------------------------------------- golpes do lado do Sakray

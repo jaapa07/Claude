@@ -22,6 +22,7 @@ var festa: FestLights                 # os cordões de lanternas do capítulo 4 
 var pista: ForestRun                   # a corrida do capítulo 6: chão entre um lugar e outro
 var feitos: Array[MapWork] = []        # o que nasceu do mapa (capítulo 5): também é chão
 var gelo: Cold                         # o frio, a neve e a gente parada (mundo 3: scripts/world/cold.gd)
+var espelho: Node3D                            # as paredes e o chão que refletem (capítulo 25: scripts/world/mirror.gd)
 var papel: PaperFloor                          # o chão que vira papel e some (capítulo 22: scripts/world/paper_floor.gd)
 var deserto: Node3D                    # sol que seca a tinta, sombras e toldos (só no Deserto dos Papiros: scripts/world/desert.gd)
 var sol: DirectionalLight3D
@@ -78,6 +79,7 @@ func monta(nome: String) -> void:
 	if dados.has("deserto"): deserto = load("res://scripts/world/desert.gd").new(); add_child(deserto); deserto.monta(self, dados.deserto)
 	if dados.has("gelo"): gelo = Cold.new(); add_child(gelo); gelo.monta(self, dados.gelo)
 	if dados.has("papel"): papel = PaperFloor.new(); add_child(papel); papel.monta(self, dados.papel)
+	if dados.has("espelho"): espelho = load("res://scripts/world/mirror.gd").new(); add_child(espelho); espelho.monta(self, dados.espelho)
 	if dados.has("oficina"): Workshop.new().monta(self, dados.oficina)                # as estátuas e os blocos que caem (capítulo 26)
 	if dados.has("pares"): load("res://scripts/world/pair_work.gd").monta_todos(self, dados.pares)
 
@@ -193,7 +195,7 @@ func _pecas() -> void:
 		mi.position = Vector3(p[1], p[2], p[3])
 		mi.rotation_degrees.y = p[4]
 		mi.scale = Vector3.ONE * p[5]
-		if dados.has("gelo"): mi.set_surface_override_material(0, WorldKit.nevado(p[0], pecas.get(p[0], []).size(), p[3] < -11.5 and PostFx.celular()))
+		if dados.has("gelo") and not p[0].begins_with("ep_eco"): mi.set_surface_override_material(0, WorldKit.nevado(p[0], pecas.get(p[0], []).size(), p[3] < -11.5 and PostFx.celular()))
 		elif (dados.has("festa") or PostFx.celular()) and p[3] < -11.5: mi.set_surface_override_material(0, WorldKit.sem_traco(p[0]))      # lá atrás o contorno não se vê, mas custa o dobro
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if p[3] > -13.0 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if p[0] in SEM_SOMBRA or p[0] in dados.get("sem_sombra", []) or p[0].begins_with("cs_"): mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

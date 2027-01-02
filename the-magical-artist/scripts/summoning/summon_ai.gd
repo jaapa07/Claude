@@ -43,7 +43,7 @@ func alvo(alcance := 9.0) -> InkEnemy:
 	if ordem == "comigo": return Game.combate.alvo_de(global_position, lado, alcance)
 	var de := posto if ordem == "guarda" else global_position; var longe := 7.5 if ordem == "guarda" else 60.0; var melhor: InkEnemy = null
 	for e in Game.combate.inimigos:
-		if not e.vivo() or not e.alvejavel: continue
+		if not e.vivo() or not e.alvejavel or e.miragem: continue
 		var l := absf(e.global_position.x - de.x) - (3.0 if e.meta else 0.0)
 		if l < longe: longe = l; melhor = e
 	return melhor

@@ -33,11 +33,13 @@ var rendido := false                           # vencido, mas ainda em cena (che
 var yaw := 0.0
 var clara := 1.0                               # de noite: 0 no escuro (só um vulto), 1 na luz de uma lanterna
 var com_que := ""                              # o golpe que está chegando agora (o Monge só cai com o pesado ou com som)
+var miragem := false                           # só existe do outro lado do espelho: a mira não o acha de longe (scripts/world/mirror.gd)
 var tres_quartos := false                      # mostra a cara para a câmera
 
 func _ready() -> void:
 	ficha = load("res://data/enemies/%s.tres" % tipo); vida_max = ficha.vida * (escala if escala < 1.0 else 1.0); vida = vida_max; escala *= ficha.escala; raio = ficha.raio * escala / ficha.escala; alto = ficha.alto * escala / ficha.escala
 	_corpo(); cores(HOSTIL if hostil else AMIGO); param("some", 1.0); if _de_noite(): param("da_noite", 1.0); clara = 0.0
+	if miragem and Game.nivel and Game.nivel.espelho: Game.nivel.espelho.poe_modo(self, "so_la")
 	muda("nasce")
 
 func _carrega(tex := true) -> void:

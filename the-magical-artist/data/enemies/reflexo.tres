@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemy_ai/enemy_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+nome = "O Reflexo"
+vida = 520.0
+dano = 16.0
+velocidade = 2.1
+raio = 0.7
+alto = 2.4
+escala = 1.18
+tinta = 50.0
+brilho = 40.0
+imagens = 0
+pagina = ""

@@ -47,6 +47,12 @@ Plano dos capítulos 19 a 27. A base é `docs/ROTEIRO.md`; aqui está o que se f
 - **Página da Armadura** (`data/summons/armadura.tres`, `scripts/summoning/armor_summon.gd`).
 - **Oficina** (`tools/arte/oficina.py` e `nivel_oficina.py`): arco, pedestal, bloco por talhar, estante de potes, bancada, rosto gigante, parede com janela que abre, cadeira de balanço, blocos que caem, globo de neve.
 
+## O que o 25 deixou pronto
+- **Espelho barato** (`scripts/world/mirror.gd`, `"espelho"` na fase): sem segunda câmera, desenha de novo só quem importa do outro lado do vidro e embaixo do chão. Cada um pode existir nos dois lados, só lá ou só cá. Inimigo só do espelho: `{"miragem": true}` na onda.
+- **Traço invertido** (`mirror_stroke.gd`): `MirrorStroke.risca(...)` em qualquer cena.
+- **Espadas Flutuantes** (`swords_summon.gd`): três lâminas, uma por golpe; acham quem só existe no espelho.
+- O modelo do Reflexo está pedido à Arte; até chegar, o corpo é o do Sincelo com elmo de chifres.
+
 ## O que o 24 deixou pronto
 - **Coisas que só abrem a dois** (`scripts/world/pair_work.gd`): qualquer fase liga com `"pares"` no arquivo. Grade, ponte levadiça e portão. Nascem abertas; a história fecha.
 - **Amigo desenhado** (`scripts/npc/drawn_friend.gd`): papel claro com traço azul, no corpo de qualquer personagem. Anda, segura, bate, não fala, e se desfaz.
@@ -143,3 +149,7 @@ Escolhas feitas para não parar. Todas são fáceis de trocar: nomes em `data/el
 | O fio roxo (26) | escorrega do pulso dele e vai embora; ele nunca o tinha visto | Sakray guarda o fio |
 | O Escultor depois da luta (26) | fica e segura a escada enquanto o gelo derrete | desce com o grupo para a praça |
 | O bigode do {dylan} (26) | fica até o fim da escada | some assim que o tempo volta |
+| Quem vai com ele no 25 | sozinho na primeira missão; os outros seguiram de longe | o grupo inteiro já entra junto |
+| A primeira palavra do Bjorn (25) | "Cheguei.", baixinho | o próprio nome, ou um grito que não derruba nada |
+| O recado no espelho (25) | "Cinco. Que sala cheia. Uma hora alguém sai." | só as três batidas, sem letra |
+| A altura da dificuldade do Reflexo (25) | perto de 1 minuto e 15 de luta, com duas ou três puxadas | mais curto, sem a fase das três imagens |

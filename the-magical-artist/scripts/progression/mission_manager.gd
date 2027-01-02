@@ -115,6 +115,7 @@ func simula(n: int, cap := capitulo) -> Dictionary:
 					elif p.que == "vida": d.vida_max += float(p.quanto)
 					elif p.que == "tinteiro": d.tinteiros.append(p.cor)
 					elif p.que == "pesado": d.pesado = true
+				"jogo" when p.get("nome", "") == "mirror_bridge": d.lacunas.append(p.id)
 				"jogo": for q: String in p.get("simula", []): if q not in d.acordados: d.acordados.append(q)
 				"cena":
 					if p.nome == "wolf_page": d.paginas.append("lobo")
@@ -153,6 +154,7 @@ func prepara(n: int) -> void:
 		_poe_brindes(); passeio.prepara(mundo)
 	Game.sem_livro = (lista()[n].get("inicio", {}) if n < lista().size() else {}).get("sem_livro", false); Game.jogador.corpo.livro.visible = false; Game.invocacoes.ordens = capitulo > 7; Game.combate.coisas.refaz(); Game.combate.gotas.refaz(); segredos.refaz()
 	for k: String in Game.dados.lacunas: if _lacunas().has(k): _lacunas()[k].ja(); _lacunas()[k].visible = true
+	if mundo.get("espelho") and _lacunas().has("ponte_espelho") and "ponte_espelho" in Game.dados.lacunas: mundo.espelho.reflete(_lacunas().ponte_espelho)
 	for k: String in Game.dados.fechaduras: if fechaduras().has(k): fechaduras()[k].ja()
 	for k: String in gente: (gente[k] as Villager).poe_estado(Cast.estado(k))
 	for k: String in folhas.keys(): if k in Game.dados.vestigios: (folhas[k] as Node).queue_free(); folhas.erase(k)
@@ -600,7 +602,7 @@ func _luta(p: Dictionary) -> void:
 		_arena(a, p.get("dist", 11.6)); Sound.musica(p.get("musica", "combate"), 0.8); var ok := true; var conta := Vector2i.ZERO; var quem := ""; for onda: Array in p.ondas: conta.y += onda.size()
 		for onda: Array in p.ondas:
 			var atraso := 0.0
-			for q: Array in onda: var x: float = clampf(float(q[1]), a.x + 1.0, a.y - 1.0); Game.combate.cria(q[0], Vector3(x, Game.nivel.altura(x), q[2] if q.size() > 2 else 0.0), {"arena": a, "nasce_t": atraso}); atraso += 0.28
+			for q: Array in onda: var x: float = clampf(float(q[1]), a.x + 1.0, a.y - 1.0); Game.combate.cria(q[0], Vector3(x, Game.nivel.altura(x), q[2] if q.size() > 2 else 0.0), {"arena": a, "nasce_t": atraso}.merged(q[3] if q.size() > 3 else {})); atraso += 0.28
 			if p.has("roda"): await _danca_antes(p)
 			while is_inside_tree() and Game.combate.vivos() > 0 and j.estado != PlayerController.VENCIDO: await get_tree().process_frame
 			if j.estado == PlayerController.VENCIDO: ok = false; conta.x += onda.size() - mini(Game.combate.vivos(), onda.size()); quem = onda[-1][0]; break

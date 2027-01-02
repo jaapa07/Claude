@@ -140,6 +140,11 @@ func _prepara(capitulo: int) -> void:
 		for a: String in ["neve", "mundo_neve", "casca", "relogio", "tela"]: l["res://assets/environments/gelo/%s.gdshader" % a] = _efeito.bind(cl, "res://assets/environments/gelo/%s.gdshader" % a)
 		for a: String in ["res://assets/environments/gelo/borda.webp", "res://assets/environments/deserto/areia.webp"]: l[a] = _pintura.bind(cl, a)
 		for a: String in ["world/cold", "world/bonfire", "world/still_time", "world/workshop", "npc/frozen_person", "story/hammer_beat", "story/next_instant", "story/sculptor_fight", "story/moment_stage", "summoning/armor_summon", "enemy_ai/sculptor_boss", "enemy_ai/ice_shard", "enemy_ai/icicle_enemy", "enemy_ai/monk_enemy", "enemy_ai/frame_enemy"]: l[a] = _segura.bind("res://scripts/%s.gd" % a)
+	if Chapters.fase(capitulo) == "espelhos":      # o castelo de espelhos (capítulo 25): o vidro, as cópias do outro lado e o cavaleiro que só existe lá
+		for a: String in ["neve", "mundo_neve", "casca", "vidro"]: l["res://assets/environments/gelo/%s.gdshader" % a] = _efeito.bind(cl, "res://assets/environments/gelo/%s.gdshader" % a)
+		for a: String in ["res://assets/environments/gelo/borda.webp", "res://assets/environments/deserto/areia.webp"]: l[a] = _pintura.bind(cl, a)
+		for a: String in ["world/cold", "world/bonfire", "world/mirror", "story/mirror_stroke", "enemy_ai/icicle_enemy", "enemy_ai/mirror_boss", "summoning/swords_summon"]: l[a] = _segura.bind("res://scripts/%s.gd" % a)
+		usa["sincelo"] = true
 	if Chapters.fase(capitulo) == "mosteiro":      # o mosteiro (capítulo 21): o mesmo inverno, o círculo do som, as paredes de gelo e os monges
 		for a: String in ["neve", "mundo_neve", "casca", "som"]: l["res://assets/environments/gelo/%s.gdshader" % a] = _efeito.bind(cl, "res://assets/environments/gelo/%s.gdshader" % a)
 		for a: String in ["res://assets/environments/gelo/borda.webp", "res://assets/environments/deserto/areia.webp"]: l[a] = _pintura.bind(cl, a)
