@@ -388,7 +388,7 @@ func _le_historia(dt: float) -> void:
 func _convite() -> bool:
 	if _pula and Game.missoes.pegadas._opcoes.is_empty() and Game.missoes.convite_extra == "" and Game.hud.oferta != "Mergulhar" and not (Game.missoes.alvo_x != INF and Game.missoes.noite.ao_alcance(Game.jogador.global_position) != null) or Game.hud.oferta == "" or Game.pedido("telas") or Game.missoes.explorando and Game.hud.oferta == Game.missoes.roteiro.depois.sair and not Game.missoes.para_abrir().is_empty(): return false
 	var k := roundi(Game.jogador.global_position.x / 4.0); if int(_teima.get(k, 0)) > 3: return false
-	_anda(0); _segura("defender", false); if not _toque.has("usar") and float(_pausa.get("usar", 0.0)) <= 0.0: _aperta("usar", 4); _pausa["usar"] = 0.8; _teima[k] = int(_teima.get(k, 0)) + int(Game.missoes.noite.ao_alcance(Game.jogador.global_position) == null and Game.missoes.convite_extra == "" and Game.missoes.portas == null); if _teima[k] == 4: diz("DEFEITO: apertou %s e nada aconteceu" % Game.hud.oferta)
+	_anda(0); _segura("defender", false); if not _toque.has("usar") and float(_pausa.get("usar", 0.0)) <= 0.0: _aperta("usar", 4); _pausa["usar"] = 0.8; _teima[k] = int(_teima.get(k, 0)) + int(Game.jogador.livre() and Game.missoes.noite.ao_alcance(Game.jogador.global_position) == null and Game.missoes.convite_extra == "" and Game.missoes.portas == null); if _teima[k] == 4: diz("DEFEITO: apertou %s e nada aconteceu" % Game.hud.oferta)
 	return true
 
 ## Ferido e com o monstro longe: segura o livro até ficar inteiro.
@@ -454,7 +454,7 @@ func _segue(dt: float) -> void:
 	if Game.missoes.pede != "" and Game.combate.vivos() == 0: _aperta(Game.missoes.pede, 4)
 	if Game.missoes.fareja and Game.invocacoes.impede("lobo") == "" and Game.invocacoes.ativa("lobo") == null and "lobo" in Game.dados.atalhos: _aperta("pagina_%d" % (Game.dados.atalhos.find("lobo") + 1)); return
 	if _de_noite(Game.jogador.global_position, false): return
-	if (not Game.pedido("desvia") or Game.missoes.convite_extra != "" or Game.hud.oferta == "Mergulhar" or Game.missoes.noite.procurando or not Game.missoes.pegadas._opcoes.is_empty()) and _convite(): return
+	if (not Game.pedido("desvia") or Game.missoes.alvo_x != INF and Game.missoes.noite.ao_alcance(Game.jogador.global_position) != null or Game.missoes.convite_extra != "" or Game.hud.oferta == "Mergulhar" or Game.missoes.noite.procurando or not Game.missoes.pegadas._opcoes.is_empty()) and _convite(): return
 	if _pesa(): return
 	_segura("defender", false); var j := Game.jogador; if _retoca(j, true): return
 	if Game.missoes.pede_salto and j.is_on_floor(): _anda(0); _aperta("pular", 4); return

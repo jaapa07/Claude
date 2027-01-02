@@ -205,6 +205,9 @@ godot --headless --path . --fixed-fps 60 -- --robo
 | `--traca` | escreve a cada segundo onde ele está e para onde quer ir (para achar onde trava) |
 | `--ritmo` | joga no passo de uma pessoa (lê, pinta com a mão) e mede quanto tempo as mãos ficam paradas |
 | `--parado` | junto de `--ritmo`: ninguém encosta nas folhas da história (elas precisam se pintar sozinhas) |
+| `--rumo` | a cada espera fica parado 9 s (ou `--rumo=20`) e escreve o que a tela diz: objetivo, dica, convite, voz e seta. Serve para achar onde alguém ficaria perdido |
+| `--desvia` | anda para o lado errado, passa do ponto e recusa o que é opcional |
+| `--estreias` | escreve cada arquivo e cada efeito que aparece pela primeira vez no meio do jogo; `[pronto]` é o que já tinha sido preparado |
 | `--criterios --missao=8` | não joga a história: mede os critérios da seção 18 do GDD (página pelo livro e por atalho, duração de cada invocação, onça achando o alvo, escudo, resposta do Sakray com três invocações, peso da luta cheia). Com tela e `--fotos=pasta`, fotografa a página virando volume |
 
 Fotos de um momento exato (precisa de tela; em servidor, use `xvfb-run`):
