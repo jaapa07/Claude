@@ -109,3 +109,4 @@ O autor pediu uma pausa no fim do mundo 3. O 28 está pronto em rascunho. O 29, 
 - **A lembrança que some do diário (29):** escolha do jogador entre três. Alternativa: a Morgana escolhe, e dói mais, mas tira a mão dele.
 - **O Afogado triste em vez de assustador.** Eles são os que sobem no 36; se metessem medo de verdade, a subida perderia o sentido.
 - **Três capítulos seguidos sem chefe (33 a 35).** Se ficar parado demais, o 34 aguenta uma luta grande com os amigos no fim.
+- **Desenhos começados, à espera (projeto em pausa):** quatro opções do Gunnar (`gun1` a `gun4`) e quatro da Morgana (`mor1` a `mor4`), duas versões de cada, em `tools/arte/desenhos_m4/`. Ninguém viu nem escolheu ainda. Faltam a Cantora do Fundo, a Traça, o Afogado e o Anzol. Nenhum 3D foi feito a partir deles.

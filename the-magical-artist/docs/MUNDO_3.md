@@ -104,7 +104,7 @@ Kits da vila, do navio e do mar com **neve por sombreador** (`mundo_neve.gdshade
 | Monge de Gelo | `assets/creatures/monge.glb`, 2,35 m (a casca é peça à parte) | 10.223 | 9: parado, anda, palma, pisa, dano, quebra, levanta, nasce, morre | `tools/arte/mundo3.py` |
 | Fera Sem Rosto | `assets/creatures/fera.glb`, 3 m de altura | 16.715 | 12: parado, anda, corre, investida, patada, bote, avisa, uiva, hesita, dano, cai, caido | `tools/arte/mundo3_fera.py` |
 | Moldura | `assets/creatures/moldura.glb`, 1,95 m (a tela recebe o rosto de quem foi preso) | 7.354 | 9: parado, anda, morde, engole, cospe, dano, tonta, nasce, morre | `tools/arte/moldura.py` |
-| O Escultor | `assets/creatures/escultor.glb`, 2,25 m; o pó do nariz é `escultor_po.glb` | 16.100 | 30, com as três batidas, `tonto`, `devolve` e os do mundo 5: `fios` e `puxado` | `tools/arte/mundo3.py` |
+| O Escultor | `assets/creatures/escultor.glb`, 2,25 m; a cabeça é a malha `cabeca`, com pintura própria (`escultor_rosto.png`); o pó no nariz é `e.param("po", 0 a 1)` | 26.469 | 30, com as três batidas, `tonto`, `devolve` e os do mundo 5: `fios` e `puxado` | `tools/arte/mundo3.py` e `escultor_cabeca.py` |
 | O Reflexo | `assets/creatures/reflexo.glb`, 2,3 m sem os chifres (viseira no osso `visor`) | 8.679 | 10: parado, anda, corte, desce, estocada, tonto, dano, entra, visor, morre | `tools/arte/mundo3.py` |
 
 **Situação:** os capítulos 19 a 24 estão abertos para quem joga. O 26 está inteiro e escondido (`"rascunho": true`); o 25 (`docs/capitulos/25_o_castelo_de_espelhos.md`) e o 27 (`docs/capitulos/27_degelo.md`) também. O mundo 3 está inteiro. O modelo do Escultor já está no jogo.
@@ -123,7 +123,9 @@ Escolhas feitas para não parar. Todas são fáceis de trocar: nomes em `data/el
 | Sincelo, desenho | guerreiro de chapéu largo (opção 1), com capa de palha no modelo 3D em vez da armadura do desenho | duende de pingentes, menor e mais engraçado |
 | Bjorn | opção 1: cabelo comprido preso e barba curta, com o colar de contas e as manoplas por cima | monge careca com o colar de contas; rapaz magro de camisa branca |
 | Monge de Gelo, desenho | capuz sem rosto, robe claro, punhos e ombros de gelo | barba de gelo; armadura cinza |
-| O Escultor, desenho | homem de prata, calmo e triste (opção 1), escolhido pela coordenação para não parar; ainda não aprovado | metade gelo, de preto |
+| O Escultor, rosto | o **retrato das falas** (`escultor.webp`) foi **aprovado pelo autor** ("está ótimo"); a cabeça 3D foi refeita a partir dele e espera o olhar do autor | nenhuma: o retrato não muda |
+| O Escultor, corpo | homem de prata, calmo e triste (opção 1), escolhido pela coordenação; o autor ainda não comentou o corpo | metade gelo, de preto |
+| A despedida (26) | um quadro de tela cheia, ele com pó no nariz e ela rindo, atrás das falas (`assets/environments/gelo/quadro_po.webp`) | sem o arquivo, a cena volta sozinha para a câmera de perto |
 | Fim do 20 | ela devolve o livro e deixa meia página, que Sakray termina | ela só devolve o livro, e a página vem do rosto, no 22 |
 | Nome da Freya no 20 | continua "???" até o rosto voltar, no 22 | ela diz o nome na toca |
 | Fundo do 19 | montanhas, sol baixo e castelo longe | mais frio e sem sol; montanha refletida |
