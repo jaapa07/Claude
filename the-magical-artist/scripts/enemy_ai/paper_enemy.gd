@@ -18,7 +18,7 @@ const ENCHARCA := 9.0
 static var _disse := 0.0
 
 func _corpo() -> void:
-	boneco = PaperSakray.new(); add_child(boneco); modelo = boneco; mats = boneco.mats; firme = 0.8; boneco.scale = Vector3.ONE * escala
+	boneco = PaperSakray.new(true); add_child(boneco); modelo = boneco; mats = boneco.mats; firme = 0.8; boneco.scale = Vector3.ONE * escala
 	_fita = InkTrail.new(); _fita._cores(Color("241a4a"), Color("7a4bd0"), Color("e9ddff"), 1.0, 0.5); _fita.vida = 0.26; _fita.max_pontos = 26; add_child(_fita)
 func toca(n: String, fade := 0.12, v := 1.0) -> void: boneco.toca(n, fade, v)
 func faz(e: String) -> void: muda(e)

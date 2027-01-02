@@ -633,7 +633,7 @@ func _fim_arena(p: Dictionary) -> void:
 	em_luta = false; Game.cam.luta = {}; _limites(); Game.hud.chefe(null); if p.get("depois", "exploracao") != "": Sound.musica(p.get("depois", "exploracao"), 2.4)
 
 func _luta(p: Dictionary) -> void:
-	var a := Vector2(p.arena[0], p.arena[1]); var j := Game.jogador; Game.folga = 0.0
+	var a := Vector2(p.arena[0], p.arena[1]); var j := Game.jogador; Game.folga = 0.0; var fora: OffStage = OffStage.new(self, p.alivia if p.alivia is Array else []) if p.has("alivia") else null; if fora: add_child(fora)
 	while is_inside_tree():
 		var lb := bichos.lobo if p.get("lobo", false) and is_instance_valid(bichos.lobo) else null; if lb: lb.luta_junto(true, Vector3(p.guarda, 0, 0) if p.has("guarda") else null)
 		_arena(a, p.get("dist", 11.6)); Sound.musica(p.get("musica", "combate"), 0.8); var ok := true; var conta := Vector2i.ZERO; var quem := ""; for onda: Array in p.ondas: conta.y += onda.size()
@@ -650,6 +650,7 @@ func _luta(p: Dictionary) -> void:
 	Game.dados.marcas.erase(_chave_da_luta())
 	if j.estado == PlayerController.VENCIDO: j.levanta()
 	if p.get("lobo", false) and is_instance_valid(bichos.lobo): bichos.lobo.luta_junto(false)
+	if fora: fora.volta()
 	Game.combate.limpa(); _fim_arena(p)
 
 ## Os Imitadores entram dançando em volta da roda; as lanternas trocam de cor e só então a luta começa. roda: [x, raio x, raio z, segundos]

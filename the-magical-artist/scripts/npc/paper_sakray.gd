@@ -5,10 +5,12 @@ var ap: AnimationPlayer
 var skel: Skeleton3D
 var mats: Array[ShaderMaterial] = []
 
-func _init() -> void:
+## `leve`: a folha das lutas, com 5 mil triângulos (tools/arte/papel_leve.gd). De perto, nas cenas, vale a inteira.
+func _init(leve := false) -> void:
 	var o: Node3D = (load("res://assets/characters/sakray/sakray.glb") as PackedScene).instantiate(); add_child(o); ap = o.find_children("*", "AnimationPlayer", true, false)[0]; skel = o.find_children("*", "Skeleton3D", true, false)[0]; ap.playback_default_blend_time = 0.18
 	for n in ap.get_animation_list(): ap.get_animation(n).loop_mode = Animation.LOOP_LINEAR if n in ["parado", "andar", "correr", "nadar", "boiar"] else Animation.LOOP_NONE
 	for m in InkMaterials.malhas(o):
+		if leve: m.mesh = load("res://assets/characters/sakray/papel_leve.res")
 		m.extra_cull_margin = 2.0; m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF                       # papel não faz sombra: é por aí que se conhece
 		var mt := ShaderMaterial.new(); mt.shader = load("res://assets/shaders/papel_vivo.gdshader"); var c := ShaderMaterial.new(); c.shader = load("res://assets/shaders/ink_outline.gdshader"); c.set_shader_parameter("largura", 2.4); c.set_shader_parameter("cor", Color("241a4a")); c.set_shader_parameter("cor_da_peca", 0.0); mt.next_pass = c
 		for s in m.mesh.get_surface_count():

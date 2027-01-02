@@ -34,6 +34,7 @@ func _abre_leque() -> void:
 		var w := InkWeapon.new(LEQUE[i]); add_child(w); w.visible = false; armas.append({"arma": w, "portal": p, "i": i, "solta": -1.0, "alvo": Vector3.ZERO, "ini": 0.62 + 0.075 * i, "de": Vector3.ZERO, "fim": false})
 	for s: float in [-1.0, 1.0]:
 		var p := LightPortal.new(0.95); add_child(p); p.position = Vector3(s * 1.85, 0.98, 0.55); p.aponta(Vector3(s * 0.35, 0.0, 1.0)); portais.append(p); var w := InkWeapon.new("escudo" if s < 0 else "escudo2"); add_child(w); w.visible = false; w.set_meta("portal", p); w.set_meta("lado", s); escudos.append(w)
+	for w: Node in find_children("*", "MeshInstance3D", true, false): if w.mesh is ArrayMesh: w.lod_bias = 0.12        # nove armas no ar, em pleno clarão: bastam as versões leves
 
 func _process(dt: float) -> void:
 	var a := t; t += dt
