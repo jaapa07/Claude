@@ -147,30 +147,32 @@ nia|Qual é o _plano_?
 leif|Ficar no *meio*.
 narradora|E, lá embaixo, no fundo do abismo, alguém deu um *uivo*.|.9'''
 E[6]='''
-narradora|Dois mil guerreiros. Uma ponte. E duas crianças correndo para o *meio*.
-corvo|Atacar, _majestades_! Agora!
-torvald|Pela minha *filha*!
-brana|Pelo meu _filho_!
-narradora|O chão tremeu. O machado subiu. A corda do arco *esticou*.|.6
+narradora|O Corvo chegou antes das crianças. E contou a pior _mentira_ de todas.
+corvo|Majestade! Os celtas acabaram com o seu _neto_!
+corvo|Majestade! Os nórdicos acabaram com a sua _neta_!
+narradora|Não era verdade. Mas os dois acreditaram. E levaram *dois mil* guerreiros para a ponte.
+torvald|Pelo meu *neto*!
+brana|Pela minha *neta*!
+narradora|Só que os netos estavam *vivos*. E correndo para o *meio* da batalha.|.5
 leif|Chega! Chega de *guerra*!
 narradora|Ninguém parou. Era barulho _demais_.
-narradora|O rei levantou o machado. Mas quem estava na frente dele era a *Nia*.
-nia|O senhor ensinou o Leif a *nadar*. Quem ia ensinar a _mim_?|.9
-narradora|O machado parou no *ar*. Ela tinha os olhos da Astrid.
-torvald|Astrid? É *você*?
-nia|Não. Eu sou a *neta* que o senhor não conheceu.|.8
-narradora|Só que a flecha da rainha já tinha _saído_. E ia direto no *Leif*.|1.2
-narradora|O rei era velho. Pesado. Lento. Mas, naquele dia, ele foi mais *rápido* do que uma flecha.|1.0
+narradora|No meio da confusão, o rei levantou o machado contra uma menina celta. Era a *Nia*.
+nia|Espera! Eu sou a irmã do *Leif*! Eu sou a sua *neta*!|.8
+narradora|O machado parou no *ar*.
+torvald|Você tem os olhos da minha *filha*.|.8
+narradora|Mas, do outro lado, a rainha não viu nada disso. Ela só viu um menino *nórdico*. E mirou nele.
+nia|Vovó, não! Ele é o meu *irmão*!
+narradora|Tarde demais. A flecha já tinha _saído_. E ia direto no *Leif*.|.9
+narradora|O rei era velho, pesado e lento. Mas ele correu. E se jogou na *frente* do neto.|1.0
 leif|Vovô! Não! *Vovô*!
-torvald|Eu virei de costas uma vez, menino. Duas, *não*.|.8
-narradora|O arco caiu da mão da _rainha_.
+torvald|Eu virei de costas para você uma vez. Duas, *não*.|.8
 brana|O que foi que eu *fiz*?
-torvald|O mesmo que eu. Doze anos. Pelo motivo _errado_.
-leif|O pai e a mãe estão *vivos*. No gelo. De mãos dadas.
+leif|Foi o *Corvo*! Ele prendeu o pai e a mãe no _gelo_. Eles estão *vivos*!
+narradora|Aí, os dois reinos entenderam. Doze anos de guerra. Por causa de uma _mentira_.
 narradora|Caiu um machado. Depois, uma flecha. Depois, *duas mil*.|.9
 olaf|Então, não foi por causa da _ovelha_?
 finn|E nem por causa do *queijo*.
-narradora|Mas, no alto da ponte, tinha alguém que não estava _gostando_.
+narradora|E todo mundo olhou para o alto da *ponte*. O Corvo tinha sido _descoberto_.
 corvo|Paz? Eu vou mostrar para vocês o que é *inverno*!
 narradora|E o Corvo cresceu. Até *tapar* o sol.|.9'''
 E[7]='''
