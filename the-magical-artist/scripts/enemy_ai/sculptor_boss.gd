@@ -31,8 +31,11 @@ func _corpo() -> void:
 	_emprestado = not ResourceLoader.exists("res://assets/creatures/escultor.glb")
 	if _emprestado: BigBoss.fichas()[tipo]["modelo"] = "res://assets/creatures/monge"
 	super()
-	for m in InkMaterials.malhas(modelo):       # a cabeça tem pintura própria, luz macia e a marca do pó (param "po", de 0 a 1)
-		if String(m.name).begins_with("cabeca"): var mt: ShaderMaterial = m.get_surface_override_material(0); mt.shader = load("res://assets/creatures/escultor_rosto.gdshader"); mt.set_shader_parameter("tex", load("res://assets/creatures/escultor_rosto.png")); mt.set_shader_parameter("tex_po", load("res://assets/creatures/escultor_po.png"))
+	for m in InkMaterials.malhas(modelo):       # modelo pintado pelo autor: luz macia em tudo, para a sombra dura não apagar o bordado. A cabeça tem folha própria e a marca do pó (param "po", de 0 a 1)
+		var mt := m.get_surface_override_material(0) as ShaderMaterial; if not mt or _emprestado: continue
+		mt.shader = load("res://assets/creatures/escultor_rosto.gdshader")
+		if String(m.name).begins_with("cabeca"): mt.set_shader_parameter("tex", load("res://assets/creatures/escultor_rosto.png")); mt.set_shader_parameter("tex_po", load("res://assets/creatures/escultor_po.png"))
+		else: mt.set_shader_parameter("acende", 1.0)
 func _ready() -> void:
 	super(); if ator: return
 	vida = vida_max * recomeco; while fase + 1 < d.fases.size() and vida <= vida_max * float(d.fases[fase + 1].ate): fase += 1

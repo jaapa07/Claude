@@ -1,12 +1,15 @@
 shader_type spatial;
 render_mode unshaded, cull_back;
-// A cabeça do Escultor: a mesma tinta do corpo (nasce, leva azul, derrete e pisca junto), com a luz macia dos moradores, porque a câmera chega perto.
+// O Escultor inteiro (modelo pintado pelo autor): a mesma tinta do corpo (nasce, leva azul, derrete e pisca junto), com a luz macia dos moradores, porque a câmera chega perto.
 #include "res://assets/creatures/raiva/raiva.gdshaderinc"
 uniform sampler2D tex : source_color, filter_linear_mipmap_anisotropic, hint_default_white;
 uniform sampler2D tex_po : source_color, filter_linear_mipmap, hint_default_black;            // onde o pó de gelo fica na pele
 uniform float po : hint_range(0.0, 1.0) = 0.0;                                                // 0 = rosto limpo, 1 = o pó pegou
 uniform vec4 plano : source_color = vec4(0.30, 0.03, 0.05, 1.0);
 uniform vec4 borda : source_color = vec4(0.84, 0.10, 0.06, 1.0);
+uniform vec4 veio : source_color = vec4(0.50, 0.05, 0.03, 1.0);
+uniform float energia = 1.0;
+uniform float acende : hint_range(0.0, 1.0) = 0.0;                                            // 1 no corpo: o alfa da folha é o gelo do cajado e do martelo
 uniform float flash : hint_range(0.0, 1.0) = 0.0;
 uniform vec3 luz = vec3(-0.25, 0.62, 0.75);
 varying vec3 v_wp;
@@ -21,7 +24,7 @@ void vertex() {
 }
 void fragment() {
 	float falta = 1.0; if (risca < 1.0) { falta = risca * 1.12 - ordem(v_wp, v_dir); if (falta < 0.0) discard; }
-	vec3 corpo = texture(tex, UV).rgb, vis = normalize(INV_VIEW_MATRIX[3].xyz - v_wp), nn = normalize(v_n); float fr = 1.0 - max(dot(nn, vis), 0.0), l = dot(nn, normalize(luz)) * 0.5 + 0.5; float az = 0.0, frente = 0.0;
+	vec4 t = texture(tex, UV); vec3 corpo = t.rgb, vis = normalize(INV_VIEW_MATRIX[3].xyz - v_wp), nn = normalize(v_n); float fr = 1.0 - max(dot(nn, vis), 0.0), l = dot(nn, normalize(luz)) * 0.5 + 0.5; float az = 0.0, frente = 0.0;
 	if (po > 0.0) {                                                                          // o pó pousado: neve clara com a sombra azulada logo abaixo
 		float q = texture(tex_po, UV).r, s = texture(tex_po, UV - vec2(-0.002, 0.007)).r, k = 1.06 - po * 0.75; corpo = mix(corpo, corpo * vec3(0.66, 0.74, 0.95), smoothstep(1.0 - po, k, s) * step(0.02, s)); corpo = mix(corpo, vec3(1.0), smoothstep(1.0 - po, k, q) * step(0.02, q));
 	}
@@ -30,7 +33,8 @@ void fragment() {
 	}
 	vec3 c = corpo * mix(vec3(0.80, 0.78, 0.90), vec3(1.0), smoothstep(0.16, 0.44, l)) * mix(vec3(0.62, 0.56, 0.74), vec3(1.0), smoothstep(0.45, 0.95, v_ao));
 	c = mix(c, mix(borda.rgb, vec3(0.13, 0.33, 1.0), az), smoothstep(0.78, 0.92, fr) * 0.35);
+	c += mix(veio.rgb, vec3(0.30, 0.70, 1.0), az) * max(t.a - 0.094, 0.0) * 1.104 * acende * energia;
 	if (volume < 1.0) { float ce = texture(ink_tex, vec2(v_wp.x * 0.12, v_wp.y * 2.6)).r; c = mix(c, borda.rgb * mix(0.62, 1.08, smoothstep(0.35, 0.65, ce)), 1.0 - smoothstep(0.15, 0.95, volume + (ce - 0.5) * 0.3)); }
 	c = mix(c, vec3(0.75, 0.95, 1.0), frente * 0.9); if (risca < 1.0) c = mix(c, borda.rgb * 1.25 + 0.10, smoothstep(0.05, 0.0, falta));
-	ALBEDO = mix(c * vec3(0.86, 0.86, 0.88), vec3(1.0), flash);
+	ALBEDO = mix(c * mix(vec3(0.86, 0.86, 0.88), vec3(0.95), acende), vec3(1.0), flash);
 }

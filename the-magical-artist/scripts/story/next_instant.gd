@@ -23,7 +23,7 @@ static func poe_ela(x: float, z: float) -> FrozenPerson:
 	ela = FrozenPerson.new([x, z, -46.0, "festeira", 1, 3, "ri", 0.42, 1, 1.12]); Game.nivel.add_child(ela); ela.position = Vector3(x, Game.nivel.altura(x), z); ela._cores = [Color("a9cfee"), Color("f4f9ff"), Color("f3d9c4"), Color("6a4428")]; ela.geada(1.0)
 	var at := BoneAttachment3D.new(); at.bone_name = "rosto"; ela.corpo.skel.add_child(at); var c := CylinderMesh.new(); c.top_radius = 0.008; c.bottom_radius = 0.014; c.height = 0.42; var mi := MeshInstance3D.new(); mi.mesh = c; var mt := StandardMaterial3D.new(); mt.albedo_color = Color("d9a23a"); mt.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; mi.material_override = mt; at.add_child(mi); mi.position = Vector3(0.0, 0.20, -0.16); mi.rotation = Vector3(0.1, 0, 1.15); return ela
 
-const NARIZ := Vector3(0.0, 0.1056, 0.1250)              # a ponta do nariz dele, a partir do osso da cabeça (sai de tools/arte/escultor_cabeca.py)
+const NARIZ := Vector3(0.0050, 0.0718, 0.1812)              # a ponta do nariz dele, a partir do osso da cabeça (sai de tools/arte/escultor_modelo.py)
 func nariz(e: SculptorBoss) -> Vector3: return e.skel.global_transform * (e.skel.get_bone_global_pose(e.skel.find_bone("head")) * NARIZ)
 const PINTURA := "res://assets/environments/gelo/quadro_po.webp"
 ## Ela ri, e ele com o pó no nariz: o instante inteiro num quadro de tela cheia, por trás das falas. Chega mais perto bem devagar. Sem a pintura, fica a câmera de sempre.
