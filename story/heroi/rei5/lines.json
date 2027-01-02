@@ -82,28 +82,30 @@
   },
   {
    "voice": "corvo",
-   "text": "Eu só contei uma mentira. Vocês fizeram o resto.",
+   "text": "Eu congelei os pais de vocês. Entreguei um bebê para cada reino. E contei uma mentira.",
    "key": {
-    "resto": "yellow"
+    "bebê": "yellow",
+    "mentira": "red"
    },
    "must": [
-    "mentira",
-    "fizeram"
+    "congelei",
+    "entreguei"
    ],
-   "say": "Eu só contei uma mentira. Vocês fizeram o resto.",
-   "pause": 0.8
+   "say": "Eu congelei os pais de vocês. Entreguei um bebê para cada reino. E contei uma mentira.",
+   "pause": 0.6
   },
   {
    "voice": "corvo",
-   "text": "Em tempo de paz, ninguém escuta um corvo. Na guerra, eu mando.",
+   "text": "Cada rei achou que o outro era o culpado. Em tempo de paz, ninguém escuta um corvo. Na guerra, eu mando.",
    "key": {
+    "outro": "yellow",
     "mando": "red"
    },
    "must": [
-    "ninguém",
-    "guerra"
+    "culpado",
+    "ninguém"
    ],
-   "say": "Em tempo de paz, ninguém escuta um corvo. Na guerra, eu mando."
+   "say": "Cada rei achou que o outro era o culpado. Em tempo de paz, ninguém escuta um corvo. Na guerra, eu mando."
   },
   {
    "voice": "narradora",

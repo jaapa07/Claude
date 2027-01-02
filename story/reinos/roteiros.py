@@ -123,8 +123,8 @@ narradora|Só uma coisa quebrava aquele gelo. E o Corvo estava entre eles e a *s
 corvo|Doze anos escondendo vocês. E vocês se acham por causa de um _cachorro_.
 leif|Ele é um *lobo*!
 nia|Foi você! Você começou a _guerra_!
-corvo|Eu só contei uma mentira. Vocês fizeram o *resto*.|.8
-corvo|Em tempo de paz, ninguém escuta um corvo. Na guerra, eu _mando_.
+corvo|Eu congelei os pais de vocês. Entreguei um *bebê* para cada reino. E contei uma _mentira_.|.6
+corvo|Cada rei achou que o *outro* era o culpado. Em tempo de paz, ninguém escuta um corvo. Na guerra, eu _mando_.
 narradora|Ele abriu a capa. E a caverna virou *inverno*.
 leif|Nia! Canta a *música*!
 narradora|Eles cantaram. Desafinados. Tremendo. De mãos *dadas*.
