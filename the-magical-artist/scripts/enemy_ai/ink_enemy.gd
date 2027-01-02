@@ -32,6 +32,7 @@ var _morto := false
 var rendido := false                           # vencido, mas ainda em cena (chefes)
 var yaw := 0.0
 var clara := 1.0                               # de noite: 0 no escuro (só um vulto), 1 na luz de uma lanterna
+var medo := ""                                 # a página que ele teme (A gota certa, capítulo 13): até ela sair, os outros golpes mal arranham
 var com_que := ""                              # o golpe que está chegando agora (o Monge só cai com o pesado ou com som)
 var miragem := false                           # só existe do outro lado do espelho: a mira não o acha de longe (scripts/world/mirror.gd)
 var tres_quartos := false                      # mostra a cara para a câmera

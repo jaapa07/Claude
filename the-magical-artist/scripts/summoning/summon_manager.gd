@@ -62,6 +62,15 @@ func ativa(pagina: String) -> SummonAI:
 var embaralhada := false
 var proxima := ""                              # a página que vai sair, seja qual for a carta
 var _mao: Array = []
+var vaza := 0.0                                # de quantos em quantos segundos a página da vez muda sozinha, e o desenho dela transparece (A gota certa)
+var _vez := 0.0
+## Com a mão embaralhada, só troca de lugar a página que o veneno borrou. As que ele limpou no capítulo 13 (dados.limpas) saem na hora.
+func suja(p: String) -> bool: return embaralhada and p not in Game.dados.get("limpas", [])
+func _sujas() -> Array: return _mao.filter(suja)
+func limpa_pagina(p: String) -> void:
+	var l: Array = Game.dados.get("limpas", []); if p not in l: l.append(p)
+	Game.dados.limpas = l; if proxima == p: _sorteia()
+	mudou.emit()
 signal embaralhou
 
 func embaralha(sim: bool) -> void:
@@ -70,13 +79,14 @@ func embaralha(sim: bool) -> void:
 	mudou.emit()
 
 func _mistura() -> void:
-	var antes := _mao.duplicate(); if _mao.size() > 1: for k in 6: _mao.shuffle(); if range(_mao.size()).all(func(i: int) -> bool: return _mao[i] != antes[i]): break
+	var l := _sujas(); var antes := l.duplicate(); if l.size() > 1: for k in 6: l.shuffle(); if range(l.size()).all(func(i: int) -> bool: return l[i] != antes[i]): break
+	for i in _mao.size(): if suja(_mao[i]): _mao[i] = l.pop_front()
 	embaralhou.emit(); Sound.toca("vira", -5.0, 1.25)
 
 ## Quem sai a seguir: uma que possa sair agora e que não seja a última; na falta, a que descansa há mais tempo.
 func _sorteia() -> void:
-	var antes := proxima; var l := _mao.filter(func(p: String) -> bool: return impede(p) in ["", "tinta"]); if l.size() > 1: l.erase(antes)
-	if l.is_empty(): l = _mao.duplicate(); l.sort_custom(func(a: String, b: String) -> bool: return descanso.falta(a) < descanso.falta(b))
+	var antes := proxima; var l := _sujas().filter(func(p: String) -> bool: return impede(p) in ["", "tinta"]); if l.size() > 1: l.erase(antes)
+	if l.is_empty(): l = _sujas(); l.sort_custom(func(a: String, b: String) -> bool: return descanso.falta(a) < descanso.falta(b))
 	else: l.shuffle()
 	proxima = l[0] if not l.is_empty() else ""
 
@@ -96,7 +106,8 @@ func impede(pagina: String, custo := -1.0) -> String:
 
 func pede(i: int) -> void:
 	var p := atalho(i); if p == "": return
-	if embaralhada: _pede_outra(p); return
+	if vaza > 0.0 and not _chamando.is_empty(): return                                    # uma de cada vez
+	if suja(p): _pede_outra(p); return
 	var a := ativa(p)
 	if a and a.fica: Game.aviso.emit("Este está de guarda no portão"); Sound.toca("nega", -8.0); return
 	if a and ordens: proxima_ordem(a); return
@@ -127,7 +138,7 @@ func invoca(pagina: String, onde: Variant = null, custo := -1.0) -> bool:
 	if m != "": Game.aviso.emit(AVISOS.get(m, "")); Sound.toca("nega", -6.0); return false
 	var f := ficha_no_nivel(pagina); var j := Game.jogador; var c := j.corpo; _chamando[pagina] = true; descanso.comeca(pagina, f.descanso)
 	if not livre_de_custo: j.tinta.gasta(f.custo if custo < 0.0 else custo)
-	if embaralhada: _mistura(); _sorteia()
+	if suja(pagina): _mistura(); _sorteia()
 	if _contam().size() >= maximo and pagina != "copia": _contam().filter(func(a: SummonAI) -> bool: return not a.fica)[0].some()
 	c.alvo_livro = 1.0; c.livro.folheia(pagina, 3, 0.24); c.livro.alvo_luz = 1.0; c.gesto("invocar", 0.06, 1.4); Sound.toca("livro"); mudou.emit()
 	await _espera(0.18)
@@ -194,4 +205,5 @@ func protege(dano: float, de: Vector3) -> bool:
 
 func _process(dt: float) -> void:
 	descanso.passa(dt); _separa(dt)
-	if embaralhada and proxima != "" and not _chamando.has(proxima) and impede(proxima) in ["ativa", "descanso"] and _mao.any(func(p: String) -> bool: return impede(p) == ""): _sorteia()
+	if vaza > 0.0 and embaralhada and _chamando.is_empty() and not Game.cena: descanso.passa(dt * 3.0); _vez += dt; if _vez >= vaza: _vez = 0.0; _sorteia(); Sound.toca("vira", -12.0, 1.5)
+	if embaralhada and proxima != "" and not _chamando.has(proxima) and impede(proxima) in ["ativa", "descanso"] and _sujas().any(func(p: String) -> bool: return impede(p) == ""): _sorteia()

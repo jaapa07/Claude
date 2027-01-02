@@ -20,6 +20,7 @@ var _fi: SummonData
 var _ativa: SummonAI
 var _falta := 0.0
 var _borrao := false                           # a mão está embaralhada (SummonManager.embaralha): só se vê uma mancha
+var _afina := 1.0                              # a mancha fica fina e deixa ver o desenho (SummonManager.vaza)
 var _sem := false                              # falta tinta para chamar
 const CAMADAS := 13
 const COR_DA_ORDEM := {"comigo": Color("2f6fe4"), "guarda": Color("b8791a"), "caca": Color("b8322a")}
@@ -71,7 +72,7 @@ func pinta(q: CanvasItem, c: int) -> void:
 		12: if _fi: _numero(q, e)
 
 func _prepara() -> void:
-	var inv := Game.invocacoes; _borrao = inv != null and inv.embaralhada and numero > 0; _fi = SummonManager.ficha(pagina) if pagina != "" and inv else null
+	var inv := Game.invocacoes; _borrao = inv != null and numero > 0 and inv.suja(pagina); _fi = SummonManager.ficha(pagina) if pagina != "" and inv else null
 	if _fi == null: return
 	_falta = inv.descanso.fracao(pagina); _ativa = inv.ativa(pagina); _sem = not inv.livre_de_custo and Game.jogador != null and not Game.jogador.tinta.tem(_fi.custo)
 
@@ -115,8 +116,8 @@ func _nivel(q: CanvasItem, r: Rect2) -> void:
 
 ## A tinta escorreu por cima do desenho: não dá para saber que página é.
 func _mancha(q: CanvasItem, e: float) -> void:
-	var t := UiKit.tx("respingo.png"); var w := size.x
-	for k in 3: var s := w * (1.02 - 0.12 * k) * (1.0 + 0.03 * sin(_t * 1.7 + k * 2.0 + numero)); q.draw_texture_rect(t, Rect2(w * 0.5 - s * 0.5 + sin(k * 2.4 + numero) * 6.0 * e, size.y * 0.42 - s * 0.5 + (k - 1) * 9.0 * e, s, s), false, [UiKit.TINTA, Color("1a1f6a"), UiKit.TINTA][k])
+	var t := UiKit.tx("respingo.png"); var w := size.x; var inv := Game.invocacoes; _afina = move_toward(_afina, 0.22 if inv.vaza > 0.0 and inv.proxima == pagina else 1.0, get_process_delta_time() * 4.0)
+	for k in 3: var s := w * (1.02 - 0.12 * k) * (1.0 + 0.03 * sin(_t * 1.7 + k * 2.0 + numero)); q.draw_texture_rect(t, Rect2(w * 0.5 - s * 0.5 + sin(k * 2.4 + numero) * 6.0 * e, size.y * 0.42 - s * 0.5 + (k - 1) * 9.0 * e, s, s), false, Color([UiKit.TINTA, Color("1a1f6a"), UiKit.TINTA][k], _afina))
 
 ## Esta página pega em cheio alguém que está ali: um alvo no canto.
 func _alvo(q: CanvasItem, e: float) -> void:
