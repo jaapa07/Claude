@@ -218,7 +218,7 @@ func recebe(dano: float, de: Vector3) -> String:
 	if inv > 0.0:
 		if estado == ESQUIVA and not _perfeita and _t < float(Game.ajuste.esquiva.janela): _por_um_fio(de)
 		return "nada"
-	if Game.missoes: dano *= float(Game.missoes.roteiro.get("forca", {}).get("dano", 1.0))
+	if Game.missoes: var f: Dictionary = Game.missoes.roteiro.get("forca", {}); dano *= float(f.get("dano", 1.0)) * (1.0 if Game.toque else float(f.get("dano_pc", 1.0)))          # no computador dói um pouco mais
 	if Game.invocacoes and Game.invocacoes.protege(dano, de): return "defendeu"
 	if especial and is_instance_valid(especial) and (especial.guarda > 0.0 or especial.t < 3.0): Game.combate.fx.clarao(centro() + Vector3(signf(de.x - global_position.x) * 0.9, 0.3, 0.3), 1.6); Sound.toca("bloqueio"); return "defendeu"
 	if arma.guardando():

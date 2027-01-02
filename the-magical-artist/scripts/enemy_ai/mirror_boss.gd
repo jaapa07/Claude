@@ -45,6 +45,7 @@ const COTA := 0.27                             # quanto da vida ele pode perder 
 var _cota := 0.0
 const CANSA := 15.0                            # segundos de pé, apanhando, até ele se ajoelhar: puxar é a graça da luta, e não pode depender de sorte
 var _de_pe := 0.0
+var _sem := 0.0                                # segundos sem levar um golpe do outro lado
 func vira_para(p: Vector3, dt: float, rap := 8.0) -> void:
 	var q := p - global_position; if absf(q.x) > 0.3: lado = signf(q.x)
 	yaw = lerp_angle(yaw, _yaw(lado), 1.0 - exp(-dt * rap)); rotation.y = yaw
@@ -58,7 +59,7 @@ func _entra(e: String) -> void:
 			if la: _px = clampf(espelho().vao(global_position.x), arena.x + 1.5, arena.y - 1.5) if espelho() else global_position.x; _fala_tonto()
 		"volta": toca("parado", 0.2); alvejavel = false; vel = Vector3.ZERO; Sound.toca("seca", -2.0, 1.5)
 func _fala_tonto() -> void:
-	if puxado == 0 and not _disse_g.has("puxe"): _disse_g["puxe"] = true; Game.hud.voz.ja("tinta", "Ele cansou! Encoste no vidro e puxe-o para cá!")
+	if puxado == 0: Game.hud.voz.ja("tinta", "Ele cansou! Encoste no vidro e puxe-o para cá!")
 
 func exposto() -> bool: return estado == "tonto" or super()
 
@@ -74,6 +75,7 @@ func _ia(dt: float) -> void:
 		return
 	if la and estado == "tonto": global_position.x = move_toward(global_position.x, _px, dt * 2.6); _tonto_seg = maxf(_tonto_seg, 6.5)
 	super(dt); if fase != antes: _mostra(fase)
+	_sem += dt; if la and _sem > 12.0 and not Game.hud.voz.ocupada() and estado != "tonto": _sem = -8.0; Game.hud.voz.ja("tinta", "O seu reflexo e o dele, lado a lado! Aí bata, mesmo sem ver nada!")      # faz tempo que ninguém o acerta
 	_de_pe = 0.0 if estado == "tonto" else _de_pe + dt; if la and _de_pe > CANSA and _peso > 0.0 and estado in ["espera", "anda"]: _cai(6.5)
 
 ## O pé dele deixa geada na sala: a dica de quem ainda não achou o reflexo.
@@ -104,7 +106,8 @@ func recebe(dano: float, dir: Vector3, forca: float) -> void:
 		if _cota <= 0.0: _fica = minf(_fica, 0.5)                     # já levou o que tinha de levar: ele volta para o vidro
 	if la: var p := centro(); p.z = 0.4; Game.combate.fx.respingo(p, dir + Vector3(0, 0.4, 0.3), 3.4, 8, GELO, 0.10, 0.5)
 	super(dano, dir, forca)
-func _apanhou(q: float) -> void: if la: super(q)
+func _apanhou(q: float) -> void:
+	_sem = minf(_sem, 0.0); if la: super(q)
 
 func _vencido() -> void:
 	var q := espelho(); if q: q.ecos = []; q.embaca(global_position.x, 0.0, 0.8)

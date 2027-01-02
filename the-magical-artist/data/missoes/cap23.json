@@ -4,7 +4,7 @@
 	"parte": 23,
 		"so_voz": ["tinta"],
 	"nao_vem": ["fera", "monge", "menina", "menino"],
-	"forca": {"vida": 3.6, "dano": 1.8, "brilho": 0.5},
+	"forca": {"vida": 3.6, "dano": 1.8, "dano_pc": 1.15, "brilho": 0.5},
 	"titulo": "A cidade dos momentos",
 	"capa": "cidade",
 	"quedas_de": "dylan",

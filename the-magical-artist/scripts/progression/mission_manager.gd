@@ -633,7 +633,7 @@ func _chefe(p: Dictionary) -> void:
 			await get_tree().process_frame
 			for q: Dictionary in p.get("avisos", []): if not feitas.has(q.texto) and _t - t0 > float(q.seg) and not _em_cena: feitas[q.texto] = true; if q.get("ate", "") not in Game.dados.lacunas: Game.hud.voz.ja(q.quem, q.texto)
 			for c: Dictionary in p.get("cenas", []):
-				if not feitas.has(c.get("vez", c.nome)) and is_instance_valid(e) and not e.rendido and e.estado != "nasce" and e.vida <= e.vida_max * float(c.vida) and j.estado != PlayerController.VENCIDO: feitas[c.get("vez", c.nome)] = true; await cena_unica(c.nome, c); await sai_cena(0.7)
+				if not _pintando and not feitas.has(c.get("vez", c.nome)) and is_instance_valid(e) and not e.rendido and e.estado != "nasce" and e.vida <= e.vida_max * float(c.vida) and j.estado != PlayerController.VENCIDO: feitas[c.get("vez", c.nome)] = true; await cena_unica(c.nome, c); await sai_cena(0.7)
 		while _pintando and is_inside_tree(): await get_tree().process_frame
 		if e.rendido: break
 		await _caiu(a, p, e.ficha.pagina, 1.0 - e.vida / maxf(e.vida_max, 1.0)); _apaga_acesas()

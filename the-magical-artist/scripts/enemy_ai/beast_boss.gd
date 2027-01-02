@@ -13,6 +13,9 @@ var _hes := 2.6
 var _susto := 0.0                              # até poder hesitar de novo por causa de uma página
 var _pulo := Vector2.ZERO                      # de onde e para onde ela salta
 var _rosto: Node3D
+var _z := 0.35                                 # a faixa do chão em que o golpe cai: a dele quando ela armou
+var _olhou := -99.0                            # quando parou para olhar pela última vez
+var _vive := 0.0
 
 static func atriz(pai: Node, p: Vector3, l := -1.0) -> BeastBoss:
 	var e := BeastBoss.new(); e.tipo = "fera"; e.ator = true; e.hostil = false; e.segura = true; pai.add_child(e); e.global_position = p; e.lado = l; e.estado = "cena"; e._some = 0.0; e.param("some", 0.0); e.toca("parado", 0.0); e.yaw = deg_to_rad(62.0) * l; e.rotation.y = e.yaw; return e
@@ -26,9 +29,10 @@ func olha_o_pincel() -> void: pass             # marca: o pincel não a congela 
 func toca(nome: String, fade := 0.2, v := 1.0) -> void: super("cai" if nome == "tonto" else nome, fade, v)
 
 func _entra(e: String) -> void:
+	if e == "golpe": _z = clampf(alvo_pos().z, -1.5, 1.0)
 	super(e)
 	match e:
-		"golpe": ap.speed_scale = _pr() * float(_g.get("ritmo", 1.0)); _pulo = Vector2(global_position.x, clampf(alvo_pos().x - lado * 0.9, arena.x + raio, arena.y - raio)); if _g.que == "bote": Game.combate.fx.onda(Vector3(_pulo.y, chao() + 0.06, 0.2), float(_g.raio) * 1.15, Color("ff4a7a"), float(_g.de) / _pr(), 0.14)
+		"golpe": ap.speed_scale = _pr() * float(_g.get("ritmo", 1.0)); _pulo = Vector2(global_position.x, clampf(alvo_pos().x - lado * 0.9, arena.x + raio, arena.y - raio)); if _g.que == "bote": Game.combate.fx.onda(Vector3(_pulo.y, chao() + 0.06, _z), float(_g.raio) * 1.15, Color("ff4a7a"), float(_g.de) / _pr(), 0.14)
 		"hesita": toca("hesita", 0.25, 1.0); param("energia", 0.35); _ondas.clear(); _apaga(); golpe = ""; alvejavel = true; vel = Vector3.ZERO
 		"corre": toca("corre", 0.12, 1.25 * _pr()); Sound.toca("rosna", -1.0, 1.3)
 		"derrapa": toca("dano", 0.1, 0.5)
@@ -36,7 +40,7 @@ func _entra(e: String) -> void:
 func _viu_desenho(x: float) -> void:
 	if not vivo() or estado in ["nasce", "caido", "tonto"]: return
 	_hes = 99.0; muda("hesita"); if absf(x - global_position.x) > 0.5: lado = signf(x - global_position.x)
-func _desenhou(_x: float) -> void: if estado == "hesita": _hes = float(d.hesita) - 0.25 * fase; t = 0.0; Game.hud.palavras.diz("ela parou para olhar", centro() + Vector3(0, 1.4, 0), Color("d8c8ff"), 40)
+func _desenhou(_x: float) -> void: if estado == "hesita": _hes = (float(d.hesita) - 0.25 * fase) * (1.0 if _vive - _olhou > float(d.get("enjoa", 0.0)) else 0.45); _olhou = _vive; t = 0.0; Game.hud.palavras.diz("ela parou para olhar", centro() + Vector3(0, 1.4, 0), Color("d8c8ff"), 40)
 ## Chamar uma página também é desenhar: ela olha, mas só por um instante.
 func _viu_pagina(_p: String) -> void: if vivo() and _susto <= 0.0 and estado in ["espera", "anda"] and not segura: _susto = 14.0; _hes = 1.3; muda("hesita")
 
@@ -44,7 +48,7 @@ func exposto() -> bool: return estado == "hesita" or super()
 func _lembra() -> void: if papel: papel.recomeco = LEMBRA[fase]
 
 func _ia(dt: float) -> void:
-	_susto -= dt; var antes := fase
+	_susto -= dt; _vive += dt; var antes := fase
 	if estado == "hesita":
 		vel = Vector3.ZERO; if papel and papel.pintando: t = 0.0
 		vira_para(alvo_pos(), dt, 3.0); _peso = 0.0; _abre_a_vista(dt); if t > _hes: muda("espera"); _folego = 0.35
@@ -58,7 +62,7 @@ func _encostado() -> bool: return Game.jogador != null and absf(Game.jogador.glo
 func _abre_a_vista(dt: float) -> void: global_position.z = move_toward(global_position.z, -1.75 if _encostado() else -0.8, dt * 3.2)
 func vira_para(p: Vector3, dt: float, rap := 8.0) -> void:
 	super(p, dt, rap); if _encostado(): yaw = lerp_angle(yaw, deg_to_rad(86.0) * lado, 1.0 - exp(-dt * rap * 2.0)); rotation.y = yaw
-func _onde() -> Vector3: var p := super(); p.z = 0.35; return p
+func _onde() -> Vector3: var p := super(); p.z = _z; return p
 
 ## Atravessa a arena de ponta a ponta. Onde ela pisa, uma folha em cada duas vira papel.
 func _corre(dt: float) -> void:
@@ -81,7 +85,7 @@ func _golpeia(dt: float) -> void:
 		"bote":
 			var v := smoothstep(de - 0.42, de, u); if u < de + 0.02: global_position.x = lerpf(_pulo.x, _pulo.y, v); modelo.position.y = 1.5 * sin(PI * v)
 			else: modelo.position.y = 0.0
-			if u >= de and _feito == 0: _feito = 1; var c := Vector3(global_position.x, chao(), 0.3); Game.cam.treme(0.9); Game.combate.fx.onda(c, 2.8, Color("b04bff"), 0.5, 0.2); Game.combate.fx.respingo(c, Vector3.UP, 5.0, 22, [Color("ffffff"), Color("dcebf8"), Color("b9a4e0")], 0.18, 0.8); Game.combate.golpe_em(c + Vector3(0, 0.5, 0), float(_g.raio), ficha.dano * float(_g.dano), global_position)
+			if u >= de and _feito == 0: _feito = 1; var c := Vector3(global_position.x, chao(), _z); Game.cam.treme(0.9); Game.combate.fx.onda(c, 2.8, Color("b04bff"), 0.5, 0.2); Game.combate.fx.respingo(c, Vector3.UP, 5.0, 22, [Color("ffffff"), Color("dcebf8"), Color("b9a4e0")], 0.18, 0.8); Game.combate.golpe_em(c + Vector3(0, 0.5, 0), float(_g.raio), ficha.dano * float(_g.dano), global_position)
 		"corrida":
 			if fmod(t, 0.22) < dt and u < de: Game.combate.fx.onda(Vector3(clampf(global_position.x + lado * (2.0 + 9.0 * u), arena.x, arena.y), chao() + 0.06, 0.3), 1.1, Color("ff4a7a"), 0.45, 0.12)
 			if u >= de: _dir = lado; _feito = 0; muda("corre"); return

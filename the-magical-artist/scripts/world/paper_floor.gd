@@ -27,6 +27,7 @@ var _vaos := {}                                # folha -> a entrada dela em nive
 var _meu_convite := false
 var _mudou := true
 var _caindo := false
+var _venceram := false
 
 func monta(w: WorldLevel, d: Dictionary) -> void:
 	nivel = w; name = "ChaoDePapel"; x0 = d.x; larg = d.largura; n = int(d.n); trechos = d.trechos; est.resize(n); azul.resize(n); cai_em.resize(n); cai_em.fill(-1.0); w._buracos = w._buracos.filter(func(b: Array) -> bool: return b[3] != "papel")
@@ -87,6 +88,8 @@ func _physics_process(dt: float) -> void:
 ## O último chão firme dele nunca é uma folha que sumiu. Cair no papel assusta, mas não machuca de verdade.
 func _cuida_dele() -> void:
 	var j := Game.jogador; if j == null or nivel != Game.nivel: return
+	if j.estado == PlayerController.VENCIDO: _venceram = true
+	elif _venceram: _venceram = false; refaz(j.limite.x, j.limite.y)          # a luta recomeça com o chão inteiro: ele não cai num rasgo da vez passada
 	var i := folha(j._seguro.x)
 	if i >= 0 and not firme(i):
 		for k in range(1, n):

@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 nome = "O Reflexo"
-vida = 520.0
+vida = 760.0
 dano = 16.0
 velocidade = 2.1
 raio = 0.7

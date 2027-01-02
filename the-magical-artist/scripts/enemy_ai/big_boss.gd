@@ -52,7 +52,7 @@ func faz(e: String) -> void: muda(e)
 func frente() -> Vector3: return Vector3(lado, 0, 0.0)
 func osso(n: String) -> Vector3: var i := skel.find_bone(n); return (skel.global_transform * skel.get_bone_global_pose(i)).origin if i >= 0 else centro()
 func _f() -> Dictionary: return d.fases[fase]
-func _pr() -> float: return float(_f().get("pressa", 1.0))
+func _pr() -> float: return float(_f().get("pressa", 1.0)) * (1.0 if Game.toque else float(d.get("pressa_pc", 1.0)))          # no computador, avisos um pouco mais curtos
 func _k(q: float) -> float: return q * escala
 
 func _entra(e: String) -> void:
@@ -121,7 +121,8 @@ func _mira() -> void:
 
 func _onde() -> Vector3:
 	if _g.has("osso") and _g.que == "area" and not _g.get("marca", false): return osso(_g.osso)
-	var p := global_position + Vector3(lado * _k(float(_g.ponto[0])), 0, 0.3 - global_position.z * 0.5); p.y = chao() + (0.1 if _g.get("marca", false) and estado == "golpe" and t < 0.1 else _k(float(_g.ponto[1]))); return p
+	var q := _k(float(_g.ponto[0])); if _g.get("de_perto", false): q = clampf((Game.jogador.global_position.x - global_position.x) * lado, 0.3, q)      # a lança pega no caminho todo: colado nele não é esconderijo
+	var p := global_position + Vector3(lado * q, 0, 0.3 - global_position.z * 0.5); p.y = chao() + (0.1 if _g.get("marca", false) and estado == "golpe" and t < 0.1 else _k(float(_g.ponto[1]))); return p
 
 func _golpeia(dt: float) -> void:
 	var u := t * _pr(); var de := float(_g.get("de", 0.8)); var ate := float(_g.get("ate", de + 0.1)); var fx := Game.combate.fx; var dano: float = ficha.dano * float(_g.get("dano", 1.0)); vel = vel.move_toward(Vector3(lado * float(_g.get("passo", 0.0)), 0, 0) if u > de - 0.2 and u < ate and _g.que != "investida" else Vector3.ZERO, dt * 26.0)

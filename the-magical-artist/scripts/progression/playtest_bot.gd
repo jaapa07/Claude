@@ -8,6 +8,8 @@ extends Node
 ## --dedos: joga só com toques na tela (direcional, botões, cartas, falas e pinceladas) e acusa toque que vire outro comando.
 ## --ritmo: joga no passo de uma pessoa (lê as falas, pinta com a mão) e conta quanto tempo fica sem fazer nada com as mãos.
 ## --maluco: além de jogar, aperta qualquer coisa a toda hora, anda para o lado errado e toca em "Pular" no meio das cenas. --nada=N: fica N segundos sem fazer nada no começo de cada passo.
+## --morre: perde uma vez cada luta. --volta=N: nos primeiros N segundos de cada passo anda para trás.
+## --sem_esquiva: nunca defende nem esquiva. --lento=0.45: só reage a um golpe depois desses segundos, como quem está aprendendo. Todo chefe vencido ou perdido imprime quanto durou e quanta vida custou.
 ## Fotos (com tela): --fotos=pasta --passos=menina:7@1.5+3,onca:6@2  (missão:passo@segundos depois do começo do passo; "menu" e "fim" também valem)
 ## Telas (com tela): --fotos=pasta --missao=11 --telas=livro0,livro1,livro2,pausa,jogo
 
@@ -95,7 +97,7 @@ func _fim_da_volta() -> void:
 
 ## Depois de uma queda ele precisa voltar inteiro, no mesmo passo da história.
 func _caiu() -> void:
-	_quedas += 1; var antes := Game.missoes.atual; var t0 := _t; diz("  caiu em luta (vida %d)" % Game.jogador.vida)
+	_quedas += 1; _caiu_em = _passo_n; var antes := Game.missoes.atual; var t0 := _t; diz("  caiu em luta (vida %d)" % Game.jogador.vida)
 	while Game.jogador and (Game.jogador.estado == PlayerController.VENCIDO or Game.hud.pincel.coberta): await get_tree().physics_frame
 	if Game.jogador == null: return
 	diz("  %s | %s | de volta em %.1f s" % [Game.hud.quase._titulo.text, Game.hud.quase._sub.text, _t - t0]); if _t - t0 > 2.2: diz("DEFEITO: a volta demorou demais")
@@ -133,7 +135,7 @@ func _telas(l: PackedStringArray) -> void:
 
 func _passo(id: String, n: int, tipo: String) -> void:
 	if n == 0 and Game.missoes.atual >= 0: _liga_brindes()
-	_marca_fotos("%s:%d" % [id, n]); _t_passo = 0.0; _x_passo = Game.jogador.global_position.x; diz("%s %d %s" % [id, n, tipo])
+	_passo_n += 1; _marca_fotos("%s:%d" % [id, n]); _t_passo = 0.0; _x_passo = Game.jogador.global_position.x; diz("%s %d %s" % [id, n, tipo])
 
 func _fecha(cod: int) -> void:
 	for a: String in _toque: _solta(a)
@@ -308,6 +310,7 @@ func _physics_process(dt: float) -> void:
 			if Input.is_action_pressed(a) and not _na_tela.has(a) and not _soltos.has(a): _errados += 1; if _errados < 6: diz("DEFEITO: um toque virou " + a)
 		_soltos.clear()
 	if hud == null or Game.jogador == null: return
+	_mede_chefe(dt)
 	if _ritmo and _comecou < 0.0 and (hud.historia.visible or hud.em_jogo): _comecou = _t; _mao_t = _t
 	if _ritmo and _luta_t < 0.0 and Game.missoes.em_luta: _luta_t = _t - _comecou
 	if _nada > 0.0 and not _acabou and hud.em_jogo and _t_passo < _nada: _anda(0); _segura("defender", false); _segura("livro", false); return
@@ -326,11 +329,14 @@ func _physics_process(dt: float) -> void:
 		return
 	if _t_passo > _limite:
 		diz("TRAVADO: vivos %d, alvo %.1f, cena %s, estado %d" % [Game.combate.vivos(), Game.missoes.alvo_x, Game.cena, Game.jogador.estado])
+		print("   em luta: %s, pintando: %s, em cena: %s, convite: %s, tempo: %.2f, pausa: %s, fala: %s" % [Game.missoes.em_luta, Game.missoes._pintando, Game.missoes.em_cena(), Game.missoes.convite_extra, Engine.time_scale, get_tree().paused, Game.hud.fala_.aberta()])
 		print("   livre: %s, menu: %s, limite: %s, no chão: %s, livro: %s, teclas: %s" % [Game.jogador.livre(), Game.menu, Game.jogador.limite, Game.jogador.is_on_floor(), Game.hud.livro.aberto, ["direita", "esquerda", "frente", "fundo", "defender"].filter(func(t: String) -> bool: return Input.is_action_pressed(t))])
 		for q: InkEnemy in Game.combate.inimigos: print("   %s %s há %.1f s em (%.1f, %.1f), dá para acertar: %s" % [q.tipo, q.estado, q.t, q.global_position.x, q.global_position.z, q.alvejavel])
 		_fecha(1); return
 	if Game.cena or not hud.em_jogo or Game.jogador.estado == PlayerController.VENCIDO: _anda(0); _segura("defender", false); _segura("atacar", false); _segura("livro", false); return
-	if Game.missoes.em_luta: _luta_(dt)
+	if Game.pedido("volta") and _t_passo < float(Game.valor("volta")) and not Game.missoes.em_luta: 
+		_anda(-1.0); _aperta("pular", 12)
+	elif Game.missoes.em_luta: _luta_(dt)
 	else: _segue(dt)
 
 ## Um jogador impaciente: aperta o que não foi pedido. Devolve true quando ele teima em andar para o lado errado.
@@ -490,9 +496,27 @@ func _nas_portas(j: PlayerController) -> bool:
 	_anda(0); if h.oferta != "" and not _toque.has("usar") and float(_pausa.get("usar", 0.0)) <= 0.0: _aperta("usar", 4); _pausa["usar"] = 0.8
 	return true
 
+## Quanto cada chefe custou: segundos de luta, vida perdida (soma), a menor vida e quedas.
+var _susto := 0.0
+var _chefe := ""
+var _ch := [0.0, 0.0, 999.0, 0, 0]
+var _vida_antes := 0.0
+var _ch_e := ""
+func _mede_chefe(dt: float) -> void:
+	var j := Game.jogador; var b := Game.combate.inimigos.filter(func(e: InkEnemy) -> bool: return e is BigBoss and e.hostil and e.vivo() and not e.rendido); var q := j.vida; var perdeu := maxf(_vida_antes - q, 0.0); _vida_antes = q
+	if not b.is_empty():
+		if _chefe == "": _ch = [0.0, 0.0, 999.0, _quedas, 0]; _chefe = b[0].tipo; diz("  chefe: %s com %d de vida" % [_chefe, b[0].vida])
+		if not Game.cena: _ch[0] += dt
+		if Game.pedido("traca") and _ch_e != b[0].estado: _ch_e = b[0].estado; print("    %.1f %s %s (fase %d, vida %.0f, longe %.1f)" % [_ch[0], _ch_e, b[0].golpe, b[0].fase, b[0].vida, absf(b[0].global_position.x - j.global_position.x)])
+		_ch[1] += perdeu; _ch[2] = minf(_ch[2], q); if perdeu > 0.0: _ch[4] += 1
+	elif _chefe != "" and j.estado != PlayerController.VENCIDO and not Game.missoes.em_luta: print("CHEFE %s: %.0f s | vida perdida %.0f em %d golpes | menor vida %.0f de %.0f | quedas %d" % [_chefe, _ch[0], _ch[1], _ch[4], _ch[2], Game.dados.vida_max, _quedas - int(_ch[3])]); _chefe = ""
+
+var _passo_n := 0
+var _caiu_em := -1
+
 func _luta_(dt: float) -> void:
 	var j := Game.jogador; var c := Game.combate; var p := j.global_position; var e := c.alvo_de(p, j.lado, 60.0)
-	if Game.pedido("cai") and _quedas == 0 and c.inimigos.any(func(q: InkEnemy) -> bool: return q.vivo() and q.tipo not in ["ladrao", "breu"]):           # de propósito: apanha sem se defender (o ladrão e o breu não batem: desses ele cuida)
+	if (Game.pedido("cai") and _quedas == 0 or Game.pedido("morre") and _caiu_em != _passo_n) and c.inimigos.any(func(q: InkEnemy) -> bool: return q.vivo() and q.tipo not in ["ladrao", "breu"]):           # de propósito: apanha sem se defender (o ladrão e o breu não batem: desses ele cuida)
 		j.vida = minf(j.vida, 5.0); _anda(signf(e.global_position.x - p.x) if e and absf(e.global_position.x - p.x) > 1.0 else 0.0); return
 	if Game.hud.livro.aberto and not Game.hud.livro._pena: _livros += 1; Game.hud.livro.fecha(); return        # um toque curto no livro abre a tela, e com ela aberta ele não se mexe
 	if _de_noite(p, true): return
@@ -509,7 +533,8 @@ func _luta_(dt: float) -> void:
 	var d := e.global_position - p; var l := absf(d.x) - e.raio; var perigo := e.estado in ["golpe", "salto", "avisa_corre", "corre", "esmaga", "varre", "arma", "bote", "mira"] and l < 4.2
 	for o in c.orbes: if StillTime.agora == null and o.hostil and o.global_position.distance_to(j.centro()) < 2.6: perigo = true
 	if perigo and not _em_perigo: _perigos += 1
-	_em_perigo = perigo
+	_susto = _susto + dt if perigo else 0.0; if Game.pedido("sem_esquiva") or Game.pedido("lento") and _susto < float(Game.valor("lento")): _em_perigo = perigo; perigo = false
+	else: _em_perigo = perigo
 	if perigo and _perigos % 4 == 0: _segura("defender", false); _aperta("esquivar"); return      # às vezes ele prefere esquivar
 	if perigo and _carrega: _carrega = false; _segura("atacar", false)
 	_segura("defender", perigo); if perigo: _segura("livro", false); _anda(0); return

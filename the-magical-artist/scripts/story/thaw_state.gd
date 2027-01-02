@@ -8,7 +8,7 @@ func _cena(p: Dictionary) -> void:
 	if p.get("cheia", false): t._poe_nivel("comporta", 8.70); t.elevador = true
 	var g: Node3D = m.mundo.lacunas.get("ponte_corrida"); if g and not g.feita: g.ja(); g.visible = true
 	if p.get("momentos", false) and not t.gente().any(func(q: FrozenPerson) -> bool: return q.has_meta("avo")):          # a avó, no meio da praça
-		var a2 := FrozenPerson.new([211.0, -1.9, 24, "festeira", 2, 3, "parado", 0.1, 2, 1.0, 0.0, 0.0, true]); Game.nivel.gelo.add_child(a2); a2._cores[3] = Color("ece9f2"); a2.position = Vector3(211.0, chao(211.0), -1.9); a2.set_meta("avo", true); Game.nivel.gelo.gente.append(a2); Thaw.acorda(a2, "fala_a", true)
+		var a2 := FrozenPerson.new([211.0, -1.9, 24, "festeira", 2, 3, "parado", 0.1, 2, 1.0, 0.0, 0.0, true]); Game.nivel.gelo.add_child(a2); a2._cores[3] = Color("ece9f2"); CityWear.veste(a2, "avo"); a2.position = Vector3(211.0, chao(211.0), -1.9); a2.set_meta("avo", true); Game.nivel.gelo.gente.append(a2); Thaw.acorda(a2, "fala_a", true)
 	if p.get("firmes", false): for q: IceFloe in t.placas.values(): if q.tipo == "fina": q.tipo = "firme"; q.afunda = 0.0          # no passeio de depois dá para ir e voltar por qualquer placa
 	if p.has("acordou"): for q: FrozenPerson in t.gente(): if p.acordou is String or q.position.x < float(p.acordou): if q.mov != "ajoelhada": Thaw.acorda(q, "", true)
 	if p.has("treno"): load("res://scripts/story/pull_sled.gd").poe(float(p.treno), p.get("pescador", "parado"))

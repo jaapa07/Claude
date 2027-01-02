@@ -3,7 +3,7 @@
 	"fase": "gelo",
 	"parte": 19,
 		"so_voz": ["menina"],
-	"forca": {"vida": 4.8, "dano": 2.1, "brilho": 0.5},
+	"forca": {"vida": 4.8, "dano": 2.1, "dano_pc": 1.15, "brilho": 0.5},
 	"titulo": "O porto de gelo",
 	"capa": "gelo",
 	"frio": {"frente": ["tinta", "Estou... virando... pedra. Fogo... ali na frente."], "atras": ["tinta", "Volta... O fogo ficou... lá atrás."], "cheio": ["dylan", "Seus lábios estão azuis! Procura um fogo, qualquer um!"]},

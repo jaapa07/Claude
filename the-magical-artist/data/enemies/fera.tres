@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 nome = "Fera Sem Rosto"
-vida = 600.0
+vida = 840.0
 dano = 17.0
 velocidade = 2.1
 raio = 1.15

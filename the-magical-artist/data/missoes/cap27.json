@@ -5,7 +5,7 @@
 	"rascunho": true,
 	"so_voz": ["tinta"],
 	"nao_vem": ["fera", "olho", "mascara", "caco", "golem", "menina", "menino", "escultor", "reflexo"],
-	"forca": {"vida": 5.6, "dano": 2.2, "brilho": 0.5},
+	"forca": {"vida": 5.6, "dano": 2.2, "dano_pc": 1.15, "brilho": 0.5},
 	"titulo": "Degelo",
 	"capa": "gelo",
 	"quedas_de": "tinta",

@@ -10,7 +10,7 @@ signal parou(instante: StillTime)
 signal tempo_voltou(dano: float)
 const LEMBRA := [1.0, 0.66, 0.33]
 const GUARDADO := 3.2                          # o golpe dado no instante parado chega inteiro, e por dentro da casca
-const TETO := 0.13                             # e um instante só nunca tira mais do que isto da vida dele
+const TETO := 0.11                             # e um instante só nunca tira mais do que isto da vida dele
 const CASCA := 0.30                            # quanto do golpe passa pela casca com o tempo andando
 const GELO := [Color("ffffff"), Color("cfeaff"), Color("7fc4f4")]
 ## Sem o modelo dele ainda, o corpo é o do Monge, com estes movimentos no lugar. Some sozinho quando assets/creatures/escultor.glb chegar.

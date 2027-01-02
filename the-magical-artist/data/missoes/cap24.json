@@ -4,7 +4,7 @@
 	"parte": 24,
 		"so_voz": ["tinta"],
 	"nao_vem": ["fera", "olho"],
-	"forca": {"vida": 5.0, "dano": 2.05, "brilho": 0.5},
+	"forca": {"vida": 5.0, "dano": 2.05, "dano_pc": 1.15, "brilho": 0.5},
 	"titulo": "O recibo",
 	"capa": "gelo",
 	"quedas_de": "tinta",
