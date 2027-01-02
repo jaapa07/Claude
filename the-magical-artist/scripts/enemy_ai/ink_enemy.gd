@@ -38,7 +38,7 @@ var tres_quartos := false                      # mostra a cara para a câmera
 
 func _ready() -> void:
 	ficha = load("res://data/enemies/%s.tres" % tipo); vida_max = ficha.vida * (escala if escala < 1.0 else 1.0); vida = vida_max; escala *= ficha.escala; raio = ficha.raio * escala / ficha.escala; alto = ficha.alto * escala / ficha.escala
-	_corpo(); cores(HOSTIL if hostil else AMIGO); param("some", 1.0); if _de_noite(): param("da_noite", 1.0); clara = 0.0
+	_corpo(); cores(HOSTIL if hostil else AMIGO); param("some", 1.0); if _de_noite(): param("da_noite", 1.0 if Game.nivel.breu == null else 0.45); clara = 0.0
 	if miragem and Game.nivel and Game.nivel.espelho: Game.nivel.espelho.poe_modo(self, "so_la")
 	muda("nasce")
 

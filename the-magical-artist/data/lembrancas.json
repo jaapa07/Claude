@@ -1,0 +1,15 @@
+{
+	"nota": "O que o Sakray pode ter entregado a {morgana} no capítulo 29. A chave fica em Game.dados.entregue; ler só por scripts/book/keepsakes.gd. `diario` é a linha que some (igual à que os capítulos guardam), `vazio` é o que fica no lugar.",
+	"onca": {"titulo": "A Onça na soleira", "pintura": "familia", "sepia": 0.0, "janela": [0.0, 0.21, 0.55, 0.45],
+		"carta": "A sua mãe molhou o pincel e pintou alguém para cuidar de você.",
+		"diario": "A onça: foi a minha mãe quem a pintou, para cuidar de mim quando ela não estivesse olhando.",
+		"vazio": "A onça: alguém a pintou. Eu sei que sabia quem."},
+	"capa": {"titulo": "O pedaço da capa", "pintura": "capa_bordada",
+		"carta": "O Lobo guardou um pano bordado. Você passou a linha de volta, ponto por ponto.",
+		"diario": "O lobo guardou um pedaço da capa da minha mãe. Ele esteve perto deles naquela noite, e não chegou a tempo.",
+		"vazio": "Um pano azul, bem bordado. Não sei de quem é."},
+	"meninos": {"titulo": "Os dois meninos", "pintura": "dois_meninos",
+		"carta": "Um desenho de giz. Ele fez você maior do que ele.",
+		"diario": "Os dois meninos de giz: ele me desenhou maior. Eu nunca fui maior que ele.",
+		"vazio": "Dois meninos de giz. Um sou eu. O outro, não lembro."}
+}

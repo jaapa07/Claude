@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemy_ai/enemy_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+nome = "Afogado"
+vida = 46.0
+dano = 8.0
+velocidade = 1.15
+raio = 0.45
+alto = 1.55
+escala = 1.0
+tinta = 10.0
+brilho = 8.0
+imagens = 0
+pagina = ""

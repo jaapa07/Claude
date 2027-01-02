@@ -82,6 +82,25 @@ Alvo de até 220 MB de textura por capítulo. Visual do escuro por sombreador, s
 ## Situação
 Ver a tabela em cada `docs/capitulos/`. Pronto em rascunho: 28.
 
+## Onde parei
+O autor pediu uma pausa no fim do mundo 3. O 28 está pronto em rascunho. O 29, *A bruxa do orbe*, está **pela metade**: abre sem erro de script, mas não se joga inteiro ainda. Os dois ficam escondidos de quem joga (`"rascunho": true`).
+
+**O que existe do 29**
+- Fase `palafitas` (`tools/arte/nivel_palafitas.py`) e as cinco missões escritas (`data/missoes/cap29.json`).
+- A lembrança entregue: três para escolher (a Onça, a capa, os dois meninos), em `data/lembrancas.json` e `scripts/book/keepsakes.gd`. Fica salva em `Game.dados.entregue`; some só a linha do diário, nunca página, baú ou poder. Os capítulos seguintes citam com o passo `{"tipo": "lembra", "onca": falas, "capa": falas, "meninos": falas}` ou com o mesmo dicionário no meio das falas de uma cena.
+- O orbe (`scripts/world/past_orb.gd`), o Afogado (`drowned_enemy.gd`), o fio do {mapeiro} (`thread_down.gd`), a troca, a ponte que envelhece e a passagem de dois.
+- {morgana} provisória: corpo de outra moradora em cacos, chapéu e orbe em código (`scripts/npc/witch_hat.gd`), até o autor escolher o desenho.
+
+**O que o robô mostrou:** missões 1 e 2 até o fim. **A 3 não passa do primeiro uso do orbe**, na passarela quebrada (passo 8), e a causa ainda não foi vista. A 4 foi vencida uma vez e a 5 chega ao fim.
+
+**O que falta:** consertar o orbe na missão 3; olhar as cenas em foto (só duas vistas da fase foram olhadas); testar as três escolhas e o diário; a luta do fio seis vezes; baús, modo maluco e capítulo inteiro; conta de textura; capa `orbe` (ainda não existe), documento do capítulo e folha de fotos.
+
+**Próximos passos:** 1) missão 3; 2) fotos com os botões do celular; 3) bateria de testes; 4) capa, documento e folha; 5) o 30.
+
+**Clarear os contornos do 28 (pedido do coordenador):** feito no papel preto, no risco de prata das árvores e pedras, que também ficou mais grosso, e no contorno dos inimigos. Comparado a 30% de brilho antes de engrossar o risco: perto se lê bem, o fundo distante ainda some. Falta conferir os inimigos no escuro e num iPhone ao sol.
+
+**Decidido:** a luta grande de 33 a 35 fica no 34.
+
 ## Para o autor rever
 - **A filha do Apagador fica sem nome.** No 9, Torvald e Runa já são o Mestre das Máscaras e a filha dele, e o ateliê do 33 mostra outra menina. Até o autor decidir, aqui ela é "a menina da folha". Dizer o nome dela pode ser justamente a cena do 53 ou do 54.
 - **Quem cai:** só o Sakray e a Tinta. Alternativa: cair com um amigo (o Leif, para a reconciliação do 27 continuar). Ficou ele sozinho porque o escuro precisa de ninguém por perto, e porque o Leif descer por vontade própria no 29 vale mais.

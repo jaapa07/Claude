@@ -19,7 +19,9 @@ func penumbra(v: float) -> void: RenderingServer.global_shader_parameter_set("pe
 
 ## Uma lista de falas: [quem, texto, cara].
 func falas(l: Array) -> void:
-	for f: Array in l: await diz(f[0], f[1], f[2] if f.size() > 2 else "")
+	for q: Variant in l:
+		if q is Dictionary: await falas(Keepsakes.falas(q)); continue                           # o que depende da lembrança entregue (capítulo 29)
+		var f: Array = q; await diz(f[0], f[1], f[2] if f.size() > 2 else "")
 
 func chao(x: float) -> float: return Game.nivel.altura(x)
 

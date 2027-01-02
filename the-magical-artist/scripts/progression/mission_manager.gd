@@ -9,7 +9,7 @@ signal acabou
 signal abriu(id: String, premio: String)       # uma fechadura de tinta (premio vazio = não era baú)
 signal explorou                                # depois do fim: ele quis encerrar a Parte 1
 
-const CENA := ["fala", "camera", "pintar_pessoa", "papiro", "portao", "captura", "rostos", "memoria", "painel", "vestigio", "cena"]
+const CENA := ["fala", "camera", "pintar_pessoa", "papiro", "portao", "captura", "rostos", "memoria", "painel", "vestigio", "cena", "lembra"]
 const JOGO := ["ir", "luta", "chefe", "dica", "livre", "lacuna", "perseguicao", "quebra", "defesa", "lampada", "rastro", "achado", "velas", "apanha", "pegadas", "trilhas", "amarra", "jogo", "mergulho"]
 const ARENA_FOLGA := 0.6
 const GESTOS_DA_FALA := preload("res://scripts/story/speech_acts.gd")
@@ -119,6 +119,7 @@ func simula(n: int, cap := capitulo) -> Dictionary:
 				"jogo" when p.get("nome", "") == "mirror_bridge": d.lacunas.append(p.id)
 				"jogo": for q: String in p.get("simula", []): if q not in d.acordados: d.acordados.append(q)
 				"cena":
+					if p.nome == "memory_trade": d.entregue = p.get("simula", "capa")
 					if p.nome == "wolf_page": d.paginas.append("lobo")
 					elif p.nome == "cape_scrap": d.memorias.append(p.resumo)
 					elif p.nome == "light_lesson": d.especial = true
@@ -234,6 +235,7 @@ func _passo(p: Dictionary) -> void:
 		"lugar": Game.hud.lugar(p.nome, p.get("linha", ""))
 		"ir": await _ir(p)
 		"fala": _quadro_da_fala(); await diz(p.quem, p.texto, p.get("cara", ""))
+		"lembra": for f: Array in Keepsakes.falas(p): _quadro_da_fala(); await diz(f[0], f[1], f[2] if f.size() > 2 else "")
 		"voz": GESTOS_DA_FALA.faz(self, p.texto); (Game.hud.voz.ja if p.get("ja", false) else Game.hud.voz.fala).call(p.quem, p.texto, p.get("seg", 0.0))
 		"dica": Game.hud.dica(p.acao, p.get("toque", p.texto) if Game.toque else p.texto, p.get("pagina", ""))
 		"camera": await _camera(p)

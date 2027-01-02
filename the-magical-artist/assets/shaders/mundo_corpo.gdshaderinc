@@ -4,6 +4,9 @@
 #include "res://assets/shaders/lacuna.gdshaderinc"
 varying float v_d;
 #endif
+#ifdef ORBE
+uniform vec4 orbe = vec4(0.0);                 // o que já foi (raio positivo: só dentro do círculo) ou o que sobrou (negativo: só fora)
+#endif
 #ifdef NEVE
 #include "res://assets/environments/gelo/gelo.gdshaderinc"
 #endif
@@ -51,6 +54,10 @@ void vertex() {
 }
 
 void fragment() {
+#ifdef ORBE
+	float od = distance(v_wp, orbe.xyz) - abs(orbe.w) + (texture(ink_tex, v_wp.xy * 0.4 + v_wp.z * 0.2).r - 0.5) * 0.5;
+	if (od * sign(orbe.w) > 0.0) discard;
+#endif
 	vec3 c;
 	v_luz = 0.0;
 	v_pint = 0.0;
@@ -94,6 +101,9 @@ void fragment() {
 	vec3 fio = c * vec3(1.0, 0.72, 0.52) * smoothstep(0.62, 0.86, fr) * smoothstep(0.1, 0.8, dot(NORMAL, up)) * 0.22 * cor;
 	EMISSION = (f > 0.0005 ? noturno_com(mix(PAPEL, nevoa.rgb, cor), lz, 0.55) * pow(f * e, 2.2) : vec3(0.0)) + (c * acesa * 1.02 + fio) * pow((1.0 - f) * mix(e, 1.0, acesa * 0.5), 2.2)
 		+ vec3(0.10, 0.34, 1.0) * borda * 0.6;
+#ifdef ORBE
+	EMISSION += vec3(0.25, 0.65, 1.0) * smoothstep(0.30, 0.0, abs(od)) * step(0.05, abs(orbe.w));
+#endif
 	ROUGHNESS = 1.0;
 	if (neblina.x > 0.001) {
 		float nd = neblina_d(v_wp), nk = neblina_k(nd);

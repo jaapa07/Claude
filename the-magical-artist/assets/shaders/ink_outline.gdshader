@@ -13,6 +13,7 @@ uniform float some : hint_range(0.0, 1.0) = 0.0;
 uniform vec3 pivo = vec3(0.0);
 uniform bool do_mundo = false;
 uniform vec4 portal = vec4(0.0);
+uniform vec4 orbe = vec4(0.0);      // o círculo do orbe (capítulo 29): raio positivo = só dentro dele, negativo = só fora
 
 varying vec3 v_wp;
 varying float v_alt;
@@ -29,6 +30,7 @@ void vertex() {
 	float n = textureLod(ink_tex, w.xy * 0.23 + w.z * 0.1, 0.0).r;
 	float px = largura * mix(0.12, 1.0, COLOR.g) * (0.62 + 0.76 * n) * clamp(15.0 / clip.w, 0.35, 1.6) * VIEWPORT_SIZE.y / 1080.0;
 	px = max(px, min(px * clamp(2160.0 / VIEWPORT_SIZE.y - 1.0, 1.0, 2.6), 1.0));            // em tela pequena o traço fino não some entre os pixels
+	if (do_mundo) px *= 1.0 + 0.45 * noite * max(luz_cor.w - 1.0, 0.0);                      // no Abismo o risco de prata é o que se lê: mais grosso
 	clip.xy += d / VIEWPORT_SIZE * 2.0 * px * clip.w;
 	vec4 tras = PROJECTION_MATRIX * VIEW_MATRIX * vec4(w - f * (0.012 + chato * 0.05), 1.0);
 	clip.z = tras.z / tras.w * clip.w;            // recua só na profundidade, para não cobrir o modelo
@@ -37,6 +39,7 @@ void vertex() {
 
 void fragment() {
 	if (dot(portal.xyz, portal.xyz) > 0.5 && dot(v_wp, portal.xyz) < portal.w) discard;
+	if (orbe.w != 0.0 && (distance(v_wp, orbe.xyz) - abs(orbe.w)) * sign(orbe.w) > 0.0) discard;
 	if (some > 0.001) {
 		float n = texture(ink_tex, v_wp.xy * 0.35).r * 0.6 + texture(ink_tex, v_wp.xy * 0.9).a * 0.4;
 		if (n < some * 1.08 - 0.04) discard;
@@ -53,7 +56,7 @@ void fragment() {
 	if (do_mundo) {
 		float b;
 		c = mix(vec3(0.30, 0.27, 0.32), c, cor_do_mundo(v_wp, b));
-		if (noite * (luz_cor.w - 1.0) > 0.01) c = mix(c, vec3(0.16, 0.46, 0.70), noite * (1.0 - luz_da_noite(v_wp)) * (1.0 - 0.75 * ar(v_wp)));      // no Abismo o contorno é de prata
+		if (noite * (luz_cor.w - 1.0) > 0.01) c = mix(c, vec3(0.34, 0.74, 0.98), noite * (1.0 - luz_da_noite(v_wp)) * (1.0 - 0.75 * ar(v_wp)));      // no Abismo o contorno é de prata
 		if (neblina.x > 0.001) { float nd = neblina_d(v_wp), nk = neblina_k(nd); if (nk > 0.001) c = mix(c, na_neblina(v_wp, nd, 1.0), nk); }
 	}
 	ALBEDO = c;

@@ -26,7 +26,7 @@ var _disse := {}
 var _p0 := 0.0
 
 func _corpo() -> void: firme = 0.0; corpo = MothBody.new(3.2); modelo = corpo; add_child(corpo); corpo.scale = Vector3.ONE * escala; mats = corpo.mats; corpo.bate = 4.5
-func _ready() -> void: super(); param("da_noite", 0.45)
+func _ready() -> void: super(); param("da_noite", 0.35)
 func breu() -> DeepDark: return DeepDark.aqui()
 func _fala(k: String, q: String, s: String) -> void: if not _disse.has(k): _disse[k] = true; Game.hud.voz.ja(q, s)
 

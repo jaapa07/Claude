@@ -26,6 +26,7 @@ var k := 0.0                                   # 0 = escondido, 1 = aceso
 var nivel: WorldLevel
 var marcas: Array[Marca] = []
 var pilhas: Array[Pilha] = []
+var iscas: Array[Node3D] = []                  # outras luzes que chamam Traça (o fio do capítulo 29): acesa() e come(dt)
 var espinhos: Array[Node3D] = []
 var ocultos := {}                              # id -> o desenho escondido
 var preso := -1.0                              # a história manda na luz dele (0..1); -1 = ele mesmo
@@ -63,6 +64,7 @@ func _marca(p: Vector3, forca: float) -> void:
 func chama(p: Vector3, longe := 30.0) -> Dictionary:
 	var melhor := {}; var nota := 0.0
 	for q in pilhas: if q.acesa() and absf(q.global_position.x - p.x) < longe: melhor = {"p": q.global_position + Vector3(0, 0.9, 0), "no": q, "forca": 3.0, "ele": false}; nota = 3.0 - 0.01 * absf(q.global_position.x - p.x)
+	for q in iscas: if is_instance_valid(q) and q.call("acesa") and nota < 2.3 and absf(q.global_position.x - p.x) < longe: melhor = {"p": q.global_position + Vector3(0, 0.9, 0), "no": q, "forca": 2.3, "ele": false}; nota = 2.3
 	for m in marcas:
 		var v := (1.2 if m.vida > 0.6 else 0.3) - 0.03 * absf(m.global_position.x - p.x); if v > nota and absf(m.global_position.x - p.x) < longe: nota = v; melhor = {"p": m.global_position, "no": m, "forca": v, "ele": false}
 	if melhor.is_empty() and k > 0.35 and Game.jogador and absf(Game.jogador.global_position.x - p.x) < longe: melhor = {"p": Game.jogador.centro(), "no": Game.jogador, "forca": k, "ele": true}
@@ -78,6 +80,7 @@ func _process(dt: float) -> void:
 	var quer := k if preso < 0.0 else preso
 	if preso < 0.0 and (m.em_cena() or m._pintando): quer = maxf(k, 0.82)                       # ninguém conversa nem pinta no escuro
 	_mostra = move_toward(_mostra, quer, dt * (6.0 if quer > _mostra else 1.5)); NightLight.poe(self, j.global_position + Vector3(0.0, 0.95, 0.7), lerpf(PINGO, RAIO, smoothstep(0.0, 1.0, _mostra)) * (1.0 + 0.012 * sin(m._t * 7.0)))
+	if m.gente.has("morgana") and m.gente["morgana"].estado > 0: WitchHat.veste(m.gente["morgana"])
 	if m.gente.has("gunnar") and m.gente["gunnar"].estado > 0: WolfHood.veste(m.gente["gunnar"])      # a pele provisória, até o modelo dele chegar
 	if Game.auto and not m.em_luta: m.alvo_z = desvio(j.global_position.x)
 	_espeta -= dt; if _espeta <= 0.0 and not m.em_cena() and j.livre(): _toca_espinho(j)

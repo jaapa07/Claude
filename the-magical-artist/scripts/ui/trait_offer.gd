@@ -32,7 +32,7 @@ func oferece(lista: Array[String], fala := "") -> String:
 	for c in _cartas: c.queue_free()
 	_cartas.clear()
 	for k in ids.size():
-		var c := carta(ids[k]); _mesa.add_child(c); _cartas.append(c); c.position = Vector2(_mesa.size.x / 2 - CARTA.x / 2, 560); c.scale = Vector2(0.08, 0.08); c.rotation = deg_to_rad((k - 1) * 26.0); var w := _tween().set_parallel().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT); w.tween_property(c, "position", _lugar(k), 0.55).set_delay(0.10 + 0.13 * k); w.tween_property(c, "scale", Vector2.ONE, 0.50).set_delay(0.10 + 0.13 * k); w.tween_property(c, "rotation", deg_to_rad((k - 1) * 2.2), 0.55).set_delay(0.10 + 0.13 * k)
+		var c := _faz(ids[k]); _mesa.add_child(c); _cartas.append(c); c.position = Vector2(_mesa.size.x / 2 - CARTA.x / 2, 560); c.scale = Vector2(0.08, 0.08); c.rotation = deg_to_rad((k - 1) * 26.0); var w := _tween().set_parallel().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT); w.tween_property(c, "position", _lugar(k), 0.55).set_delay(0.10 + 0.13 * k); w.tween_property(c, "scale", Vector2.ONE, 0.50).set_delay(0.10 + 0.13 * k); w.tween_property(c, "rotation", deg_to_rad((k - 1) * 2.2), 0.55).set_delay(0.10 + 0.13 * k)
 		get_tree().create_timer(0.12 + 0.13 * k, true, false, true).timeout.connect(func() -> void: Sound.toca("vira", -5.0, 0.95 + 0.08 * k))
 	await get_tree().create_timer(0.95, true, false, true).timeout; pronto = true; _marca(_i, true)
 	if Game.auto: await get_tree().create_timer(0.2, true, false, true).timeout; _pega(posmod(int(Game.valor("traco")), ids.size()) if Game.valor("traco") != "" else _i)
@@ -57,6 +57,11 @@ static func carta(id: String) -> Control:
 	if ativa: c.add_child(UiKit.figura(UiKit.tx("placa.png"), Rect2(20, 391, CARTA.x - 34, 60), Color("ffcf52", 0.62)))
 	_linha(c, "Com %s: %s" % [com.nome, g.texto], 393, 21, cor, "interface", 2); return c
 
+## O que muda quando o que se escolhe é outra coisa (MemoryOffer).
+func _faz(id: String) -> Control: return carta(id)
+func _carimba(id: String, r: Rect2) -> Control: return selo(id, r)
+func _diz_dica() -> String: return "Toque de novo para ficar com ele" if Game.toque else "%s para ficar com ele" % ("Botão de ataque" if Game.controle else "Clique, Enter ou J")
+
 static func simbolo(id: String) -> Texture2D: return UiKit.tx("tracos/%s.png" % id)
 
 static func _linha(c: Control, s: String, y: float, tam: int, cor: Color, fonte: String, linhas := 1) -> void:
@@ -70,11 +75,11 @@ static func selo(id: String, r: Rect2) -> Control:
 func _marca(k: int, calado := false) -> void:
 	if k < 0 or k >= _cartas.size(): return
 	_i = k; if not calado: Sound.toca("vira", -8.0, 1.15)
-	_dica.text = "Toque de novo para ficar com ele" if Game.toque else "%s para ficar com ele" % ("Botão de ataque" if Game.controle else "Clique, Enter ou J")
+	_dica.text = _diz_dica()
 
 func _pega(k: int) -> void:
 	if _fim or not pronto: return
-	_fim = true; pronto = false; _i = k; _dica.text = ""; var c := _cartas[k]; var s := selo(ids[k], Rect2(CARTA.x - 110, 16, 104, 104)); c.add_child(s); s.scale = Vector2.ONE * 2.6; s.modulate.a = 0.0; s.rotation = deg_to_rad(9.0); var w := _tween().set_parallel(); w.tween_property(s, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN); w.tween_property(s, "modulate:a", 1.0, 0.08); Sound.toca("carimbo")
+	_fim = true; pronto = false; _i = k; _dica.text = ""; var c := _cartas[k]; var s := _carimba(ids[k], Rect2(CARTA.x - 110, 16, 104, 104)); c.add_child(s); s.scale = Vector2.ONE * 2.6; s.modulate.a = 0.0; s.rotation = deg_to_rad(9.0); var w := _tween().set_parallel(); w.tween_property(s, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN); w.tween_property(s, "modulate:a", 1.0, 0.08); Sound.toca("carimbo")
 	for i in _cartas.size():
 		if i == k: continue
 		var o := _cartas[i]; var v := _tween().set_parallel(); v.tween_property(o, "modulate", Color(0.05, 0.07, 0.25, 0.0), 0.42); v.tween_property(o, "position:y", o.position.y + 90.0, 0.42).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN); v.tween_property(o, "rotation", o.rotation + deg_to_rad(8.0 * signf(i - k)), 0.42)

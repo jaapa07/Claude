@@ -17,7 +17,7 @@ var _tonta := 1.2
 
 func _corpo() -> void: corpo = MothBody.new(); modelo = corpo; add_child(corpo); corpo.scale = Vector3.ONE * escala * 0.86; mats = corpo.mats
 
-func _ready() -> void: super(); param("da_noite", 0.6 if hostil else 0.0)                       # no escuro ainda se lê o olho das asas
+func _ready() -> void: super(); param("da_noite", 0.4 if hostil else 0.0)                       # no escuro ainda se lê o olho das asas
 func _luz() -> Dictionary:
 	var d := DeepDark.aqui(); return d.chama(global_position, 16.0) if d else {"p": alvo_centro(), "no": Game.jogador, "forca": 1.0, "ele": true}
 
