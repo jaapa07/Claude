@@ -1,0 +1,408 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.55
+  },
+  "leif": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.2,
+   "ex": 0.75
+  },
+  "nia": {
+   "ref": null,
+   "pitch": 1.17,
+   "ex": 0.75
+  },
+  "torvald": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.68,
+   "ex": 0.65
+  },
+  "brana": {
+   "ref": null,
+   "pitch": 0.78,
+   "ex": 0.65
+  },
+  "olaf": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.9,
+   "ex": 0.8
+  },
+  "finn": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.0,
+   "ex": 0.8
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Este é o menino que podia acabar com a guerra. E esta é a menina que ia acabar com ele.",
+   "key": {
+    "guerra": "yellow",
+    "acabar": "red"
+   },
+   "must": [
+    "acabar",
+    "menina",
+    "acabar"
+   ],
+   "say": "Este é o menino que podia acabar com a guerra. E esta é a menina que ia acabar com ele.",
+   "pause": 0.6
+  },
+  {
+   "voice": "narradora",
+   "text": "De um lado da ponte, o Reino do Gelo. Guerreiros nórdicos. Barba, machado e bafo de peixe.",
+   "key": {
+    "Reino": "yellow",
+    "do": "yellow",
+    "Gelo": "yellow",
+    "peixe": "red"
+   },
+   "must": [
+    "guerreiros",
+    "nórdicos"
+   ],
+   "say": "De um lado da ponte, o Reino do Gelo. Guerreiros nórdicos. Barba, machado e bafo de peixe."
+  },
+  {
+   "voice": "narradora",
+   "text": "Do outro lado, o Reino do Trevo. Guerreiros celtas. Tambor, flecha e pintura na cara.",
+   "key": {
+    "Reino": "yellow",
+    "do": "yellow",
+    "Trevo": "yellow",
+    "cara": "red"
+   },
+   "must": [
+    "guerreiros",
+    "pintura"
+   ],
+   "say": "Do outro lado, o Reino do Trevo. Guerreiros celtas. Tambor, flecha e pintura na cara."
+  },
+  {
+   "voice": "narradora",
+   "text": "A guerra já durava doze anos. E ninguém lembrava direito o motivo.",
+   "key": {
+    "doze": "yellow",
+    "anos": "yellow",
+    "motivo": "red"
+   },
+   "must": [
+    "lembrava",
+    "direito"
+   ],
+   "say": "A guerra já durava doze anos. E ninguém lembrava direito o motivo."
+  },
+  {
+   "voice": "olaf",
+   "text": "Foi por causa de uma ovelha!",
+   "key": {
+    "ovelha": "red"
+   },
+   "must": [
+    "causa",
+    "ovelha"
+   ],
+   "say": "Foi por causa de uma ovelha!"
+  },
+  {
+   "voice": "finn",
+   "text": "Foi por causa de um queijo!",
+   "key": {
+    "queijo": "red"
+   },
+   "must": [
+    "causa",
+    "queijo"
+   ],
+   "say": "Foi por causa de um queijo!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Não foi. Mas isso, ninguém tinha coragem de dizer.",
+   "key": {
+    "dizer": "yellow"
+   },
+   "must": [
+    "ninguém",
+    "coragem"
+   ],
+   "say": "Não foi. Mas isso, ninguém tinha coragem de dizer.",
+   "pause": 0.8
+  },
+  {
+   "voice": "narradora",
+   "text": "O Leif tinha doze anos. E um machado maior do que ele.",
+   "key": {
+    "ele": "yellow"
+   },
+   "must": [
+    "machado",
+    "maior"
+   ],
+   "say": "O Leif tinha doze anos. E um machado maior do que ele."
+  },
+  {
+   "voice": "torvald",
+   "text": "Hoje você vira homem, meu neto. Acerta o primeiro celta que aparecer.",
+   "key": {
+    "neto": "yellow",
+    "aparecer": "red"
+   },
+   "must": [
+    "primeiro",
+    "aparecer"
+   ],
+   "say": "Hoje você vira homem, meu neto. Acerta o primeiro celta que aparecer."
+  },
+  {
+   "voice": "leif",
+   "text": "Mas e se o primeiro celta for legal, vô?",
+   "key": {
+    "legal": "yellow"
+   },
+   "must": [
+    "primeiro",
+    "legal"
+   ],
+   "say": "Mas e se o primeiro celta for legal, vô?"
+  },
+  {
+   "voice": "torvald",
+   "text": "Não existe celta legal. Eles levaram a sua mãe.",
+   "key": {
+    "mãe": "red"
+   },
+   "must": [
+    "existe",
+    "levaram"
+   ],
+   "say": "Não existe celta legal. Eles levaram a sua mãe.",
+   "pause": 0.9
+  },
+  {
+   "voice": "narradora",
+   "text": "Do outro lado, a Nia ouvia a mesma história.",
+   "key": {
+    "mesma": "yellow"
+   },
+   "must": [
+    "mesma",
+    "história"
+   ],
+   "say": "Do outro lado, a Nia ouvia a mesma história."
+  },
+  {
+   "voice": "brana",
+   "text": "Eles levaram o seu pai, Nia. Não erre essa flecha.",
+   "key": {
+    "pai": "red",
+    "flecha": "yellow"
+   },
+   "must": [
+    "levaram",
+    "flecha"
+   ],
+   "say": "Eles levaram o seu pai, Nia. Não erre essa flecha."
+  },
+  {
+   "voice": "nia",
+   "text": "Eu nunca erro, vó.",
+   "key": {
+    "vó": "yellow"
+   },
+   "must": [
+    "nunca",
+    "erro"
+   ],
+   "say": "Eu nunca erro, vó.",
+   "pause": 0.7
+  },
+  {
+   "voice": "narradora",
+   "text": "O tambor bateu. O chifre tocou. E dois exércitos correram para o meio da neve.",
+   "key": {
+    "neve": "red"
+   },
+   "must": [
+    "exércitos",
+    "correram"
+   ],
+   "say": "O tambor bateu. O chifre tocou. E dois exércitos correram para o meio da neve.",
+   "pause": 0.6
+  },
+  {
+   "voice": "narradora",
+   "text": "O Leif correu também. Só que para o lado errado. Atrás de um choro.",
+   "key": {
+    "errado": "yellow",
+    "choro": "red"
+   },
+   "must": [
+    "também",
+    "errado"
+   ],
+   "say": "O Leif correu também. Só que para o lado errado. Atrás de um choro."
+  },
+  {
+   "voice": "leif",
+   "text": "Ei! Calma, pequeno. Eu também estou com medo.",
+   "key": {
+    "medo": "yellow"
+   },
+   "must": [
+    "pequeno",
+    "também"
+   ],
+   "say": "Ei! Calma, pequeno. Eu também estou com medo."
+  },
+  {
+   "voice": "narradora",
+   "text": "Era um filhote de lobo. Preso no gelo. No meio da guerra.",
+   "key": {
+    "lobo": "yellow",
+    "guerra": "red"
+   },
+   "must": [
+    "filhote",
+    "guerra"
+   ],
+   "say": "Era um filhote de lobo. Preso no gelo. No meio da guerra."
+  },
+  {
+   "voice": "nia",
+   "text": "Larga o machado, nórdico! Ou eu atiro!",
+   "key": {
+    "atiro": "red"
+   },
+   "must": [
+    "machado",
+    "nórdico"
+   ],
+   "say": "Larga o machado, nórdico! Ou eu atiro!",
+   "pause": 0.8
+  },
+  {
+   "voice": "leif",
+   "text": "Eu largo. Mas me ajuda a tirar ele daqui?",
+   "key": {
+    "daqui": "yellow"
+   },
+   "must": [
+    "tirar",
+    "daqui"
+   ],
+   "say": "Eu largo. Mas me ajuda a tirar ele daqui?"
+  },
+  {
+   "voice": "nia",
+   "text": "Você é o pior guerreiro que eu já vi.",
+   "key": {
+    "vi": "red"
+   },
+   "must": [
+    "pior",
+    "guerreiro"
+   ],
+   "say": "Você é o pior guerreiro que eu já vi."
+  },
+  {
+   "voice": "leif",
+   "text": "Eu sei. O meu avô também sabe.",
+   "key": {
+    "também": "yellow"
+   },
+   "must": [
+    "também",
+    "sabe"
+   ],
+   "say": "Eu sei. O meu avô também sabe."
+  },
+  {
+   "voice": "narradora",
+   "text": "Ela podia atirar. Ele podia fugir. Os dois se ajoelharam.",
+   "key": {
+    "ajoelharam": "yellow"
+   },
+   "must": [
+    "atirar",
+    "ajoelharam"
+   ],
+   "say": "Ela podia atirar. Ele podia fugir. Os dois se ajoelharam.",
+   "pause": 0.6
+  },
+  {
+   "voice": "narradora",
+   "text": "O lobinho saiu. E, do pescoço do Leif, escapou um medalhão. Partido ao meio.",
+   "key": {
+    "medalhão": "yellow",
+    "meio": "red"
+   },
+   "must": [
+    "medalhão",
+    "partido"
+   ],
+   "say": "O lobinho saiu. E, do pescoço do Leif, escapou um medalhão. Partido ao meio."
+  },
+  {
+   "voice": "nia",
+   "text": "Onde você roubou isso?",
+   "key": {
+    "roubou": "red"
+   },
+   "must": [
+    "roubou",
+    "isso"
+   ],
+   "say": "Onde você roubou isso?"
+  },
+  {
+   "voice": "leif",
+   "text": "Não roubei. Estava comigo quando eu nasci.",
+   "key": {
+    "nasci": "yellow"
+   },
+   "must": [
+    "comigo",
+    "quando"
+   ],
+   "say": "Não roubei. Estava comigo quando eu nasci."
+  },
+  {
+   "voice": "narradora",
+   "text": "A Nia ficou branca. E puxou do pescoço a outra metade.",
+   "key": {
+    "outra": "yellow",
+    "metade": "yellow"
+   },
+   "must": [
+    "pescoço",
+    "metade"
+   ],
+   "say": "A Nia ficou branca. E puxou do pescoço a outra metade.",
+   "pause": 1.2
+  },
+  {
+   "voice": "narradora",
+   "text": "As duas encaixaram. E, pela primeira vez em doze anos, parou de nevar.",
+   "key": {
+    "nevar": "yellow"
+   },
+   "must": [
+    "encaixaram",
+    "primeira"
+   ],
+   "say": "As duas encaixaram. E, pela primeira vez em doze anos, parou de nevar.",
+   "pause": 0.9
+  }
+ ]
+}

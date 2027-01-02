@@ -1,0 +1,353 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.55
+  },
+  "leif": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.2,
+   "ex": 0.75
+  },
+  "nia": {
+   "ref": null,
+   "pitch": 1.17,
+   "ex": 0.75
+  },
+  "corvo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.76,
+   "ex": 0.6
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "No exílio do gelo, ninguém dura uma noite. O Leif já estava na segunda.",
+   "key": {
+    "noite": "yellow",
+    "segunda": "red"
+   },
+   "must": [
+    "ninguém",
+    "segunda"
+   ],
+   "say": "No exílio do gelo, ninguém dura uma noite. O Leif já estava na segunda."
+  },
+  {
+   "voice": "leif",
+   "text": "Pulga, se eu dormir, você me morde. Combinado?",
+   "key": {
+    "morde": "yellow"
+   },
+   "must": [
+    "dormir",
+    "combinado"
+   ],
+   "say": "Pulga, se eu dormir, você me morde. Combinado?"
+  },
+  {
+   "voice": "narradora",
+   "text": "O Pulga mordia. E chorava. E mordia de novo.",
+   "key": {
+    "mordia": "yellow"
+   },
+   "must": [
+    "mordia",
+    "chorava",
+    "mordia"
+   ],
+   "say": "O Pulga mordia. E chorava. E mordia de novo."
+  },
+  {
+   "voice": "narradora",
+   "text": "A Nia desceu da torre com sete lençóis e uma abóbora.",
+   "key": {
+    "abóbora": "yellow"
+   },
+   "must": [
+    "lençóis",
+    "abóbora"
+   ],
+   "say": "A Nia desceu da torre com sete lençóis e uma abóbora."
+  },
+  {
+   "voice": "nia",
+   "text": "A abóbora era para comer, tá?",
+   "key": {
+    "comer": "red"
+   },
+   "must": [
+    "abóbora",
+    "comer"
+   ],
+   "say": "A abóbora era para comer, tá?"
+  },
+  {
+   "voice": "narradora",
+   "text": "Ela seguiu as pegadas. Até que as pegadas acabaram.",
+   "key": {
+    "acabaram": "red"
+   },
+   "must": [
+    "pegadas",
+    "pegadas",
+    "acabaram"
+   ],
+   "say": "Ela seguiu as pegadas. Até que as pegadas acabaram.",
+   "pause": 1.0
+  },
+  {
+   "voice": "nia",
+   "text": "Leif? Cadê você? Leif!",
+   "key": {
+    "Leif": "yellow"
+   },
+   "must": [
+    "leif",
+    "você",
+    "leif"
+   ],
+   "say": "Leif? Cadê você? Leif!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Tinha uma orelha para fora da neve. Uma orelha de lobo.",
+   "key": {
+    "lobo": "yellow"
+   },
+   "must": [
+    "orelha",
+    "orelha"
+   ],
+   "say": "Tinha uma orelha para fora da neve. Uma orelha de lobo."
+  },
+  {
+   "voice": "narradora",
+   "text": "O Pulga estava deitado em cima dele. Esquentando o que dava.",
+   "key": {
+    "dava": "yellow"
+   },
+   "must": [
+    "deitado",
+    "esquentando"
+   ],
+   "say": "O Pulga estava deitado em cima dele. Esquentando o que dava.",
+   "pause": 0.8
+  },
+  {
+   "voice": "nia",
+   "text": "Acorda! Você não pode morrer! Eu acabei de te achar!",
+   "key": {
+    "achar": "yellow"
+   },
+   "must": [
+    "morrer",
+    "acabei"
+   ],
+   "say": "Acorda! Você não pode morrer! Eu acabei de te achar!",
+   "pause": 0.9
+  },
+  {
+   "voice": "leif",
+   "text": "Você trouxe uma abóbora?",
+   "key": {
+    "abóbora": "red"
+   },
+   "must": [
+    "trouxe",
+    "abóbora"
+   ],
+   "say": "Você trouxe uma abóbora?"
+  },
+  {
+   "voice": "nia",
+   "text": "Trouxe, seu bobo.",
+   "key": {
+    "bobo": "yellow"
+   },
+   "must": [
+    "trouxe",
+    "bobo"
+   ],
+   "say": "Trouxe, seu bobo."
+  },
+  {
+   "voice": "narradora",
+   "text": "Aí, o Pulga levantou as orelhas. E correu para dentro da montanha.",
+   "key": {
+    "montanha": "yellow"
+   },
+   "must": [
+    "levantou",
+    "montanha"
+   ],
+   "say": "Aí, o Pulga levantou as orelhas. E correu para dentro da montanha."
+  },
+  {
+   "voice": "narradora",
+   "text": "Era uma caverna de gelo. Azul. Quieta. Parecia que ela estava esperando.",
+   "key": {
+    "Quieta": "yellow"
+   },
+   "must": [
+    "parecia",
+    "esperando"
+   ],
+   "say": "Era uma caverna de gelo. Azul. Quieta. Parecia que ela estava esperando."
+  },
+  {
+   "voice": "leif",
+   "text": "Nia, tem alguém aqui dentro.",
+   "key": {
+    "dentro": "red"
+   },
+   "must": [
+    "alguém",
+    "dentro"
+   ],
+   "say": "Nia, tem alguém aqui dentro.",
+   "pause": 1.2
+  },
+  {
+   "voice": "narradora",
+   "text": "Dentro do gelo, tinha uma mulher. E um homem. De mãos dadas.",
+   "key": {
+    "dadas": "yellow"
+   },
+   "must": [
+    "dentro",
+    "mulher"
+   ],
+   "say": "Dentro do gelo, tinha uma mulher. E um homem. De mãos dadas."
+  },
+  {
+   "voice": "leif",
+   "text": "Ela tem o meu cabelo.",
+   "key": {
+    "cabelo": "yellow"
+   },
+   "must": [
+    "cabelo"
+   ],
+   "say": "Ela tem o meu cabelo."
+  },
+  {
+   "voice": "nia",
+   "text": "Ele tem o meu nariz.",
+   "key": {
+    "nariz": "red"
+   },
+   "must": [
+    "nariz"
+   ],
+   "say": "Ele tem o meu nariz."
+  },
+  {
+   "voice": "narradora",
+   "text": "Ninguém tinha levado a Astrid. Ninguém tinha levado o Ronan.",
+   "key": {
+    "Ronan": "yellow"
+   },
+   "must": [
+    "ninguém",
+    "ninguém"
+   ],
+   "say": "Ninguém tinha levado a Astrid. Ninguém tinha levado o Ronan."
+  },
+  {
+   "voice": "narradora",
+   "text": "Eles fugiram juntos. Para acabar com a guerra antes de ela começar.",
+   "key": {
+    "guerra": "red"
+   },
+   "must": [
+    "fugiram",
+    "começar"
+   ],
+   "say": "Eles fugiram juntos. Para acabar com a guerra antes de ela começar."
+  },
+  {
+   "voice": "narradora",
+   "text": "E alguém prendeu os dois no gelo. Com um braço aberto. Do tamanho exato de dois bebês.",
+   "key": {
+    "bebês": "yellow"
+   },
+   "must": [
+    "prendeu",
+    "tamanho"
+   ],
+   "say": "E alguém prendeu os dois no gelo. Com um braço aberto. Do tamanho exato de dois bebês.",
+   "pause": 1.3
+  },
+  {
+   "voice": "leif",
+   "text": "Mãe? Eu aprendi a nadar.",
+   "key": {
+    "nadar": "yellow"
+   },
+   "must": [
+    "aprendi",
+    "nadar"
+   ],
+   "say": "Mãe? Eu aprendi a nadar."
+  },
+  {
+   "voice": "nia",
+   "text": "Pai? Eu nunca erro. A vó me ensinou.",
+   "key": {
+    "erro": "red"
+   },
+   "must": [
+    "nunca",
+    "ensinou"
+   ],
+   "say": "Pai? Eu nunca erro. A vó me ensinou."
+  },
+  {
+   "voice": "narradora",
+   "text": "Do gelo, caiu uma gota. Quente. Era uma lágrima.",
+   "key": {
+    "Quente": "yellow"
+   },
+   "must": [
+    "quente",
+    "lágrima"
+   ],
+   "say": "Do gelo, caiu uma gota. Quente. Era uma lágrima."
+  },
+  {
+   "voice": "leif",
+   "text": "Eles estão vivos!",
+   "key": {
+    "vivos": "yellow"
+   },
+   "must": [
+    "estão",
+    "vivos"
+   ],
+   "say": "Eles estão vivos!",
+   "pause": 0.7
+  },
+  {
+   "voice": "corvo",
+   "text": "Estão. E é por isso que vocês não vão sair daqui.",
+   "key": {
+    "sair": "red"
+   },
+   "must": [
+    "vocês",
+    "daqui"
+   ],
+   "say": "Estão. E é por isso que vocês não vão sair daqui.",
+   "pause": 0.8
+  }
+ ]
+}

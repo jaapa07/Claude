@@ -1,0 +1,381 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.55
+  },
+  "leif": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.2,
+   "ex": 0.75
+  },
+  "nia": {
+   "ref": null,
+   "pitch": 1.17,
+   "ex": 0.75
+  },
+  "torvald": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.68,
+   "ex": 0.65
+  },
+  "brana": {
+   "ref": null,
+   "pitch": 0.78,
+   "ex": 0.65
+  },
+  "corvo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.76,
+   "ex": 0.6
+  },
+  "olaf": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.9,
+   "ex": 0.8
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "O rei tem um conselheiro. A rainha tem um conselheiro. E os dois são a mesma pessoa.",
+   "key": {
+    "mesma": "red"
+   },
+   "must": [
+    "conselheiro",
+    "conselheiro"
+   ],
+   "say": "O rei tem um conselheiro. A rainha tem um conselheiro. E os dois são a mesma pessoa."
+  },
+  {
+   "voice": "corvo",
+   "text": "Majestade, os celtas vão atacar!",
+   "key": {
+    "atacar": "red"
+   },
+   "must": [
+    "majestade",
+    "atacar"
+   ],
+   "say": "Majestade, os celtas vão atacar!"
+  },
+  {
+   "voice": "corvo",
+   "text": "Majestade, os nórdicos vão atacar!",
+   "key": {
+    "atacar": "red"
+   },
+   "must": [
+    "majestade",
+    "nórdicos"
+   ],
+   "say": "Majestade, os nórdicos vão atacar!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele só trocava o chapéu.",
+   "key": {
+    "chapéu": "yellow"
+   },
+   "must": [
+    "trocava",
+    "chapéu"
+   ],
+   "say": "Ele só trocava o chapéu.",
+   "pause": 0.7
+  },
+  {
+   "voice": "narradora",
+   "text": "Há doze anos, o Corvo vendia raiva para os dois lados. E a guerra pagava bem.",
+   "key": {
+    "lados": "yellow",
+    "bem": "red"
+   },
+   "must": [
+    "guerra",
+    "pagava"
+   ],
+   "say": "Há doze anos, o Corvo vendia raiva para os dois lados. E a guerra pagava bem."
+  },
+  {
+   "voice": "narradora",
+   "text": "Naquela noite, ele levou um presente para o rei Torvald. O machado do Leif.",
+   "key": {
+    "machado": "yellow"
+   },
+   "must": [
+    "presente",
+    "machado"
+   ],
+   "say": "Naquela noite, ele levou um presente para o rei Torvald. O machado do Leif."
+  },
+  {
+   "voice": "corvo",
+   "text": "Achei embaixo da ponte. O seu neto tem uma amiga celta.",
+   "key": {
+    "celta": "red"
+   },
+   "must": [
+    "embaixo",
+    "celta"
+   ],
+   "say": "Achei embaixo da ponte. O seu neto tem uma amiga celta.",
+   "pause": 0.7
+  },
+  {
+   "voice": "torvald",
+   "text": "Isso é mentira!",
+   "key": {
+    "mentira": "yellow"
+   },
+   "must": [
+    "isso",
+    "mentira"
+   ],
+   "say": "Isso é mentira!"
+  },
+  {
+   "voice": "leif",
+   "text": "É verdade, vô. Ela não é inimiga. Ela é sua neta.",
+   "key": {
+    "neta": "yellow"
+   },
+   "must": [
+    "verdade",
+    "inimiga"
+   ],
+   "say": "É verdade, vô. Ela não é inimiga. Ela é sua neta."
+  },
+  {
+   "voice": "narradora",
+   "text": "O salão inteiro parou de mastigar.",
+   "key": {
+    "mastigar": "red"
+   },
+   "must": [
+    "inteiro",
+    "mastigar"
+   ],
+   "say": "O salão inteiro parou de mastigar.",
+   "pause": 0.9
+  },
+  {
+   "voice": "olaf",
+   "text": "Ele disse que ela é neta?",
+   "key": {
+    "neta": "yellow"
+   },
+   "must": [
+    "disse",
+    "neta"
+   ],
+   "say": "Ele disse que ela é neta?"
+  },
+  {
+   "voice": "leif",
+   "text": "Olha o medalhão! A minha mãe teve dois bebês!",
+   "key": {
+    "dois": "yellow"
+   },
+   "must": [
+    "medalhão",
+    "bebês"
+   ],
+   "say": "Olha o medalhão! A minha mãe teve dois bebês!"
+  },
+  {
+   "voice": "narradora",
+   "text": "O rei tremeu. Ele queria acreditar. Mas o Corvo falou mais baixo.",
+   "key": {
+    "acreditar": "yellow",
+    "baixo": "red"
+   },
+   "must": [
+    "queria",
+    "acreditar"
+   ],
+   "say": "O rei tremeu. Ele queria acreditar. Mas o Corvo falou mais baixo."
+  },
+  {
+   "voice": "corvo",
+   "text": "Foram os celtas que levaram a sua filha, majestade. Agora querem levar o neto.",
+   "key": {
+    "neto": "red"
+   },
+   "must": [
+    "levaram",
+    "majestade"
+   ],
+   "say": "Foram os celtas que levaram a sua filha, majestade. Agora querem levar o neto."
+  },
+  {
+   "voice": "narradora",
+   "text": "A lei do gelo era clara. Quem ajuda o inimigo vai para o exílio.",
+   "key": {
+    "exílio": "yellow"
+   },
+   "must": [
+    "inimigo",
+    "exílio"
+   ],
+   "say": "A lei do gelo era clara. Quem ajuda o inimigo vai para o exílio."
+  },
+  {
+   "voice": "leif",
+   "text": "Vô? O senhor me ensinou a nadar. Lembra?",
+   "key": {
+    "nadar": "yellow"
+   },
+   "must": [
+    "ensinou",
+    "lembra"
+   ],
+   "say": "Vô? O senhor me ensinou a nadar. Lembra?",
+   "pause": 0.7
+  },
+  {
+   "voice": "torvald",
+   "text": "Tirem ele da minha frente.",
+   "key": {
+    "frente": "red"
+   },
+   "must": [
+    "minha",
+    "frente"
+   ],
+   "say": "Tirem ele da minha frente."
+  },
+  {
+   "voice": "narradora",
+   "text": "Um rei não pode chorar. Então, ele virou de costas.",
+   "key": {
+    "costas": "yellow"
+   },
+   "must": [
+    "chorar",
+    "costas"
+   ],
+   "say": "Um rei não pode chorar. Então, ele virou de costas.",
+   "pause": 1.1
+  },
+  {
+   "voice": "narradora",
+   "text": "Do outro lado, a Nia também contou. E também ninguém acreditou.",
+   "key": {
+    "acreditou": "yellow"
+   },
+   "must": [
+    "ninguém",
+    "acreditou"
+   ],
+   "say": "Do outro lado, a Nia também contou. E também ninguém acreditou."
+  },
+  {
+   "voice": "brana",
+   "text": "Um nórdico no meu sangue? Nunca!",
+   "key": {
+    "Nunca": "red"
+   },
+   "must": [
+    "nórdico",
+    "sangue"
+   ],
+   "say": "Um nórdico no meu sangue? Nunca!"
+  },
+  {
+   "voice": "nia",
+   "text": "Vó, a senhora canta para ele toda noite. Só não sabia o nome.",
+   "key": {
+    "noite": "yellow",
+    "nome": "red"
+   },
+   "must": [
+    "senhora",
+    "sabia"
+   ],
+   "say": "Vó, a senhora canta para ele toda noite. Só não sabia o nome.",
+   "pause": 1.0
+  },
+  {
+   "voice": "brana",
+   "text": "Tranquem a menina na torre!",
+   "key": {
+    "torre": "yellow"
+   },
+   "must": [
+    "tranquem",
+    "menina"
+   ],
+   "say": "Tranquem a menina na torre!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Os portões do norte se abriram. E o Leif saiu andando. Sem casaco. Sem ninguém.",
+   "key": {
+    "ninguém": "yellow"
+   },
+   "must": [
+    "andando",
+    "ninguém"
+   ],
+   "say": "Os portões do norte se abriram. E o Leif saiu andando. Sem casaco. Sem ninguém."
+  },
+  {
+   "voice": "narradora",
+   "text": "Quase ninguém. O Pulga mordeu o guarda. E foi junto.",
+   "key": {
+    "junto": "yellow"
+   },
+   "must": [
+    "ninguém",
+    "guarda"
+   ],
+   "say": "Quase ninguém. O Pulga mordeu o guarda. E foi junto."
+  },
+  {
+   "voice": "leif",
+   "text": "Você é um lobo muito feroz, sabia?",
+   "key": {
+    "feroz": "red"
+   },
+   "must": [
+    "feroz",
+    "sabia"
+   ],
+   "say": "Você é um lobo muito feroz, sabia?"
+  },
+  {
+   "voice": "narradora",
+   "text": "Lá na torre, a Nia olhou para a tempestade. Depois, para o lençol.",
+   "key": {
+    "lençol": "yellow"
+   },
+   "must": [
+    "tempestade",
+    "lençol"
+   ],
+   "say": "Lá na torre, a Nia olhou para a tempestade. Depois, para o lençol."
+  },
+  {
+   "voice": "nia",
+   "text": "Ele é o meu irmão. E eu nunca erro.",
+   "key": {
+    "erro": "red"
+   },
+   "must": [
+    "irmão",
+    "nunca"
+   ],
+   "say": "Ele é o meu irmão. E eu nunca erro.",
+   "pause": 0.8
+  }
+ ]
+}

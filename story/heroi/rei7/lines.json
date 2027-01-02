@@ -1,0 +1,425 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.55
+  },
+  "leif": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.2,
+   "ex": 0.75
+  },
+  "nia": {
+   "ref": null,
+   "pitch": 1.17,
+   "ex": 0.75
+  },
+  "torvald": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.68,
+   "ex": 0.65
+  },
+  "brana": {
+   "ref": null,
+   "pitch": 0.78,
+   "ex": 0.65
+  },
+  "corvo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.76,
+   "ex": 0.6
+  },
+  "astrid": {
+   "ref": null,
+   "pitch": 1.03,
+   "ex": 0.5
+  },
+  "olaf": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.9,
+   "ex": 0.8
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "O Corvo tinha asas do tamanho de dois reinos. Mas, pela primeira vez, os dois reinos estavam do mesmo lado.",
+   "key": {
+    "reinos": "yellow",
+    "lado": "red"
+   },
+   "must": [
+    "primeira",
+    "estavam"
+   ],
+   "say": "O Corvo tinha asas do tamanho de dois reinos. Mas, pela primeira vez, os dois reinos estavam do mesmo lado."
+  },
+  {
+   "voice": "corvo",
+   "text": "Vocês nem sabem lutar juntos!",
+   "key": {
+    "juntos": "yellow"
+   },
+   "must": [
+    "lutar",
+    "juntos"
+   ],
+   "say": "Vocês nem sabem lutar juntos!"
+  },
+  {
+   "voice": "brana",
+   "text": "Nórdicos! Levantem os escudos! Celtas! Atrás deles!",
+   "key": {
+    "escudos": "yellow"
+   },
+   "must": [
+    "nórdicos",
+    "levantem"
+   ],
+   "say": "Nórdicos! Levantem os escudos! Celtas! Atrás deles!"
+  },
+  {
+   "voice": "olaf",
+   "text": "Ela está mandando na gente?",
+   "key": {
+    "gente": "red"
+   },
+   "must": [
+    "mandando",
+    "gente"
+   ],
+   "say": "Ela está mandando na gente?"
+  },
+  {
+   "voice": "torvald",
+   "text": "Está. E está mandando bem.",
+   "key": {
+    "bem": "yellow"
+   },
+   "must": [
+    "está",
+    "mandando"
+   ],
+   "say": "Está. E está mandando bem."
+  },
+  {
+   "voice": "narradora",
+   "text": "Machado e flecha. Tambor e chifre. Barba e pintura. Mas o gelo não parava de crescer.",
+   "key": {
+    "pintura": "yellow",
+    "crescer": "red"
+   },
+   "must": [
+    "pintura",
+    "crescer"
+   ],
+   "say": "Machado e flecha. Tambor e chifre. Barba e pintura. Mas o gelo não parava de crescer."
+  },
+  {
+   "voice": "leif",
+   "text": "Sem o medalhão, a gente não consegue!",
+   "key": {
+    "consegue": "yellow"
+   },
+   "must": [
+    "medalhão",
+    "consegue"
+   ],
+   "say": "Sem o medalhão, a gente não consegue!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Aí, lá do fundo do abismo, subiu um uivo.",
+   "key": {
+    "uivo": "yellow"
+   },
+   "must": [
+    "abismo",
+    "subiu"
+   ],
+   "say": "Aí, lá do fundo do abismo, subiu um uivo.",
+   "pause": 1.0
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele vinha mancando. Tremendo. Com uma corrente na boca.",
+   "key": {
+    "corrente": "yellow"
+   },
+   "must": [
+    "tremendo",
+    "corrente"
+   ],
+   "say": "Ele vinha mancando. Tremendo. Com uma corrente na boca."
+  },
+  {
+   "voice": "leif",
+   "text": "Pulga! É o Pulga!",
+   "key": {
+    "Pulga": "yellow"
+   },
+   "must": [
+    "pulga",
+    "pulga"
+   ],
+   "say": "Pulga! É o Pulga!"
+  },
+  {
+   "voice": "nia",
+   "text": "O lobo mais feroz do norte!",
+   "key": {
+    "norte": "red"
+   },
+   "must": [
+    "feroz",
+    "norte"
+   ],
+   "say": "O lobo mais feroz do norte!",
+   "pause": 0.7
+  },
+  {
+   "voice": "narradora",
+   "text": "As duas metades encaixaram. E o Leif começou a cantar. Sozinho.",
+   "key": {
+    "cantar": "yellow"
+   },
+   "must": [
+    "encaixaram",
+    "sozinho"
+   ],
+   "say": "As duas metades encaixaram. E o Leif começou a cantar. Sozinho."
+  },
+  {
+   "voice": "leif",
+   "text": "Dorme, meu floco de neve. O inverno não vai te levar.",
+   "key": {
+    "levar": "yellow"
+   },
+   "must": [
+    "inverno",
+    "levar"
+   ],
+   "say": "Dorme, meu floco de neve. O inverno não vai te levar."
+  },
+  {
+   "voice": "narradora",
+   "text": "Aí, a rainha cantou. Aí, o Olaf. Aí, dois mil guerreiros. Chorando.",
+   "key": {
+    "Chorando": "yellow"
+   },
+   "must": [
+    "guerreiros",
+    "chorando"
+   ],
+   "say": "Aí, a rainha cantou. Aí, o Olaf. Aí, dois mil guerreiros. Chorando."
+  },
+  {
+   "voice": "brana",
+   "text": "Dorme, meu trevo pequeno. Eu vou te fazer voltar.",
+   "key": {
+    "voltar": "yellow"
+   },
+   "must": [
+    "pequeno",
+    "voltar"
+   ],
+   "say": "Dorme, meu trevo pequeno. Eu vou te fazer voltar.",
+   "pause": 0.8
+  },
+  {
+   "voice": "corvo",
+   "text": "Parem! Ninguém me escuta quando vocês cantam!",
+   "key": {
+    "cantam": "red"
+   },
+   "must": [
+    "ninguém",
+    "cantam"
+   ],
+   "say": "Parem! Ninguém me escuta quando vocês cantam!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Era isso. Sem raiva, ele era só um passarinho.",
+   "key": {
+    "passarinho": "yellow"
+   },
+   "must": [
+    "raiva",
+    "passarinho"
+   ],
+   "say": "Era isso. Sem raiva, ele era só um passarinho.",
+   "pause": 0.9
+  },
+  {
+   "voice": "narradora",
+   "text": "E a montanha se abriu.",
+   "key": {
+    "abriu": "yellow"
+   },
+   "must": [
+    "montanha",
+    "abriu"
+   ],
+   "say": "E a montanha se abriu.",
+   "pause": 1.0
+  },
+  {
+   "voice": "narradora",
+   "text": "Duas pessoas vieram andando pela neve. De mãos dadas.",
+   "key": {
+    "dadas": "yellow"
+   },
+   "must": [
+    "pessoas",
+    "andando"
+   ],
+   "say": "Duas pessoas vieram andando pela neve. De mãos dadas."
+  },
+  {
+   "voice": "astrid",
+   "text": "Meus filhos. Como vocês cresceram.",
+   "key": {
+    "cresceram": "yellow"
+   },
+   "must": [
+    "filhos",
+    "cresceram"
+   ],
+   "say": "Meus filhos. Como vocês cresceram.",
+   "pause": 1.0
+  },
+  {
+   "voice": "leif",
+   "text": "Mãe, eu aprendi a nadar.",
+   "key": {
+    "nadar": "yellow"
+   },
+   "must": [
+    "aprendi",
+    "nadar"
+   ],
+   "say": "Mãe, eu aprendi a nadar."
+  },
+  {
+   "voice": "astrid",
+   "text": "E quem foi que te ensinou?",
+   "key": {
+    "ensinou": "red"
+   },
+   "must": [
+    "quem",
+    "ensinou"
+   ],
+   "say": "E quem foi que te ensinou?"
+  },
+  {
+   "voice": "leif",
+   "text": "Foi o vovô.",
+   "key": {
+    "vovô": "yellow"
+   },
+   "must": [
+    "vovô"
+   ],
+   "say": "Foi o vovô.",
+   "pause": 0.8
+  },
+  {
+   "voice": "narradora",
+   "text": "O rei Torvald estava deitado. Com a cabeça no colo da filha. E a neve parecia um cobertor.",
+   "key": {
+    "filha": "yellow"
+   },
+   "must": [
+    "parecia",
+    "cobertor"
+   ],
+   "say": "O rei Torvald estava deitado. Com a cabeça no colo da filha. E a neve parecia um cobertor."
+  },
+  {
+   "voice": "torvald",
+   "text": "Doze anos te procurando. E você estava de mãos dadas. Que bom.",
+   "key": {
+    "dadas": "yellow"
+   },
+   "must": [
+    "procurando",
+    "estava"
+   ],
+   "say": "Doze anos te procurando. E você estava de mãos dadas. Que bom.",
+   "pause": 1.2
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele fechou os olhos. E, pela primeira vez na vida, não parecia ter frio.",
+   "key": {
+    "frio": "yellow"
+   },
+   "must": [
+    "primeira",
+    "parecia"
+   ],
+   "say": "Ele fechou os olhos. E, pela primeira vez na vida, não parecia ter frio.",
+   "pause": 1.4
+  },
+  {
+   "voice": "narradora",
+   "text": "A ponte ainda existe. No meio dela, tem uma bandeira. Um lobo com um trevo.",
+   "key": {
+    "lobo": "yellow"
+   },
+   "must": [
+    "existe",
+    "bandeira"
+   ],
+   "say": "A ponte ainda existe. No meio dela, tem uma bandeira. Um lobo com um trevo."
+  },
+  {
+   "voice": "narradora",
+   "text": "E, toda primeira neve do ano, dois reinos inteiros cantam para dormir.",
+   "key": {
+    "dormir": "yellow"
+   },
+   "must": [
+    "primeira",
+    "inteiros"
+   ],
+   "say": "E, toda primeira neve do ano, dois reinos inteiros cantam para dormir."
+  },
+  {
+   "voice": "narradora",
+   "text": "O menino que podia acabar com a guerra. E a menina que nunca errava. Não erraram.",
+   "key": {
+    "Não": "yellow",
+    "erraram": "yellow"
+   },
+   "must": [
+    "errava",
+    "erraram"
+   ],
+   "say": "O menino que podia acabar com a guerra. E a menina que nunca errava. Não erraram.",
+   "pause": 0.8
+  },
+  {
+   "voice": "narradora",
+   "text": "Se você está de mal com alguém da sua família, ainda dá tempo.",
+   "key": {
+    "tempo": "yellow"
+   },
+   "must": [
+    "alguém",
+    "família"
+   ],
+   "say": "Se você está de mal com alguém da sua família, ainda dá tempo.",
+   "pause": 1.2
+  }
+ ]
+}

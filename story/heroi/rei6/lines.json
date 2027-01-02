@@ -1,0 +1,371 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.55
+  },
+  "leif": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.2,
+   "ex": 0.75
+  },
+  "nia": {
+   "ref": null,
+   "pitch": 1.17,
+   "ex": 0.75
+  },
+  "torvald": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.68,
+   "ex": 0.65
+  },
+  "brana": {
+   "ref": null,
+   "pitch": 0.78,
+   "ex": 0.65
+  },
+  "corvo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.76,
+   "ex": 0.6
+  },
+  "olaf": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.9,
+   "ex": 0.8
+  },
+  "finn": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.0,
+   "ex": 0.8
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Dois mil guerreiros. Uma ponte. E duas crianças correndo para o meio.",
+   "key": {
+    "meio": "yellow"
+   },
+   "must": [
+    "guerreiros",
+    "correndo"
+   ],
+   "say": "Dois mil guerreiros. Uma ponte. E duas crianças correndo para o meio."
+  },
+  {
+   "voice": "corvo",
+   "text": "Atacar, majestades! Agora!",
+   "key": {
+    "majestades": "red"
+   },
+   "must": [
+    "atacar",
+    "majestades"
+   ],
+   "say": "Atacar, majestades! Agora!"
+  },
+  {
+   "voice": "torvald",
+   "text": "Pela minha filha!",
+   "key": {
+    "filha": "yellow"
+   },
+   "must": [
+    "minha",
+    "filha"
+   ],
+   "say": "Pela minha filha!"
+  },
+  {
+   "voice": "brana",
+   "text": "Pelo meu filho!",
+   "key": {
+    "filho": "red"
+   },
+   "must": [
+    "pelo",
+    "filho"
+   ],
+   "say": "Pelo meu filho!"
+  },
+  {
+   "voice": "narradora",
+   "text": "O chão tremeu. O machado subiu. A corda do arco esticou.",
+   "key": {
+    "esticou": "yellow"
+   },
+   "must": [
+    "machado",
+    "esticou"
+   ],
+   "say": "O chão tremeu. O machado subiu. A corda do arco esticou.",
+   "pause": 0.6
+  },
+  {
+   "voice": "leif",
+   "text": "Parem! Parem a guerra!",
+   "key": {
+    "guerra": "yellow"
+   },
+   "must": [
+    "parem",
+    "parem",
+    "guerra"
+   ],
+   "say": "Parem! Parem a guerra!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Ninguém parou. Era barulho demais.",
+   "key": {
+    "demais": "red"
+   },
+   "must": [
+    "ninguém",
+    "barulho"
+   ],
+   "say": "Ninguém parou. Era barulho demais."
+  },
+  {
+   "voice": "narradora",
+   "text": "O rei levantou o machado. Mas quem estava na frente dele era a Nia.",
+   "key": {
+    "Nia": "yellow"
+   },
+   "must": [
+    "levantou",
+    "machado"
+   ],
+   "say": "O rei levantou o machado. Mas quem estava na frente dele era a Nia."
+  },
+  {
+   "voice": "nia",
+   "text": "O senhor ensinou o Leif a nadar. Quem ia ensinar a mim?",
+   "key": {
+    "nadar": "yellow",
+    "mim": "red"
+   },
+   "must": [
+    "ensinou",
+    "ensinar"
+   ],
+   "say": "O senhor ensinou o Leif a nadar. Quem ia ensinar a mim?",
+   "pause": 0.9
+  },
+  {
+   "voice": "narradora",
+   "text": "O machado parou no ar. Ela tinha os olhos da Astrid.",
+   "key": {
+    "ar": "yellow"
+   },
+   "must": [
+    "machado",
+    "astrid"
+   ],
+   "say": "O machado parou no ar. Ela tinha os olhos da Astrid."
+  },
+  {
+   "voice": "torvald",
+   "text": "Astrid? É você?",
+   "key": {
+    "você": "yellow"
+   },
+   "must": [
+    "astrid",
+    "você"
+   ],
+   "say": "Astrid? É você?"
+  },
+  {
+   "voice": "nia",
+   "text": "Não. Eu sou a neta que o senhor não conheceu.",
+   "key": {
+    "neta": "yellow"
+   },
+   "must": [
+    "senhor",
+    "conheceu"
+   ],
+   "say": "Não. Eu sou a neta que o senhor não conheceu.",
+   "pause": 0.8
+  },
+  {
+   "voice": "narradora",
+   "text": "Só que a flecha da rainha já tinha saído. E ia direto no Leif.",
+   "key": {
+    "saído": "red",
+    "Leif": "yellow"
+   },
+   "must": [
+    "rainha",
+    "direto"
+   ],
+   "say": "Só que a flecha da rainha já tinha saído. E ia direto no Leif.",
+   "pause": 1.2
+  },
+  {
+   "voice": "narradora",
+   "text": "O rei Torvald era velho. Pesado. Lento. Mas, naquele dia, ele foi mais rápido do que uma flecha.",
+   "key": {
+    "rápido": "yellow"
+   },
+   "must": [
+    "torvald",
+    "naquele"
+   ],
+   "say": "O rei Torvald era velho. Pesado. Lento. Mas, naquele dia, ele foi mais rápido do que uma flecha.",
+   "pause": 1.0
+  },
+  {
+   "voice": "leif",
+   "text": "Vô! Não! Vô!",
+   "key": {
+    "Vô": "yellow"
+   },
+   "must": [],
+   "say": "Vô! Não! Vô!"
+  },
+  {
+   "voice": "torvald",
+   "text": "Eu virei de costas uma vez, menino. Duas, não.",
+   "key": {
+    "não": "yellow"
+   },
+   "must": [
+    "costas",
+    "menino"
+   ],
+   "say": "Eu virei de costas uma vez, menino. Duas, não.",
+   "pause": 0.8
+  },
+  {
+   "voice": "narradora",
+   "text": "O arco caiu da mão da rainha.",
+   "key": {
+    "rainha": "red"
+   },
+   "must": [
+    "caiu",
+    "rainha"
+   ],
+   "say": "O arco caiu da mão da rainha."
+  },
+  {
+   "voice": "brana",
+   "text": "O que foi que eu fiz?",
+   "key": {
+    "fiz": "yellow"
+   },
+   "must": [],
+   "say": "O que foi que eu fiz?"
+  },
+  {
+   "voice": "torvald",
+   "text": "O mesmo que eu. Doze anos. Pelo motivo errado.",
+   "key": {
+    "errado": "red"
+   },
+   "must": [
+    "motivo",
+    "errado"
+   ],
+   "say": "O mesmo que eu. Doze anos. Pelo motivo errado."
+  },
+  {
+   "voice": "leif",
+   "text": "O pai e a mãe estão vivos, vô. No gelo. De mãos dadas.",
+   "key": {
+    "vivos": "yellow"
+   },
+   "must": [
+    "vivos",
+    "dadas"
+   ],
+   "say": "O pai e a mãe estão vivos, vô. No gelo. De mãos dadas."
+  },
+  {
+   "voice": "narradora",
+   "text": "Caiu um machado. Depois, uma flecha. Depois, duas mil.",
+   "key": {
+    "duas": "yellow",
+    "mil": "yellow"
+   },
+   "must": [
+    "machado",
+    "depois",
+    "depois"
+   ],
+   "say": "Caiu um machado. Depois, uma flecha. Depois, duas mil.",
+   "pause": 0.9
+  },
+  {
+   "voice": "olaf",
+   "text": "Então, não foi por causa da ovelha?",
+   "key": {
+    "ovelha": "red"
+   },
+   "must": [
+    "causa",
+    "ovelha"
+   ],
+   "say": "Então, não foi por causa da ovelha?"
+  },
+  {
+   "voice": "finn",
+   "text": "E nem por causa do queijo.",
+   "key": {
+    "queijo": "yellow"
+   },
+   "must": [
+    "causa",
+    "queijo"
+   ],
+   "say": "E nem por causa do queijo."
+  },
+  {
+   "voice": "narradora",
+   "text": "Mas, no alto da ponte, tinha alguém que não estava gostando.",
+   "key": {
+    "gostando": "red"
+   },
+   "must": [
+    "estava",
+    "gostando"
+   ],
+   "say": "Mas, no alto da ponte, tinha alguém que não estava gostando."
+  },
+  {
+   "voice": "corvo",
+   "text": "Paz? Eu vou mostrar para vocês o que é inverno!",
+   "key": {
+    "inverno": "yellow"
+   },
+   "must": [
+    "mostrar",
+    "inverno"
+   ],
+   "say": "Paz? Eu vou mostrar para vocês o que é inverno!"
+  },
+  {
+   "voice": "narradora",
+   "text": "E o Corvo cresceu. Até tapar o sol.",
+   "key": {
+    "tapar": "yellow"
+   },
+   "must": [
+    "cresceu",
+    "tapar"
+   ],
+   "say": "E o Corvo cresceu. Até tapar o sol.",
+   "pause": 0.9
+  }
+ ]
+}

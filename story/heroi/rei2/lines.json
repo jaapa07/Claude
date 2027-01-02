@@ -1,0 +1,376 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.55
+  },
+  "leif": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.2,
+   "ex": 0.75
+  },
+  "nia": {
+   "ref": null,
+   "pitch": 1.17,
+   "ex": 0.75
+  },
+  "corvo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.76,
+   "ex": 0.6
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Dois inimigos. Um medalhão. E um lobo que acabou de fazer xixi na ponte.",
+   "key": {
+    "ponte": "red"
+   },
+   "must": [
+    "inimigos",
+    "medalhão"
+   ],
+   "say": "Dois inimigos. Um medalhão. E um lobo que acabou de fazer xixi na ponte."
+  },
+  {
+   "voice": "nia",
+   "text": "Se alguém perguntar, eu acabei com você.",
+   "key": {
+    "acabei": "red"
+   },
+   "must": [
+    "perguntar",
+    "acabei"
+   ],
+   "say": "Se alguém perguntar, eu acabei com você."
+  },
+  {
+   "voice": "leif",
+   "text": "E se alguém perguntar, eu corri. Vão acreditar.",
+   "key": {
+    "corri": "yellow"
+   },
+   "must": [
+    "perguntar",
+    "acreditar"
+   ],
+   "say": "E se alguém perguntar, eu corri. Vão acreditar."
+  },
+  {
+   "voice": "narradora",
+   "text": "Combinaram de se ver de novo. À noite. Embaixo da ponte.",
+   "key": {
+    "ponte": "yellow"
+   },
+   "must": [
+    "combinaram",
+    "embaixo"
+   ],
+   "say": "Combinaram de se ver de novo. À noite. Embaixo da ponte."
+  },
+  {
+   "voice": "narradora",
+   "text": "O Leif levou peixe seco. A Nia levou pão de mel. O lobinho comeu os dois.",
+   "key": {
+    "mel": "yellow",
+    "dois": "red"
+   },
+   "must": [
+    "lobinho",
+    "comeu"
+   ],
+   "say": "O Leif levou peixe seco. A Nia levou pão de mel. O lobinho comeu os dois."
+  },
+  {
+   "voice": "nia",
+   "text": "Ele parece uma pulga. Pulga! Pronto. É o nome dele.",
+   "key": {
+    "Pulga": "yellow"
+   },
+   "must": [
+    "parece",
+    "pronto"
+   ],
+   "say": "Ele parece uma pulga. Pulga! Pronto. É o nome dele."
+  },
+  {
+   "voice": "leif",
+   "text": "É um lobo feroz do norte! Não pode se chamar Pulga!",
+   "key": {
+    "Pulga": "red"
+   },
+   "must": [
+    "chamar",
+    "pulga"
+   ],
+   "say": "É um lobo feroz do norte! Não pode se chamar Pulga!"
+  },
+  {
+   "voice": "narradora",
+   "text": "O lobo feroz do norte se assustou com uma folha.",
+   "key": {
+    "folha": "yellow"
+   },
+   "must": [
+    "assustou",
+    "folha"
+   ],
+   "say": "O lobo feroz do norte se assustou com uma folha.",
+   "pause": 0.8
+  },
+  {
+   "voice": "leif",
+   "text": "Está bem. Vai ser Pulga.",
+   "key": {
+    "Pulga": "red"
+   },
+   "must": [
+    "está",
+    "pulga"
+   ],
+   "say": "Está bem. Vai ser Pulga."
+  },
+  {
+   "voice": "narradora",
+   "text": "Aí, eles começaram a fazer perguntas.",
+   "key": {
+    "perguntas": "yellow"
+   },
+   "must": [
+    "começaram",
+    "perguntas"
+   ],
+   "say": "Aí, eles começaram a fazer perguntas."
+  },
+  {
+   "voice": "nia",
+   "text": "Quando é o seu aniversário?",
+   "key": {
+    "aniversário": "yellow"
+   },
+   "must": [
+    "quando",
+    "aniversário"
+   ],
+   "say": "Quando é o seu aniversário?"
+  },
+  {
+   "voice": "leif",
+   "text": "Na primeira neve do inverno. E o seu?",
+   "key": {
+    "seu": "yellow"
+   },
+   "must": [
+    "primeira",
+    "inverno"
+   ],
+   "say": "Na primeira neve do inverno. E o seu?"
+  },
+  {
+   "voice": "nia",
+   "text": "Na primeira neve do inverno.",
+   "key": {
+    "inverno": "red"
+   },
+   "must": [
+    "primeira",
+    "inverno"
+   ],
+   "say": "Na primeira neve do inverno.",
+   "pause": 0.9
+  },
+  {
+   "voice": "leif",
+   "text": "Eu não gosto de cebola.",
+   "key": {
+    "cebola": "yellow"
+   },
+   "must": [
+    "gosto",
+    "cebola"
+   ],
+   "say": "Eu não gosto de cebola."
+  },
+  {
+   "voice": "nia",
+   "text": "Eu também não gosto de cebola.",
+   "key": {
+    "cebola": "red"
+   },
+   "must": [
+    "também",
+    "cebola"
+   ],
+   "say": "Eu também não gosto de cebola."
+  },
+  {
+   "voice": "leif",
+   "text": "Eu durmo com um pé para fora.",
+   "key": {
+    "fora": "yellow"
+   },
+   "must": [
+    "durmo",
+    "fora"
+   ],
+   "say": "Eu durmo com um pé para fora."
+  },
+  {
+   "voice": "nia",
+   "text": "Para com isso!",
+   "key": {
+    "isso": "red"
+   },
+   "must": [
+    "para",
+    "isso"
+   ],
+   "say": "Para com isso!",
+   "pause": 0.8
+  },
+  {
+   "voice": "narradora",
+   "text": "E o Leif cantou baixinho a única música que a mãe deixou.",
+   "key": {
+    "deixou": "yellow"
+   },
+   "must": [
+    "baixinho",
+    "deixou"
+   ],
+   "say": "E o Leif cantou baixinho a única música que a mãe deixou."
+  },
+  {
+   "voice": "leif",
+   "text": "Dorme, meu floco de neve. O inverno não vai te levar.",
+   "key": {
+    "levar": "yellow"
+   },
+   "must": [
+    "inverno",
+    "levar"
+   ],
+   "say": "Dorme, meu floco de neve. O inverno não vai te levar.",
+   "pause": 0.5
+  },
+  {
+   "voice": "nia",
+   "text": "Dorme, meu trevo pequeno. Eu vou te fazer voltar.",
+   "key": {
+    "voltar": "yellow"
+   },
+   "must": [
+    "pequeno",
+    "voltar"
+   ],
+   "say": "Dorme, meu trevo pequeno. Eu vou te fazer voltar.",
+   "pause": 1.2
+  },
+  {
+   "voice": "leif",
+   "text": "Como é que você sabe o resto?",
+   "key": {
+    "sabe": "red"
+   },
+   "must": [
+    "sabe",
+    "resto"
+   ],
+   "say": "Como é que você sabe o resto?"
+  },
+  {
+   "voice": "nia",
+   "text": "A minha vó canta. Toda noite. Chorando.",
+   "key": {
+    "Chorando": "yellow"
+   },
+   "must": [
+    "noite",
+    "chorando"
+   ],
+   "say": "A minha vó canta. Toda noite. Chorando."
+  },
+  {
+   "voice": "narradora",
+   "text": "Mesma idade. Mesma música. Mesmo nariz.",
+   "key": {
+    "nariz": "yellow"
+   },
+   "must": [
+    "música",
+    "nariz"
+   ],
+   "say": "Mesma idade. Mesma música. Mesmo nariz."
+  },
+  {
+   "voice": "leif",
+   "text": "Nia, eu acho que você é a minha irmã.",
+   "key": {
+    "irmã": "yellow"
+   },
+   "must": [
+    "minha",
+    "irmã"
+   ],
+   "say": "Nia, eu acho que você é a minha irmã.",
+   "pause": 1.0
+  },
+  {
+   "voice": "narradora",
+   "text": "Ela não respondeu. Ela só abraçou.",
+   "key": {
+    "abraçou": "red"
+   },
+   "must": [
+    "respondeu",
+    "abraçou"
+   ],
+   "say": "Ela não respondeu. Ela só abraçou."
+  },
+  {
+   "voice": "narradora",
+   "text": "Doze anos de guerra. E os dois lados choravam pela mesma família.",
+   "key": {
+    "mesma": "yellow"
+   },
+   "must": [
+    "choravam",
+    "família"
+   ],
+   "say": "Doze anos de guerra. E os dois lados choravam pela mesma família."
+  },
+  {
+   "voice": "narradora",
+   "text": "Mas, em cima da ponte, um corvo ouviu tudo.",
+   "key": {
+    "corvo": "yellow"
+   },
+   "must": [
+    "corvo",
+    "ouviu"
+   ],
+   "say": "Mas, em cima da ponte, um corvo ouviu tudo."
+  },
+  {
+   "voice": "corvo",
+   "text": "Gêmeos. Que coisa linda. Vou ter que acabar com isso.",
+   "key": {
+    "linda": "red"
+   },
+   "must": [
+    "gêmeos",
+    "acabar"
+   ],
+   "say": "Gêmeos. Que coisa linda. Vou ter que acabar com isso.",
+   "pause": 0.8
+  }
+ ]
+}
