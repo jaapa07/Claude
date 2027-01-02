@@ -55,6 +55,14 @@ LAMPADAS = {'apagada', 'acesa', 'quebrada', 'azul'}
 for p in ordem:
     s = missoes[p]; r = json.loads(s); livres = set(de_antes); vistos = set(de_antes)      # quem ganhou o rosto num capítulo continua com ele nos outros
     fase = json.load(open('data/fases/%s.json' % r.get('fase', r['mundo']))); lamps = {l['id'] for l in fase.get('lampadas', []) + r.get('lampadas', [])}; vaos_ = {l['id'] for l in fase.get('lacunas', []) + r.get('lacunas', []) + fase.get('portoes', []) + fase.get('deserto', {}).get('toldos', []) + fase.get('deserto', {}).get('canais', [])}
+    onde_luz = {l['id']: l['x'] for l in fase.get('lampadas', []) + r.get('lampadas', [])}
+    for m in r['missoes']:                                                                # um fogo obrigatório atrás do muro prende o jogador para sempre (foi assim no 21)
+        muro = m.get('inicio', {}).get('muro') or 1e9
+        for i, q in enumerate(m['passos']):
+            muro = q.get('x', 1e9) if q['tipo'] == 'muro' else q.get('muro', muro) if q['tipo'] == 'muda' else muro
+            if q['tipo'] == 'lampada' and q.get('que') in ('acende', 'refaz'):
+                for k in q.get('ids', [q.get('id', '')]):
+                    if onde_luz.get(k, -1e9) > muro + 2.0: ruins.append('%s %d: a luz "%s" (x %.1f) fica depois do muro (x %.1f)' % (m['id'], i, k, onde_luz[k], muro))
     if not r.get('fim', {}).get('frase'): ruins.append('%s: falta fim.frase (a tela de fim quando ainda não há o próximo capítulo)' % p)
     def confere(pedaco, onde):
         for quem, t in textos(pedaco):

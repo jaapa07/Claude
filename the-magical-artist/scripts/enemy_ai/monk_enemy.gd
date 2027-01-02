@@ -89,7 +89,12 @@ func _mostra(k: float) -> void:
 	if casca: casca.visible = k > 0.01; _mat_casca.set_shader_parameter("cresce", k * 1.6); _mat_casca.set_shader_parameter("racha", 0.0)
 
 # ---------------------------------------------------------------- a casca
+var estreia := false                                                                    # na cena de estreia (capítulo 21) ele racha, mas só o {bjorn} o vence
 func recebe(dano: float, dir: Vector3, forca: float) -> void:
+	if estreia:
+		if com_que in RACHAM and inteira: racha(AJOELHA)
+		else: vida -= minf(dano * ABAFA, maxf(vida - vida_max * 0.35, 0.0)); _flash = 0.25; _tine(dir)
+		return
 	if inteira and estado != "nasce":
 		if com_que in RACHAM:
 			vida = maxf(vida - dano, 1.0); _flash = 1.0; racha(AJOELHA)

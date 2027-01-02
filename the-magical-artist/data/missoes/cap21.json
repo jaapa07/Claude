@@ -47,6 +47,7 @@
 			{"tipo": "voz", "quem": "sigrid", "texto": "Sincelos. No descanso da escada.", "ja": true},
 			{"tipo": "objetivo", "texto": "Lute no meio da escada"},
 			{"tipo": "jogo", "nome": "friend_fight", "quem": "sigrid", "jeito": "corte", "dano": 20.0, "cada": 2.6, "luta": {"tipo": "luta", "arena": [46.6, 59.4], "ondas": [[["sincelo", 58.2, 0.2]], [["sincelo", 58.4, -0.2], ["respingo", 48.0, 0.3]]], "musica": "combate", "depois": "triste", "dist": 12.0}, "falas": [["dylan", "Empurra para o fogo! Eles derretem!"], ["mapeiro", "Um, dois, três, quatro... Ei! Sem me empurrar!"]]},
+			{"tipo": "muro", "x": 54.0},
 			{"tipo": "lampada", "que": "acende", "id": "fogo_lance_2", "voz": ["mapeiro", "Um. Dois. Três. Eu comecei de novo. Não quero comentários."]},
 			{"tipo": "muro", "x": 71.0},
 			{"tipo": "cor", "ate": 126.0, "seg": 2.0},
