@@ -200,15 +200,15 @@
   },
   {
    "voice": "torvald",
-   "text": "Você tem os olhos da minha filha.",
+   "text": "Os seus olhos! São iguais aos da minha filha!",
    "key": {
     "filha": "yellow"
    },
    "must": [
-    "minha",
+    "iguais",
     "filha"
    ],
-   "say": "Você tem os olhos da minha filha.",
+   "say": "Os seus olhos! São iguais aos da minha filha!",
    "pause": 0.8
   },
   {
