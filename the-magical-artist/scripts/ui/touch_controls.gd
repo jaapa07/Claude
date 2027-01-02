@@ -98,7 +98,7 @@ func _tem(a: String) -> bool:
 		"livro": return not Game.sem_livro
 		"usar": return Game.hud.oferta != ""
 		"defender": return Game.dados.arma != ""
-		"tinteiro": return "azul" in Game.dados.tinteiros
+		"tinteiro": return "azul" in Game.dados.tinteiros and not (Game.missoes and Game.missoes.mergulho and Game.missoes.mergulho.mar)
 	return true
 
 func _especial() -> bool: return Game.dados.especial and Game.jogador != null and Game.jogador.brilho >= 100.0

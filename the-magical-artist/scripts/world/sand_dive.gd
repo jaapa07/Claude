@@ -51,7 +51,7 @@ var tem := {}                                  # o que ele já trouxe de lá: {n
 var a0 := 0.0                                  # as medidas de cima; a e b valem as de baixo enquanto ele nada
 var b0 := 0.0
 var _itens: Array = []
-func grande() -> bool: return id in NOVOS or id == "braco_2" and Game.pedido("mar")
+func grande() -> bool: return id in NOVOS or Game.pedido("mar")
 
 func terra(x: float) -> float: return (get_parent() as Node3D).nivel.terreno(x)
 func bocas() -> Array: return [a + 1.6, b - 1.6]
@@ -144,14 +144,15 @@ func _mergulha_no_mar() -> void:
 	_boca = _perto_de(j.global_position.x); j.set_physics_process(false); j.velocity = Vector3.ZERO; var protegia: bool = des.protegido; des.protegido = true
 	Sound.toca("pulo"); j.corpo.base("pular", 0.05); var de := j.global_position; var topo := Vector3(_boca, terra(_boca), 0.6); var tw := create_tween(); tw.tween_method(func(u: float) -> void: j.global_position = de.lerp(topo, u) + Vector3(0, 1.7 * sin(PI * u) - 0.9 * u, 0); j.corpo.rotation.x = 1.9 * smoothstep(0.35, 1.0, u), 0.0, 1.0, 0.62); await tw.finished
 	Sound.toca("molha", 0.0, 0.8); Sound.abafa(true, 0.4); Game.combate.fx.respingo(topo, Vector3.UP, 6.0, 26, InkFx.AZUL, 0.13, 0.8); j.corpo.visible = false; await h.veu.cobre(0.3)
-	var lugar: GDScript = load(LUGAR); mar = lugar.new(); w.get_parent().add_child(mar); mar.global_position = Vector3((a0 + b0) * 0.5, topo.y + lugar.ABAIXO, 0.0); mar.monta(self, _itens, tem); w.visible = false; a = mar.global_position.x - lugar.BOCA - 1.6; b = mar.global_position.x + lugar.BOCA + 1.6
-	j.global_position = mar.global_position; j.move_and_slide(); j.corpo.visible = true; j.corpo.rotation.x = 0.0; j.corpo.base("nadar", 0.05); mar.poe(_boca); await get_tree().process_frame; await get_tree().process_frame; h.veu.lava(0.5); h.dica("esquivar", "Arrancada: quebra areia dura")
+	var lugar: GDScript = load(LUGAR); mar = lugar.new(); w.get_parent().add_child(mar); mar.global_position = Vector3((a0 + b0) * 0.5, topo.y + lugar.ABAIXO, 0.0); mar.monta(self, _itens, tem); w.visible = false; a = mar.global_position.x - mar.boca - 1.6; b = mar.global_position.x + mar.boca + 1.6
+	j.global_position = mar.global_position; j.move_and_slide(); j.corpo.visible = true; j.corpo.rotation.x = 0.0; j.corpo.base("nadar", 0.05); mar.poe(_boca); await get_tree().process_frame; await get_tree().process_frame; h.veu.lava(0.5); h.dica("esquivar", "Arrancada: quebra areia dura" if _itens.any(func(q: Array) -> bool: return q[0] == "tampao") else "Arrancada: nada bem mais rápido")
 	var s: Array = await mar.saiu_por; _saindo = true; var lado: float = s[0]; await h.veu.cobre(0.3)
 	for c: Dictionary in mar._coisas: if c.que == "achado" and c.vale: coisas = [{"que": "achado", "vale": true, "no": null, "i": c.i}]
-	j.arma.solta(); mar.desmonta(); mar = null; w.visible = true; a = a0; b = b0; des.protegido = protegia; var x: float = bocas()[0 if lado < 0.0 else 1]; var o := Vector3(x, terra(x) - 0.9, 0.6); var fim := Vector3(x + 1.9 * lado, terra(x + 1.9 * lado) + 0.05, 0.4)
+	var pena: bool = mar.tarefas.pena; j.arma.solta(); mar.desmonta(); mar = null; w.visible = true; a = a0; b = b0; des.protegido = protegia; var x: float = bocas()[0 if lado < 0.0 else 1]; var o := Vector3(x, terra(x) - 0.9, 0.6); var fim := Vector3(x + 1.9 * lado, terra(x + 1.9 * lado) + 0.05, 0.4)
 	j.corpo.transform = Transform3D(Basis(Vector3.UP, PI * 0.5 * lado), Vector3.ZERO); j.lado = lado; j.global_position = o; Game.cam._cena = 0.0; Game.cam.quer_cena = false; Game.cam.foco = fim; Game.cam.salta(); await get_tree().process_frame; h.veu.lava(0.4); Sound.abafa(false, 0.3); Sound.toca("molha", 0.0, 1.1); Game.combate.fx.respingo(o + Vector3(0, 0.9, 0), Vector3.UP, 7.0, 30, InkFx.AZUL, 0.14, 0.9); j.corpo.base("pular", 0.05)
 	tw = create_tween(); tw.tween_method(func(u: float) -> void: j.global_position = o.lerp(fim, u) + Vector3(0, 2.3 * sin(PI * u), 0), 0.0, 1.0, 0.75); await tw.finished
-	dentro = false; m.mergulho = null; j.set_physics_process(true); j.aparece(fim, lado); j.corpo.base("loco", 0.15); j.estado = PlayerController.CENA if Game.cena else PlayerController.LIVRE; Sound.toca("pouso"); h.tira_dica(); saiu.emit(lado)
+	dentro = false; m.mergulho = null; j.set_physics_process(true); j.aparece(fim, lado); j.corpo.base("loco", 0.15); j.estado = PlayerController.CENA if Game.cena else PlayerController.LIVRE; Sound.toca("pouso"); h.tira_dica(); if pena: await m._da_premio("pena", fim + Vector3(0, 1.1, 0))
+	saiu.emit(lado)
 	if s[1] and h.voz: h.voz.ja("tinta", "A areia devolveu você. Respira, e vamos de novo.")
 
 func _tem(n: String) -> bool: return Game.jogador.corpo.mix.clips.has(n)

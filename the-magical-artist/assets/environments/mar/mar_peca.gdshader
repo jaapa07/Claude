@@ -26,6 +26,7 @@ void fragment() {
 	}
 	float l = dot(n, vec3(-0.22, 0.82, 0.53)) * 0.5 + 0.5 - (1.0 - v_ao) * (areia == 0.0 ? 0.30 : 0.0), claro = smoothstep(0.50, 0.57, l);
 	if (areia < 0.0) claro = 0.35;
+	if (areia > 1.5) claro = smoothstep(0.05, 1.0, l);
 	vec3 v = c * mix(areia > 1.5 ? vec3(0.50, 0.56, 0.95) : vec3(0.20, 0.30, 0.66), vec3(0.86, 1.06, 1.16), claro);
 	if (perto > 0.0) {
 		vec2 q = v_wp.xz * 0.11 + v_wp.y * vec2(0.05, 0.03); float a = texture(ink_tex, q + TIME * vec2(0.016, 0.010)).r, b = texture(ink_tex, q * 1.2 - TIME * vec2(0.013, 0.015) + 0.4).r;

@@ -1,0 +1,40 @@
+{
+"o_que_e": "O mar de baixo (scripts/world/sea_place.gd): cada braco e um lugar. As conchas, a corrente e a areia dura vem da missao; aqui esta o resto. Medidas em metros a partir do meio; y = metros abaixo do teto. pecas: [nome, x, z, tamanho, vira, tomba, sobe, cor].",
+"braco_1": {
+ "meio": 22.0, "fundo": 13.0, "boca": 17.0,
+ "pecas": [["ds_nau_de_pe", 8.0, -19.0, 1.0, 12, 11, 3.0], ["ds_torii_areia", -8.0, -13.0, 1.15, 10, -6, 0.9], ["ds_barco", -12.5, -4.6, 1.2, -18, -12, 0.3], ["ds_barco", 5.5, -6.5, 1.1, 24, 15, 0.3], ["ds_mastro_vela", 17.0, -12.0, 1.0, 20, -15, 0.0], ["ds_ancora", -2.2, -2.0, 1.4, 20, 20, 0.3]],
+ "recifes": [[-17.5, -3.2, 0.9], [-6.0, -3.6, 1.1], [3.0, -3.4, 0.8], [18.5, -3.2, 1.0]],
+ "teto": [[-9.0, -4.0, 0.9], [6.5, -4.6, 1.1]], "frente": [[-13.5, 4.4, 0.7], [7.5, 4.5, 0.75]],
+ "lanternas": [[-9.2, -1.8, 1.1, 5], [7.6, -2.0, 1.1, -6]],
+ "algas": [[-19.5, -2.0], [-14.5, -5.5], [-8.0, -6.5], [-3.6, -1.6], [1.0, -5.0], [9.6, -3.6], [15.2, -4.0], [19.5, -1.8]],
+ "cardumes": [[6.0, 4.0, -6.0, 8.0, -0.24, 30, 0.55], [-4.0, 7.0, -12.0, 11.0, 0.15, 26, 1.0]],
+ "bolhas": [[-10.0, 8.5], [6.5, 9.0]],
+ "missoes": [{"que": "cardume", "id": "mar_cardume", "pontos": [[-11.5, 5.2], [-6.5, 8.6], [0.5, 9.6], [6.5, 6.4], [13.0, 10.2]], "bau": 13.0, "premio": "gota", "faz": "Siga o cardume", "convite": ["tinta", "Esse cardume quer mostrar alguma coisa. Vamos atrás?"], "feito": ["tinta", "Um baú! Eles cuidaram dele esse tempo todo."]}]
+},
+"braco_2": {
+ "meio": 32.0, "fundo": 18.0, "boca": 27.0,
+ "pecas": [["ds_nau_castelo", 9.0, -19.0, 1.25, 14, 13, 1.6], ["ds_nau_de_pe", -24.0, -21.0, 1.15, -20, -8, 5.0], ["ds_torii_areia", -9.0, -12.0, 1.35, 8, -5, 1.0], ["ds_mastro_vela", 25.0, -14.0, 1.2, 20, -16, 0.0], ["ds_torii_areia", -15.5, -3.2, 1.15, 0, 3, 0.9], ["ds_proa", 16.0, -5.4, 1.05, 10, 7, 2.3], ["ds_sino", 2.0, -5.0, 0.95, 24, -17, 0.5], ["ds_ossada", 1.5, -10.5, 0.9, 12, 0, 0.2], ["ds_ancora", 9.4, -1.7, 1.5, 30, 22, 0.3], ["ds_barco", -24.0, -4.6, 1.15, -18, -14, 0.3]],
+ "recifes": [[-27.5, -3.0, 1.0], [-7.6, -4.2, 1.15], [-1.0, -3.0, 0.8], [11.8, -3.4, 1.0], [19.8, -2.6, 0.85], [28.5, -3.4, 1.15]],
+ "teto": [[-19.0, -4.0, 0.9], [-5.0, -5.0, 1.2], [7.5, -3.6, 1.0], [20.0, -4.6, 1.1]], "frente": [[-22.5, 4.3, 0.75], [-3.0, 4.6, 0.7], [13.6, 4.4, 0.8], [26.0, 4.5, 0.7]],
+ "lanternas": [[-20.4, -1.7, 1.15, 5], [-4.6, -2.6, 1.0, 11]],
+ "algas": [[-29.0, -2.0], [-21.5, -5.5], [-12.8, -3.8], [-5.6, -1.4], [3.6, -3.2], [8.0, -7.0], [13.2, -1.6], [21.6, -4.0], [27.0, -1.6], [-16.0, -9.0], [0.0, -8.0], [17.0, -10.0]],
+ "cardumes": [[-17.0, 7.0, -5.0, 7.0, 0.30, 34, 0.55], [4.0, 5.0, -3.4, 8.0, -0.26, 30, 0.50], [19.0, 9.0, -7.0, 9.0, 0.22, 34, 0.75], [-2.0, 11.0, -13.0, 14.0, -0.13, 30, 1.1]],
+ "bolhas": [[-18.0, 6.5], [-5.0, 9.5], [18.5, 12.0]],
+ "troca": {"2": "lamina"},
+ "missoes": [
+  {"que": "lanternas", "id": "mar_lanternas", "lugares": [[-10.6, 1.25], [5.4, 1.2], [23.2, 1.25]], "premio": "coracao", "faz": "Lanternas acesas: %d de %d", "convite": ["tinta", "Lanternas apagadas! Um golpe de tinta nelas."], "feito": ["tinta", "Três luzes. Agora o fundo tem caminho."]},
+  {"que": "tartaruga", "id": "mar_tartaruga", "x": 0.0, "y": 11.6, "premio": "pena", "faz": "Fitas cortadas: %d de %d", "convite": ["tinta", "Uma tartaruga presa em nanquim. Corte as fitas!"], "feito": ["heroi", "Vai. O mar é todo seu."]}]
+},
+"braco_3": {
+ "meio": 24.0, "fundo": 14.0, "boca": 19.0, "ferrao": true,
+ "pecas": [["ds_nau_castelo", -11.0, -21.0, 1.1, -12, -12, 1.2], ["ds_torii_areia", 13.0, -11.0, 1.25, -8, 7, 0.9], ["ds_proa", 4.6, -4.6, 1.0, 4, 4, 2.0], ["ds_ossada", -9.0, -7.5, 0.95, 10, 0, 0.2], ["ds_sino", 15.4, -5.2, 0.9, -20, 15, 0.5], ["ds_ancora", -14.5, -1.8, 1.4, 30, -20, 0.3]],
+ "recifes": [[-19.5, -3.2, 1.0], [-4.6, -3.4, 0.9], [11.6, -3.0, 0.9], [20.5, -3.2, 1.0]],
+ "teto": [[-13.0, -4.0, 1.0], [0.5, -5.0, 0.9], [14.0, -4.4, 1.1]], "frente": [[-10.0, 4.4, 0.75], [12.5, 4.5, 0.7]],
+ "lanternas": [[-7.4, -2.0, 1.1, -7], [17.0, -2.0, 1.1, 6]],
+ "algas": [[-21.0, -2.0], [-16.5, -4.5], [-11.8, -3.0], [-2.2, -2.6], [9.6, -5.0], [14.2, -2.4], [20.5, -1.8], [-3.0, -9.0]],
+ "cardumes": [[-10.0, 5.0, -5.0, 7.0, 0.26, 30, 0.5], [9.0, 7.0, -9.0, 10.0, -0.17, 30, 0.9]],
+ "bolhas": [[-14.0, 9.0], [9.0, 10.5]],
+ "troca": {"1": "enguia"},
+ "missoes": [{"que": "nome", "id": "mar_nome", "nome": "ANDORINHA", "x": 4.2, "y": 10.0, "premio": "gota", "faz": "Letras de volta: %d de %d", "convite": ["tinta", "O nome deste barco apagou. Nade por cima das letras."], "feito": ["tinta", "Andorinha. Barco com nome nunca está perdido."]}]
+}
+}

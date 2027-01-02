@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 nome = "Medusa de nanquim"
-vida = 11.0
+vida = 8.0
 dano = 7.0
 velocidade = 2.6
 raio = 0.62

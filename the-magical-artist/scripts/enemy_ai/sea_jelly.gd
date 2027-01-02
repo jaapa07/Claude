@@ -48,7 +48,7 @@ func _entra(e: String) -> void:
 		"tonta": param("energia", 0.35); _anel.visible = false
 
 func _ia(dt: float) -> void:
-	var a: Vector3 = Game.jogador.centro() - centro(); a.z = 0.0; var longe := a.length(); vel = vel.lerp(Vector3.ZERO, 1.0 - exp(-dt * 1.9)); global_position.z = move_toward(global_position.z, -0.45, dt)
+	var a: Vector3 = Game.jogador.centro() - centro(); a.z = 0.0; var longe := a.length() if lugar.no_canto(casa) else 99.0; vel = vel.lerp(Vector3.ZERO, 1.0 - exp(-dt * 1.9)); global_position.z = move_toward(global_position.z, -0.45, dt)
 	match estado:
 		"espera":
 			_imp -= dt
@@ -69,5 +69,6 @@ func _apanhou(_d: float) -> void: _murcha = 1.0; if estado == "aviso" and randf(
 func derruba(_seg := 1.2) -> void: if vivo() and estado != "nasce": muda("tonta")
 func recebe(dano: float, dir: Vector3, forca: float) -> void: super(dano * (1.4 if estado == "tonta" else 1.0), dir, forca * 0.7)
 func _pose(dt: float) -> void:
+	if lugar and not _morto: lugar.segura(self, 1.55, dt)
 	_murcha = move_toward(_murcha, 0.0, dt * 1.6); var k := sin(_murcha * PI) * 0.26; var incha := clampf(t / AVISA, 0.0, 1.0) * 0.28 if estado == "aviso" else -0.16 if estado == "tonta" else 0.0; var p := 0.04 * sin(t * 2.6 + _fase)
 	modelo.scale = Vector3(1.0 - k + incha + p, 1.0 + k * 0.9 + incha * 0.5 - p, 1.0 - k + incha + p) * 1.15; modelo.rotation.z = clampf(-vel.x * 0.11, -0.5, 0.5); modelo.rotation.x = 0.22
