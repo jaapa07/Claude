@@ -42,7 +42,7 @@ var _bichos: Array[InkEnemy] = []
 
 # ---------------------------------------------------------------- montar
 func monta(quem: SandDive, itens: Array, ja: Dictionary) -> void:
-	dono = quem; name = "mar"; d = JSON.parse_string(FileAccess.get_file_as_string("res://data/mar.json"))[quem.id]; meio = d.meio; fundo = d.fundo; boca = d.boca; cena = SeaScene.new(self); var luz := DirectionalLight3D.new(); luz.light_color = Color(0.80, 0.93, 1.0); luz.light_energy = 1.9; luz.shadow_enabled = false; luz.rotation_degrees = Vector3(-52, 24, 0); add_child(luz); cena.monta(d); _enche(itens, ja); tarefas = SeaTasks.new(); tarefas.m = self; add_child(tarefas); tarefas.monta(d.missoes); _seta = SeaScene.quadro(1.25, Color.WHITE); (_seta.material_override as StandardMaterial3D).albedo_texture = UiKit.icone("seta"); _seta.visible = false; add_child(_seta)
+	dono = quem; name = "mar"; d = SeaScene.dados(quem.id); meio = d.meio; fundo = d.fundo; boca = d.boca; cena = SeaScene.new(self); var luz := DirectionalLight3D.new(); luz.light_color = Color(0.80, 0.93, 1.0); luz.light_energy = 1.9; luz.shadow_enabled = false; luz.rotation_degrees = Vector3(-52, 24, 0); add_child(luz); await cena.monta(d); _enche(itens, ja); tarefas = SeaTasks.new(); tarefas.m = self; add_child(tarefas); tarefas.monta(d.missoes); _seta = SeaScene.quadro(1.25, Color.WHITE); (_seta.material_override as StandardMaterial3D).albedo_texture = UiKit.icone("seta"); _seta.visible = false; add_child(_seta)
 	if d.get("ferrao", false): var f := SeaSting.new(); f.m = self; add_child(f)
 	for i in BOLHAS: var e := MeshInstance3D.new(); var s := SphereMesh.new(); s.radius = 0.085; s.height = 0.17; s.radial_segments = 10; s.rings = 5; e.mesh = s; var m := StandardMaterial3D.new(); m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; m.albedo_color = Color("dff6ff"); e.material_override = m; cena.solta(e); _bolhas.append(e)
 	_halo = cena.brilho(Vector3.ZERO, 5.0, Color(0.10, 0.42, 0.95, 0.55))
@@ -92,7 +92,7 @@ func segura(e: InkEnemy, folga: float, dt: float) -> void:
 func desmonta() -> void:
 	pronto = false
 	for e in _bichos: if is_instance_valid(e): Game.combate.tira(e); e.queue_free()
-	_bichos.clear(); SeaScene.esquece(); var h := Game.hud; if h and _obj_antes != null: h.objetivo(_obj_antes)
+	_bichos.clear(); var h := Game.hud; if h and _obj_antes != null: h.objetivo(_obj_antes)
 	Game.mudou.emit(); queue_free()
 
 # ---------------------------------------------------------------- nadar
@@ -118,7 +118,7 @@ func _process(dt: float) -> void:
 	for i in BOLHAS: var b := _bolhas[i]; var u := clampf(ar - i, 0.0, 1.0); var g := _t * 1.1 + TAU * i / BOLHAS; b.visible = u > 0.02; b.global_position = e + Vector3(cos(g) * 1.0, sin(g) * 0.88, 0.3); b.scale = Vector3.ONE * (0.35 + 0.65 * u) * (1.0 + (0.35 * sin(_t * 14.0) if ar < 1.5 else 0.0))
 	_tela(dt); tarefas.passa(dt, _p)
 	if _t > 6.0 and _t - dt <= 6.0: Game.hud.tira_dica()
-	elif _t > 2.4 and _t - dt <= 2.4: Game.hud.dica("atacar", "Pinta o golpe na água")
+	elif _t > 2.4 and _t - dt <= 2.4 and not _bichos.is_empty(): Game.hud.dica("atacar", "Pinta o golpe na água")
 	if ar <= 0.0: _devolve()
 	elif na_boca() and _p.y < 1.25 and _t > 1.0: pronto = false; saiu_por.emit(signf(_p.x), false)
 
@@ -214,5 +214,5 @@ func rumo(quer_sair: float) -> Vector2:
 	if ar < 2.0: for c in _coisas: if c.vale and c.que == "ar" and absf(c.p.x - _p.x) < 12.0: alvo = c.p
 	if absf(alvo.x - _p.x) > 1.2: alvo.y = maxf(alvo.y, 4.0)
 	return (alvo - _p).normalized()
-func pede_arrancada() -> bool: return _coisas.any(func(c: Dictionary) -> bool: return c.vale and c.que == "tampao" and absf(c.p.x - _p.x) < 3.2 and absf(c.p.y - _p.y) < 4.6)
-func pede_golpe() -> bool: return tarefas.pede_golpe(_p) or _bichos.any(func(e: Variant) -> bool: return is_instance_valid(e) and e.vivo() and e.global_position.distance_to(no(_p)) < 3.4)
+func pede_arrancada() -> bool: return pronto and _coisas.any(func(c: Dictionary) -> bool: return c.vale and c.que == "tampao" and absf(c.p.x - _p.x) < 3.2 and absf(c.p.y - _p.y) < 4.6)
+func pede_golpe() -> bool: return pronto and (tarefas.pede_golpe(_p) or _bichos.any(func(e: Variant) -> bool: return is_instance_valid(e) and e.vivo() and e.global_position.distance_to(no(_p)) < 3.4))

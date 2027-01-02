@@ -122,7 +122,7 @@ func _prepara(capitulo: int) -> void:
 		l[a] = _efeito.bind(cl, a)
 	if rubro: for a: String in _nomes("res://assets/creatures/raiva/", ".gdshader"): l[a] = _efeito.bind(cl, a)
 	if Chapters.fase(capitulo) in ["deserto", "dunas", "navio", "biblioteca", "mar"]:
-		if Chapters.fase(capitulo) == "dunas": for a: String in ["areia_corte", "mar_de_baixo", "boca", "corrente"]: l["res://assets/environments/deserto/%s.gdshader" % a] = _efeito.bind(cl, "res://assets/environments/deserto/%s.gdshader" % a)
+		if Chapters.fase(capitulo) == "dunas": l["res://assets/environments/deserto/boca.gdshader"] = _efeito.bind(cl, "res://assets/environments/deserto/boca.gdshader"); l["o mar"] = _mar.bind(cl)
 		l["res://assets/environments/deserto/areia.gdshader"] = _efeito.bind(cl, "res://assets/environments/deserto/areia.gdshader")
 		for a: String in DO_DESERTO: l[a] = (_pintura.bind(cl, a) if a.ends_with("webp") or a.ends_with("png") else _segura.bind(a))
 		l["pegadas"] = _pegadas; l["sedento em cena"] = _sedento
@@ -292,6 +292,13 @@ func _pagina_nova(p: String) -> void:
 
 ## As pegadas e a folha de sombra da areia: pintura com transparência, sozinha e em lote com cor.
 func _pegadas() -> void: var s: GDScript = load("res://scripts/story/sand_marks.gd"); for v in 2: _placa(s._mat(UiKit.painel("pegada_gente"), Color.WHITE, v == 1), v == 1)
+## O mar de baixo (capítulos 11 e 13): sombreadores, peças, bichos e letras, para o mergulho não parar.
+func _mar(cl: CanvasLayer) -> void:
+	for a: String in _nomes("res://assets/environments/mar/", ".gdshader"): _efeito(cl, a)
+	for a: String in ["world/sea_place", "world/sea_scene", "world/sea_tasks", "world/sea_turtle", "world/sea_sting", "enemy_ai/sea_jelly", "enemy_ai/sea_blade", "enemy_ai/sea_eel"]: _segura("res://scripts/%s.gd" % a)
+	var s: GDScript = load("res://scripts/world/sea_scene.gd"); for a: String in _nomes("res://assets/environments/mar/pecas/", ".res"): s.malha(a.get_file().get_basename())
+	s.malha("ds_ferrao"); s.malha("ds_pilar_areia"); s.dados("braco_1"); _pintura(cl, "res://assets/ui/icones/seta.png")
+	for n: GeometryInstance3D in s.amostras(): add_child(n); n.scale = Vector3.ONE * 0.02; n.extra_cull_margin = 8.0; n.layers = CAMADA; _some(n)
 ## O Sedento com o corpo e o contorno que ele usa de verdade (os da raiva, com a pintura dele).
 func _sedento() -> void:
 	var c := _segura("res://assets/creatures/sedento.glb") as PackedScene; if c == null: return

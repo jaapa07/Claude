@@ -24,11 +24,13 @@ func _cardume(o: Dictionary) -> void:
 	o.no = m.cena.bando(SeaScene.peixe(), m.cena.mat("mar_vida", {"que": 0, "cor": Color(0.10, 0.42, 0.90), "borda": Color(0.80, 0.97, 1.0)}), b); o.no.position = Vector3(o.q.x, -o.q.y, -0.6); var h := SeaScene.quadro(4.2, Color(0.25, 0.65, 1.0, 0.55)); o.no.add_child(h); h.position.z = -0.6
 	var x: float = q.bau; o.bau = m.cena.poe("bau", x, -0.9, 1.3); o.tampa = m.cena.poe("bau_tampa", x, -0.9, 1.3, 0.0, 0.0, 0.0); o.tampa.position += Vector3(0, 0.55, -0.45) * 1.3; o.fim = Vector2(x, m.piso(x) + 0.1)
 
+## k = 0: o que sobrou dela na madeira; 1: pintada de novo.
+static func letra(c: String, k: int) -> Label3D: var n := Label3D.new(); n.text = c; n.font = UiKit.fonte("titulo"); n.font_size = 75; n.pixel_size = 0.015; n.outline_size = 0 if k == 0 else 13; n.shaded = false; n.double_sided = false; n.modulate = Color(0.30, 0.42, 0.72, 0.42) if k == 0 else Color("eafaff"); n.outline_modulate = Color("1c56ff"); return n
 func _nome(o: Dictionary) -> void:
 	var q: Dictionary = o.d; var s: String = q.nome; o.partes = []; var passo := 0.86; var x0: float = float(q.x) - passo * (s.length() - 1) * 0.5
 	for i in s.length():
 		var p := Vector2(x0 + passo * i, float(q.y) + 0.22 * sin(i * 0.8)); var a: Array = []
-		for k in 2: var n := Label3D.new(); n.text = s[i]; n.font = UiKit.fonte("titulo"); n.font_size = 150; n.pixel_size = 0.0075; n.outline_size = 0 if k == 0 else 26; n.shaded = false; n.double_sided = false; n.modulate = Color(0.30, 0.42, 0.72, 0.42) if k == 0 else Color("eafaff"); n.outline_modulate = Color("1c56ff"); n.position = Vector3(p.x, -p.y, -1.25 + 0.03 * k); n.visible = k == 0 or o.feita; add_child(n); a.append(n)
+		for k in 2: var n := letra(s[i], k); n.position = Vector3(p.x, -p.y, -1.25 + 0.03 * k); n.visible = k == 0 or o.feita; add_child(n); a.append(n)
 		o.partes.append({"q": p, "vale": not o.feita, "no": a[1]})
 
 # ---------------------------------------------------------------- quadro a quadro

@@ -17,7 +17,20 @@ var azul: ShaderMaterial
 static func malha(nome: String) -> Mesh:
 	if not _malhas.has(nome): var a := PASTA + "pecas/" + nome + ".res"; _malhas[nome] = load(a) if ResourceLoader.exists(a) else WorldKit.malha(nome)
 	return _malhas[nome]
-static func esquece() -> void: _malhas.clear()
+static var _dados := {}
+static func dados(braco: String) -> Dictionary:
+	if _dados.is_empty(): _dados = JSON.parse_string(FileAccess.get_file_as_string("res://data/mar.json"))
+	return _dados[braco]
+static func _quadro() -> void: await (Engine.get_main_loop() as SceneTree).process_frame
+## Uma de cada coisa que só existe no mar, para o WarmUp desenhar antes: no mergulho nada pode aparecer pela primeira vez.
+static func amostras() -> Array[GeometryInstance3D]:
+	var l: Array[GeometryInstance3D] = [quadro(1.0, Color.WHITE), quadro(1.0, Color.WHITE, true)]; var b := quadro(1.0, Color.WHITE); (b.material_override as StandardMaterial3D).billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED; l.append(b)
+	var claro := StandardMaterial3D.new(); claro.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; claro.disable_fog = true; var liso := StandardMaterial3D.new(); liso.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; var risco := liso.duplicate() as StandardMaterial3D; risco.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	for o: Material in [claro, liso, risco]: var n := MeshInstance3D.new(); n.mesh = BoxMesh.new(); n.material_override = o; l.append(n)
+	var vivo := InkMaterials.vivo(load("res://assets/environments/veios.png"), 2.2, Color("b45cff")); for me: Mesh in [SeaJelly.malha(), SeaBlade.malha(), SeaEel._cabeca()]: var n := MeshInstance3D.new(); n.mesh = me; n.material_override = vivo; l.append(n)
+	var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.mesh = SphereMesh.new(); mm.instance_count = 1; var r := MultiMeshInstance3D.new(); r.multimesh = mm; r.material_override = vivo; l.append(r)
+	for k in 2: l.append(SeaTasks.letra("A", k))
+	return l
 
 func _init(lugar: SeaPlace) -> void:
 	m = lugar; camadas = load("res://assets/environments/camadas.png"); peca = tinta(Color.WHITE, 1.0); longe = tinta(Color.WHITE); vulto = tinta(Color(0.20, 0.24, 0.42)); rosa = tinta(Color(1.10, 0.62, 0.82), 1.0); azul = tinta(Color(0.50, 0.92, 1.25), 1.0)
@@ -35,16 +48,18 @@ func solta(n: Node3D) -> Node3D:
 	m.add_child(n); return n
 
 func monta(d: Dictionary) -> void:
-	_superficies()
+	_superficies(); await _quadro()
 	for q: Array in d.pecas: poe(q[0], q[1], q[2], q[3], q[4], q[5], q[6])
+	await _quadro()
 	for q: Array in d.lanternas: lanterna(q[0], q[1], q[2], q[3], true)
 	for q: Array in d.recifes:
 		var x: float = q[0]; var z: float = q[1]; var e: float = q[2]; poe("rocha_b", x, z - 0.5, 1.5 * e, x * 31.0); poe("rocha_a", x + 1.7 * e, z + 0.3, 1.3 * e, x * 17.0)
 		poe("ds_coral_b", x - 0.3, z - 0.2, 1.05 * e, 15.0, 0.0, 1.9 * e, rosa); poe("ds_coral", x + 1.9 * e, z, 0.95 * e, -20.0, 0.0, 0.9 * e, azul); poe("ds_coral_c", x - 1.9 * e, z + 0.7, 1.5 * e, 10.0, 0.0, 0.1, rosa)
+	await _quadro()
 	for s: float in [-1.0, 1.0]: for k in int(m.fundo / 4.3): poe("rocha_b", s * (m.meio + 0.6 - 0.5 * (k % 2)), -1.2 - 0.8 * (k % 2), 2.6, 40.0 * k, 0.0, 1.5 + 4.1 * k)
 	for q: Array in d.teto: poe("rocha_b", q[0], q[1], 1.3 * float(q[2]), 20.0, 180.0, 0.2, null, true)
 	for q: Array in d.frente: poe("ds_coral_b", q[0], q[1], q[2], 0.0, 0.0, -0.4, vulto); poe("rocha_a", float(q[0]) + 1.0, q[1], 1.0, 50.0, 0.0, -0.3, vulto)
-	_vida(d); _bocas()
+	await _quadro(); _vida(d); await _quadro(); _bocas(); await _quadro()
 
 ## Devolve {no, mat, luz}: quem a acende é `acende`.
 func lanterna(x: float, z: float, esc: float, tomba: float, acesa: bool) -> Dictionary:

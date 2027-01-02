@@ -43,15 +43,15 @@ var _antes := {}
 
 func _init(dados: Dictionary) -> void: d = dados; d.historia = true; id = d.id; a = d.a; b = d.b; fundo = d.get("fundo", 7.0); name = "canal_" + id; a0 = a; b0 = b
 
-# ---- o mar grande (scripts/world/sea_place.gd). NOVOS: que braços já o usam; enquanto estiver vazio, só com --mar na linha de comando
-const NOVOS := []
-var mar: Node3D                                # SeaPlace; vem por load() para este arquivo não depender dele enquanto a chave estiver desligada
+# ---- o mar grande (scripts/world/sea_place.gd). NOVOS: que braços o usam; os outros ficam com o aquário
+const NOVOS := ["braco_1", "braco_2", "braco_3"]
+var mar: Node3D                                # SeaPlace
 const LUGAR := "res://scripts/world/sea_place.gd"
 var tem := {}                                  # o que ele já trouxe de lá: {número do item: true}
 var a0 := 0.0                                  # as medidas de cima; a e b valem as de baixo enquanto ele nada
 var b0 := 0.0
 var _itens: Array = []
-func grande() -> bool: return id in NOVOS or Game.pedido("mar")
+func grande() -> bool: return id in NOVOS
 
 func terra(x: float) -> float: return (get_parent() as Node3D).nivel.terreno(x)
 func bocas() -> Array: return [a + 1.6, b - 1.6]
@@ -144,7 +144,7 @@ func _mergulha_no_mar() -> void:
 	_boca = _perto_de(j.global_position.x); j.set_physics_process(false); j.velocity = Vector3.ZERO; var protegia: bool = des.protegido; des.protegido = true
 	Sound.toca("pulo"); j.corpo.base("pular", 0.05); var de := j.global_position; var topo := Vector3(_boca, terra(_boca), 0.6); var tw := create_tween(); tw.tween_method(func(u: float) -> void: j.global_position = de.lerp(topo, u) + Vector3(0, 1.7 * sin(PI * u) - 0.9 * u, 0); j.corpo.rotation.x = 1.9 * smoothstep(0.35, 1.0, u), 0.0, 1.0, 0.62); await tw.finished
 	Sound.toca("molha", 0.0, 0.8); Sound.abafa(true, 0.4); Game.combate.fx.respingo(topo, Vector3.UP, 6.0, 26, InkFx.AZUL, 0.13, 0.8); j.corpo.visible = false; await h.veu.cobre(0.3)
-	var lugar: GDScript = load(LUGAR); mar = lugar.new(); w.get_parent().add_child(mar); mar.global_position = Vector3((a0 + b0) * 0.5, topo.y + lugar.ABAIXO, 0.0); mar.monta(self, _itens, tem); w.visible = false; a = mar.global_position.x - mar.boca - 1.6; b = mar.global_position.x + mar.boca + 1.6
+	var lugar: GDScript = load(LUGAR); mar = lugar.new(); w.get_parent().add_child(mar); mar.global_position = Vector3((a0 + b0) * 0.5, topo.y + lugar.ABAIXO, 0.0); await mar.monta(self, _itens, tem); w.visible = false; a = mar.global_position.x - mar.boca - 1.6; b = mar.global_position.x + mar.boca + 1.6
 	j.global_position = mar.global_position; j.move_and_slide(); j.corpo.visible = true; j.corpo.rotation.x = 0.0; j.corpo.base("nadar", 0.05); mar.poe(_boca); await get_tree().process_frame; await get_tree().process_frame; h.veu.lava(0.5); h.dica("esquivar", "Arrancada: quebra areia dura" if _itens.any(func(q: Array) -> bool: return q[0] == "tampao") else "Arrancada: nada bem mais rápido")
 	var s: Array = await mar.saiu_por; _saindo = true; var lado: float = s[0]; await h.veu.cobre(0.3)
 	for c: Dictionary in mar._coisas: if c.que == "achado" and c.vale: coisas = [{"que": "achado", "vale": true, "no": null, "i": c.i}]
