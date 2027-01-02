@@ -171,12 +171,12 @@ def dyl():
     import mundo2_gente as MG
     prende = lambda m, nome: baixa_bracos(m, 13)
     def extra(O, V):
-        m = Gente('dyl', 3.6); m.qual = 'parado2'; S = m.S; o = m.K(0, 1, 1, 1, 0, em=(0, .2, .5, .8, 1)); m.corpo(y=-.008 - .01 * o); m.tronco(x=3 * o, y=6 * o); m.olha(x=4 * o, y=14 * o, z=9 * o); m.repouso(.6); D = (.10, -.96, .10); m.mao('L', [(0, D), (.7, (.10, .34, .13)), (2.9, (.10, .35, .13)), (3.6, D)], polo=(1., -.5, 0), dedo=[(0, (0, -1, .1)), (.7, (-.45, .85, .1)), (2.9, (-.45, .85, .1)), (3.6, (0, -1, .1))]); m.pes(); prende(m, 0); O['parado2'] = m.fim()      # põe a concha no ouvido
+        m = Gente('dyl', 3.6); m.qual = 'parado2'; S = m.S; o = m.K(0, 1, 1, 1, 0, em=(0, .2, .5, .8, 1)); m.corpo(y=-.008 - .01 * o); m.tronco(x=3 * o, y=6 * o); m.olha(x=4 * o, y=14 * o, z=9 * o); m.repouso(.6); D = (.10, -.96, .10); m.mao('L', [(0, D), (.7, (.10, .34, .13)), (2.9, (.10, .35, .13)), (3.6, D)], polo=(1., -.5, 0), dedo=[(0, (0, -1, .1)), (.7, (-.85, .50, .1)), (2.9, (-.85, .50, .1)), (3.6, (0, -1, .1))]); m.pes(); prende(m, 0); O['parado2'] = m.fim()      # põe a concha no ouvido
         m = Gente('dyl', 2.6); m.qual = 'oculos'; o = m.K(0, 1, 1, .2, 0); m.corpo(y=-.008); m.tronco(x=-3 * o); m.olha(x=-6 * o, y=m.K(0, 8, -8, 0)); m.repouso(.6); m.mao('R', [(0, D), (.6, (-.14, .52, .40)), (1.9, (-.14, .53, .40)), (2.6, D)], polo=(1., -.3, 0), dedo=[(0, (0, -1, .1)), (.6, (-.6, .8, .1)), (1.9, (-.6, .8, .1)), (2.6, (0, -1, .1))]); m.pes(); prende(m, 0); O['oculos'] = m.fim()
     pecs, im, O, V = MG.morador('dyl', dict(calma=1.1, passada=.30, dur_anda=.88, dur_corre=.58, festa=1.1, prende=prende), extra); return pecs, im, O, V, M2.GENTE, None
 
 # ================================================================ Sigrid e a katana
-K0 = dict(cabo=A(.165, .975, .115), d=uni(A(.10, -.40, -.91)))    # na bainha: onde fica a guarda e para onde aponta a lâmina
+K0 = dict(cabo=A(.168, 1.055, .095), d=uni(A(.34, -.36, -.87)))    # na bainha: onde fica a guarda e para onde aponta a lâmina
 def katana():
     d = K0['d']; g = K0['cabo']; lado = uni(np.cross(d, A(0, 1., 0))); fio_ = uni(np.cross(lado, d)); P0 = lambda t, h: g + d * t + fio_ * h; q = lambda P: np.stack([(P - g) @ d, (P - g) @ fio_, (P - g) @ lado], -1)
     def cx(a, b): L = np.stack([a, b]); return L.min(0) - .10, L.max(0) + .10
@@ -195,31 +195,29 @@ def poe_katana(m, s, X=None, D=None, F=None):
     if X is None: prega(m, 'katana', casa, G['hips']); return
     D = uni(vec(D, m.n)); F = vec(F, m.n); F = uni(F - (F * D).sum(1)[:, None] * D); B1 = np.stack([D, F, np.cross(D, F)], 2); R1 = B1 @ B0.T; k = ss(0, 1, s); rel = T_(G['hips']) @ R1; from animar import fracao; prega(m, 'katana', casa * (1 - k[:, None]) + vec(X, m.n) * k[:, None], G['hips'] @ fracao(rel, k))
 def sig():
-    import mundo2_gente as MG
+    import mundo2_gente as MG, gente_autor as GA
     tinta_k = np.zeros((256, 64, 3), np.float32); tinta_k[:] = A(.80, .84, .94); tinta_k[:, :26] = A(.52, .56, .78); tinta_k[:64] = A(.20, .13, .34); tinta_k[4:62:14, 10:54] = A(.62, .52, .86); tinta_k[60:72] = A(.78, .62, .30); bai_ = np.zeros((256, 64, 3), np.float32); bai_[:] = A(.13, .09, .22); bai_[:, 38:46] = A(.36, .24, .62); bai_[70:84] = A(.70, .56, .28)
-    # rabo de cavalo: mechas em volta de um fio que sobe, dobra e cai pelas costas; três ossos que o vento leva
-    fio_k = [A(0, 1.660, -.070), A(-.015, 1.735, -.135), A(-.035, 1.690, -.225), A(-.055, 1.540, -.265), A(-.060, 1.360, -.262), A(-.045, 1.190, -.235), A(-.030, 1.060, -.215)]
-    def rabo(tr):
-        rg = np.random.default_rng(8); base_ = np.array(fio_k); gr = [.034, .050, .064, .068, .058, .034, .004]
-        def campo(P):
-            s = fio(P, fio_k, gr)
-            for i in range(9): an = i * 2.4; o_ = A(np.cos(an), .15 * np.sin(an), np.sin(an)); L_ = [c + o_ * g * .80 * (1 + .25 * np.sin(j * 1.7 + i)) for j, (c, g) in enumerate(zip(base_, gr))]; L_[-1] = base_[-1] + o_ * .030 + A(0, rg.uniform(-.05, .12), 0); s = smin(s, fio(P, L_, [.012, .017, .021, .022, .019, .011, .002]), .007)
-            return s
-        x = esculpida(campo, base_.min(0) - .11, base_.max(0) + .11, 900); L = 256; I = np.zeros((L, 128, 3), np.float32); u = np.linspace(0, 1, 128)[None]; y = np.linspace(0, 1, L)[:, None]; m = .5 + .5 * np.sin(u * 46 + 2.2 * np.sin(y * 5) + 1.4 * np.sin(u * 17)); I[:] = A(.105, .065, .20); I += m[..., None] ** 3 * A(.13, .08, .25) * .8; I += (np.exp(-((y - .27 - .02 * np.sin(u * 40)) / .05) ** 2) * m)[..., None] * A(.26, .20, .50); tr['rabo'] = np.clip(I, 0, 1)
-        d = np.stack([np.linalg.norm(x['p'] - c, axis=1) for c in base_], 1); t = np.argmin(d, 1); b_ = base_[np.minimum(t + 1, 6)] - base_[np.maximum(t - 1, 0)]; T = t + np.einsum('ij,ij->i', x['p'] - base_[t], b_) / np.maximum((b_ ** 2).sum(1), 1e-9) * 2; T = np.clip(T / 6, 0, 1); x['uv'] = np.stack([np.clip(np.arctan2(np.abs(x['p'][:, 0] - base_[t][:, 0]), (x['p'] - base_[t]) @ A(0, .3, -1.)) / np.pi, .02, .98), .02 + .96 * T], 1)
-        w1, w2, w3 = ss(.0, .16, T), ss(.36, .56, T), ss(.66, .88, T); x['W'] = dict(head=1 - w1, rabo1=w1 - w2 * w1, rabo2=w1 * w2 * (1 - w3), rabo3=w1 * w2 * w3); x['traco'] = np.full(len(x['p']), .35); x['ao'] = np.clip(.55 + .6 * np.linalg.norm(x['p'] - base_[t], axis=1) / .07, .5, 1); return x
     def pecas(esc, base, tr):
-        for b, pai, i in (('rabo1', 'head', 0), ('rabo2', 'rabo1', 2), ('rabo3', 'rabo2', 4)): osso('sig', b, pai, fio_k[i], fio_k[i + 2])
-        osso('sig', 'katana', 'root', K0['cabo'], K0['cabo'] + K0['d'] * .6); tr['aco'] = tinta_k; tr['bainha'] = bai_; return [('rabo', rabo(tr), dict())] + [(('bainha' if n == 'bainha' else 'aco'), x, 'hips' if n == 'bainha' else 'katana') for n, x in katana()]
+        for b, pai, i in (('rabo1', 'head', 0), ('rabo2', 'rabo1', 2), ('rabo3', 'rabo2', 4)): osso('sig', b, pai, GA.RABO_V[i], GA.RABO_V[i + 2])
+        osso('sig', 'katana', 'root', K0['cabo'], K0['cabo'] + K0['d'] * .6)
+        for l, s_ in (('R', A(-1, 1, 1)), ('L', A(1, 1, 1))):                    # pontas do cachecol, com mola (Gente.panos), e dedos em dois tempos
+            a, b, c = [q * s_ for q in GA.PONTA]; osso('sig', f'ponta_{l}1', 'chest', a, b); osso('sig', f'ponta_{l}2', f'ponta_{l}1', b, c); u, v = [q * s_ for q in GA.DEDOS]; osso('sig', f'dedos_{l}1', 'hand_' + l, u, v); osso('sig', f'dedos_{l}2', f'dedos_{l}1', v, v + A(0, -.04, 0))
+        M2.SOLO['sig']['pano'] = [('ponta_R', 'chest', .38, None), ('ponta_L', 'chest', .38, None)]; tr['aco'] = tinta_k; tr['bainha'] = bai_; return [(('bainha' if n == 'bainha' else 'aco'), x, 'hips' if n == 'bainha' else 'katana') for n, x in katana()]
     def balanca(m):
         k = max(1, round(m.dur / 2.2)); v = 1 + 6 * m.vento; f_ = 2 if m.qual in ('anda', 'corre') else k; d = np.gradient(m.d[:, 2]) * m.n / m.dur if not m.ciclo else np.zeros(m.n)
         for i, b in enumerate(('rabo1', 'rabo2', 'rabo3')): m.gira(b, x=(3 + 2.2 * i) * (m.S(f_, -.10 * i) * .5 * v + (1.6 if m.qual == 'corre' else .35 if m.qual == 'anda' else 0)) + np.clip(d * 9, -14, 14), z=(2 + 1.6 * i) * m.S(k if f_ == k else 1, -.12 * i + .2) * v * .7)
-    def prende(m, nome): baixa_bracos(m, 14); balanca(m); poe_katana(m, 0.)
+    def fecha(m, la, k): l = 1 if la == 'L' else -1; m.gira(f'dedos_{la}1', z=-l * 82 * k); m.gira(f'dedos_{la}2', z=-l * 78 * k)
+    def prende(m, nome): [fecha(m, la, .16) for la in 'RL']; baixa_bracos(m, 14); balanca(m); poe_katana(m, 0.)
     def espada(m, X, D, F, s=1., esq=1.):
         """Duas mãos no cabo. X: guarda, no rumo do peito a partir do meio dele (metros)."""
         G, P = m.fk(); R = G['chest']; X = P['chest'] + ap(R, vec(X, m.n)); D = uni(ap(R, vec(D, m.n))); F = ap(R, vec(F, m.n)); G2, P2 = m.fk(); s = val(s, m.n); casa = P['hips'] + ap(G['hips'], K0['cabo'] - m.pos['hips']); kd = ss(0, 1, s)[:, None]; X_ = casa * (1 - kd) + X * kd; D_ = uni(ap(G['hips'], K0['d']) * (1 - kd) + D * kd)
-        m.membro('arm_R', 'fore_R', 'hand_R', X_ - D_ * .06 - D_ * .03, polo=ap(R, vec((-.9, -.7, -.3), m.n)), fim=uni(D_ * .55 + ap(R, vec((.2, -.2, .5), m.n)) * .6)); e = val(esq, m.n)
-        if e.max() > 0: r0 = P['arm_L'] + ap(R, vec((.10, -.50, .12), m.n)); m.membro('arm_L', 'fore_L', 'hand_L', r0 * (1 - e[:, None]) + (X_ - D_ * .20) * e[:, None], polo=ap(R, vec((.9, -.7, -.2), m.n)), fim=uni(D_ * .4 * e[:, None] + ap(R, vec((0, -.6, .4), m.n))))
+        # cada mão fecha no cabo: o punho fica onde a lâmina passa, com o polegar do lado dela
+        e = val(esq, m.n); gr = A(0, .10, 1.)
+        for la, l, at, k in (('R', -1, .055, np.ones(m.n)), ('L', 1, .165, e)):
+            if k.max() <= 0: continue
+            h0 = m.pos['hand_' + la]; of = GA.PUNHO * [l, 1, 1] - h0; al = X_ - D_ * at; ombro = P['arm_' + la]; f = al - ombro; h = uni(f - (f * D_).sum(1)[:, None] * D_); g0 = uni(gr - of * (gr @ of) / (of @ of)); o0 = uni(of); R1 = np.stack([D_, h, np.cross(D_, h)], 2) @ np.stack([g0, o0, np.cross(g0, o0)], 1).T; al = al - ap(R1, of)
+            if k.min() < 1: r0 = ombro + ap(R, vec((l * .10, -.42, .10), m.n)); al = r0 * (1 - k[:, None]) + al * k[:, None]; from animar import fracao; R1 = R @ fracao(T_(R) @ R1, k)
+            m.membro('arm_' + la, 'fore_' + la, 'hand_' + la, al, polo=ap(R, vec((l * .9, -.7, -.3), m.n)), fim=R1); fecha(m, la, k)
         poe_katana(m, s, X, D, F)
     BASE_R, BASE_L = (-.03, 0, -.14), (.02, 0, .15); GX, GD, GF = A(.0, -.20, .36), A(.05, .42, .90), A(0, .9, -.42)
     def extra(O, V):
