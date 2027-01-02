@@ -10,8 +10,8 @@ func seg(s: float) -> void: await m.get_tree().create_timer(s * (0.4 if Game.aut
 func com_dedo() -> void: _dedo = Dedo.new(); m.add_child(_dedo)
 func sem_dedo() -> void: if is_instance_valid(_dedo): _dedo.queue_free()
 
-## Espera ele escolher um dos pontos. `marca` recebe o escolhido da vez; com o dedo, o primeiro toque mostra e o segundo fica com ele.
-func escolhe(pontos: Array, marca: Callable, quer := 0) -> int:
+## Espera ele escolher um dos pontos. `marca` recebe o escolhido da vez; com o dedo, o primeiro toque mostra e o segundo fica com ele (`direto`: o primeiro já fica).
+func escolhe(pontos: Array, marca: Callable, quer := 0, direto := false) -> int:
 	var i := 0; marca.call(0); _dedo.zera(); var t := 0.0
 	while true:
 		await passa(); t += dt()
@@ -19,7 +19,7 @@ func escolhe(pontos: Array, marca: Callable, quer := 0) -> int:
 			if i != quer: i = quer; marca.call(i); t = 0.0; continue
 			return i
 		var d := _dedo.pega(pontos); if d >= 0:
-			if d == i and t > 0.25: return i
+			if direto or d == i and t > 0.25: return d
 			i = d; t = 0.0; marca.call(i); Sound.toca("vira", -10.0, 1.25)
 		var dx := Game.direcao().x; if absf(dx) < 0.3: _solto = true
 		elif absf(dx) > 0.5 and _solto: _solto = false; i = posmod(i + int(signf(dx)), pontos.size()); t = 0.0; marca.call(i); Sound.toca("vira", -10.0, 1.25)
