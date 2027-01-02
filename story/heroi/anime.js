@@ -112,11 +112,11 @@ function mouth(c, r, st, ch) {
   if (ex === 'happy' || ex === 'sparkle') { c.arc(0, y - r * 0.08, r * 0.16, Math.PI * 0.15, Math.PI * 0.85); }
   else if (ex === 'smug') { c.moveTo(-r * 0.14, y); c.quadraticCurveTo(r * 0.05, y + r * 0.08, r * 0.18, y - r * 0.08); }
   else if (ex === 'angry' || ex === 'sad') { c.arc(0, y + r * 0.14, r * 0.13, Math.PI * 1.2, Math.PI * 1.8); }
-  else if (ex === 'sleep') { c.ellipse(r * 0.05, y, r * 0.07, r * 0.05, 0, 0, TAU); }
+  else if (ex === 'sleep') { if (st.paz) c.ellipse(0, y, r * 0.15, r * 0.014, 0, 0, TAU); else c.ellipse(r * 0.05, y, r * 0.07, r * 0.05, 0, 0, TAU); }
   else if (ex === 'dead' || ex === 'tired') { c.moveTo(-r * 0.09, y); c.lineTo(r * 0.09, y); }
   else { c.moveTo(-r * 0.1, y); c.quadraticCurveTo(0, y + r * 0.04, r * 0.1, y); }
   c.stroke();
-  if (ex === 'sleep') { c.strokeStyle = '#9fd8ff'; c.lineWidth = 5; c.beginPath(); c.moveTo(r * 0.12, y + r * 0.02); c.quadraticCurveTo(r * 0.16, y + r * 0.2, r * 0.12, y + r * 0.32); c.stroke(); }
+  if (ex === 'sleep' && !st.paz) { c.strokeStyle = '#9fd8ff'; c.lineWidth = 5; c.beginPath(); c.moveTo(r * 0.12, y + r * 0.02); c.quadraticCurveTo(r * 0.16, y + r * 0.2, r * 0.12, y + r * 0.32); c.stroke(); }
 }
 function hairFront(c, r, ch, t) {
   c.fillStyle = ch.hair; c.strokeStyle = OL; c.lineWidth = 6; c.lineJoin = 'round';
