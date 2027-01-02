@@ -200,7 +200,7 @@ leif|Foi o *vovô*.|.8
 narradora|O rei estava deitado. Com a cabeça no colo da *filha*. E a neve parecia um cobertor.
 torvald|Doze anos te procurando. E você estava de mãos *dadas*. Que bom.|1.2
 narradora|Ele fechou os olhos. E, pela primeira vez na vida, não parecia ter *frio*.|1.4
-narradora|A ponte ainda existe. No meio dela, tem uma bandeira. Um *lobo* com um trevo.
+narradora|A ponte ainda existe. E nela tem uma *bandeira*. Um *lobo* e um trevo, lado a lado.
 narradora|E, toda primeira neve do ano, dois reinos inteiros cantam para *dormir*.
 narradora|O menino que podia acabar com a guerra. E a menina que nunca errava. *Não erraram*.|.8
 narradora|Se você está de mal com alguém da sua família, ainda dá *tempo*.|1.2'''

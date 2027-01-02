@@ -372,15 +372,16 @@
   },
   {
    "voice": "narradora",
-   "text": "A ponte ainda existe. No meio dela, tem uma bandeira. Um lobo com um trevo.",
+   "text": "A ponte ainda existe. E nela tem uma bandeira. Um lobo e um trevo, lado a lado.",
    "key": {
+    "bandeira": "yellow",
     "lobo": "yellow"
    },
    "must": [
     "existe",
     "bandeira"
    ],
-   "say": "A ponte ainda existe. No meio dela, tem uma bandeira. Um lobo com um trevo."
+   "say": "A ponte ainda existe. E nela tem uma bandeira. Um lobo e um trevo, lado a lado."
   },
   {
    "voice": "narradora",
