@@ -1,8 +1,8 @@
 # QA do mundo 3 (capítulos 19 a 27)
 
-Teste de 01/01/2027 e 02/01/2027. Consertos em d3861726, 50451de1 e no commit que trouxe este arquivo.
+Teste de 01/01/2027 e 02/01/2027. Consertos em d3861726, 50451de1 em 4f2bcc5d e na segunda passada, no fim deste arquivo.
 
-Como foi testado: robô sem tela em todas as missões dos nove capítulos, com `--morre --volta=5`, `--nada=14` e `--maluco`, sempre com a tela de celular; os nove inteiros com `--pula`; o 21 e os três chefes a 20 quadros. Fotos em 1040x480 com `--toque` de todas as missões de 19, 20, 21, 23 e 25 e de trechos do 22, 26 e 27; no 24, só robô. Três trechos em 1040x585 com a tela de computador. Os textos de 19 a 25 foram relidos de ponta a ponta. Tudo é robô e foto: ninguém jogou com a mão, e nada rodou em aparelho de verdade nem na página web.
+Como foi testado: robô sem tela em todas as missões dos nove capítulos, com `--morre --volta=5`, `--nada=14` e `--maluco`, sempre com a tela de celular; os nove inteiros com `--pula`; o 21 e os três chefes a 20 quadros. Fotos em 1040x480 com `--toque` de todas as missões de 19, 20, 21, 23, 24 e 25 e de trechos do 22, 26 e 27. Três trechos em 1040x585 com a tela de computador. Os textos de 19 a 27 foram relidos de ponta a ponta. Tudo é robô e foto: ninguém jogou com a mão, e nada rodou em aparelho de verdade nem na página web.
 
 O robô ganhou quatro jeitos novos de jogar mal: `--sem_esquiva` (nunca se defende), `--lento=s` (demora a reagir), `--morre` (perde cada luta uma vez) e `--volta=s` (anda para trás no começo de cada passo). Ele também imprime, por chefe, segundos, vida perdida, menor vida e quedas.
 
@@ -66,7 +66,7 @@ Cada número é vida perdida na luta; o Sakray tem 140 e se cura no meio. “Rea
 - `--morre --volta=5`, `--nada=14` e `--maluco`, missão por missão: os nove capítulos terminam, sem erro de script. Os alarmes que sobraram são do limite de tempo do robô em lutas longas, e um convite recusado no 24.4 (“Golpe em dupla”), que não impediu nada.
 - `--pula`: os nove terminam. O robô recusava os fogos obrigatórios; isso era dele e foi corrigido.
 - Parado no frio: a vida desce até 35 e para. O frio não mata.
-- 20 quadros: o 21 inteiro e os três chefes, sem erro nem trava. Isto foi antes dos últimos ajustes de vida da Fera e da nova animação do Escultor.
+- 20 quadros: o 21 inteiro e os três chefes, sem erro nem trava. Fera e Escultor repetidos com os arquivos finais (segunda passada).
 - `confere_dados.py`: nenhum defeito, cinco avisos.
 - Mundos 1 e 2, uma missão do 5, do 12 e do 16 depois de mexer nos traços: terminam.
 
@@ -86,4 +86,31 @@ Cada número é vida perdida na luta; o Sakray tem 140 e se cura no meio. “Rea
 - Mão de gente, celular e página web.
 - Traço com o dedo fora do alvo nos desenhos do mundo 3.
 - Controle de videogame.
-- Sair no meio de uma missão do mundo 3 e voltar por “Continuar”, nesta inspeção.
+- “Sair para o menu” pela pausa: o que se testou foi o jogo morrer no meio, que usa o mesmo arquivo salvo.
+
+## Segunda passada
+
+**Sair no meio e voltar por “Continuar”.** Nos nove capítulos, em cada missão da segunda em diante, o jogo foi morto no meio (nas de chefe, durante a luta) e reaberto em “Continuar”: 37 voltas. Todas recomeçam a missão no lugar certo, com vida máxima 140, tinta, páginas, atalhos e pessoas acordadas iguais ao que estava salvo, nada repetido, e seguem até o fim do capítulo, sem erro nem trava. Sete telas de volta foram fotografadas (20, 22, 23, 24, 25, 26 e 27): gente, rostos, fogos e cores certos. O jogo guarda no começo de cada missão: quem sai no meio refaz aquela missão.
+
+**20 quadros, arquivos finais.** Dez lutas, sem erro nem trava:
+
+| Robô | Fera | Escultor |
+|---|---|---|
+| joga bem, celular | 80 s, perde 150 | 88 s, perde 107 |
+| reage tarde, celular | 67 s, perde 66 | 65 s, perde 49 |
+| nunca esquiva, celular | 47 s, uma queda | 84 s, uma queda |
+| joga bem, PC | 91 s, perde 128 | 85 s, perde 113 |
+| aperta tudo, celular | 102 s, perde 139 | 91 s, perde 93 |
+
+**Textos do 26 e do 27.** Nenhum erro de português, de nome ou de quem sabe o quê. No 26 o Apagador aparece só como “um homem educado” de “letra bonita”; no 27 o nome é dito, como combinado, e nada além disso.
+
+**Fotos do 24 e do encontro com o Escultor (26).**
+
+| Onde | O que acontece | Estado |
+|---|---|---|
+| Caps. 24 e 27, retrato do “???” | Mostrava olhos vermelhos, e o combinado é um vulto sem rosto e sem olhos | Corrigido: `sombra_vulto.webp`, só nas falas desses dois capítulos. Os mundos 1 e 2 continuam com o retrato antigo |
+| Cap. 24, recibo | O papel tapava o rosto do Sakray durante a conversa inteira | Corrigido: fica acima dele |
+| Cap. 24, chegada ao portão | A beirada do chão aparecia no canto da tela | Corrigido |
+| Cap. 26, encontro | Nada a corrigir | |
+
+Para o autor: no 27, depois de o Sakray dizer “Apagador”, a plaquinha do nome continua “???”.
