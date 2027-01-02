@@ -87,12 +87,12 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
   function puxa() {
     while (ativos < 4) {
       const g = fila.find(g => DE[g].some(a => !a.foi)); if (!g || (!abrir.includes(g) && abrir.some(k => !prontos[k]))) return; const a = DE[g].find(a => !a.foi); a.foi = true; ativos++;
-      baixa(a).then(async x => { a.dados = x.slice(a.corta || 0); if (DE[g].every(a => a.dados)) { prontos[g] = new Blob(DE[g].map(a => a.dados)); DE[g].forEach(a => { a.dados = 1; }); await poe(g); setTimeout(puxa); (espera[g] || []).forEach(f => f[0]()); } }).catch(e => { a.foi = false; if (abrir.includes(g) && !aberto) { falhou = true; (espera[g] || []).forEach(f => f[1](e)); } console.error(e); }).finally(() => { ativos--; setTimeout(puxa, falhou ? 5000 : 0); });
+      baixa(a).then(async x => { a.dados = x.slice(a.corta || 0); if (DE[g].every(a => a.dados)) { prontos[g] = new Blob(DE[g].map(a => a.dados)); DE[g].forEach(a => { a.dados = 1; }); if (!jogando || doCap(cap).includes(g)) await poe(g); setTimeout(puxa); (espera[g] || []).forEach(f => f[0]()); } }).catch(e => { a.foi = false; if (abrir.includes(g) && !aberto) { falhou = true; (espera[g] || []).forEach(f => f[1](e)); } console.error(e); }).finally(() => { ativos--; setTimeout(puxa, falhou ? 5000 : 0); });
     }
   }
   async function poe(g) { if (!jogo || !prontos[g] || noJogo[g] || g === 'motor' || g === 'comum') return; noJogo[g] = 1; const b = await prontos[g].arrayBuffer(); jogo.copyToFS('/pacotes/' + g + '.pck', b); noJogo[g] = 2; prontos[g] = true; }
   const chega = g => prontos[g] ? Promise.resolve() : new Promise((s, n) => (espera[g] ||= []).push([s, n]));
-  window.pacotesPede = n => { try { localStorage.setItem('tma_cap', n); } catch (e) {} fila = [...new Set([...doCap(n), ...fila])]; puxa(); };
+  window.pacotesPede = n => { try { localStorage.setItem('tma_cap', n); } catch (e) {} cap = n; fila = [...new Set([...doCap(n), ...fila])]; puxa(); for (const g of [...doCap(n), 'resto']) if (prontos[g]) poe(g); };      // o que é de outro capítulo espera fora do jogo e só entra aqui, com a tela coberta: entregar um pacote no meio do jogo trava o celular
   window.pacotesDo = n => { const gs = doCap(n); return gs.every(g => noJogo[g] === 2) ? 1 : Math.min(soma(gs, 'lidos') / Math.max(soma(gs, 'bytes'), 1), .99); };
   const pronto = Promise.all(abrir.map(chega)); puxa(); anda();
   pronto.then(() => { botao.disabled = false; botao.textContent = 'Jogar'; $('barra').style.visibility = 'hidden'; }, e => { botao.textContent = 'Não carregou'; ajuda.textContent = 'A conexão falhou no meio. Recarregue a página: o que já veio está guardado.'; });

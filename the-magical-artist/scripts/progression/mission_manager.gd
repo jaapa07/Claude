@@ -66,7 +66,7 @@ var segredos: NightSigns                       # desenhos que só a luz mostra
 var _lembrete := ""                            # a página nova abre algo que ficou para trás: a Tinta conta quando ele puder andar
 var explorando := false
 
-func _ready() -> void: Game.missoes = self; add_child(rito); add_child(noite); add_child(pegadas); add_child(bichos); add_child(festa); add_child(passeio); Game.pagina_ganha.connect(_tem_com_que)
+func _ready() -> void: Game.missoes = self; add_child(rito); add_child(noite); add_child(pegadas); add_child(bichos); add_child(festa); add_child(passeio); add_child(preload("res://scripts/progression/guide.gd").new()); Game.pagina_ganha.connect(_tem_com_que)
 
 func carrega(n: int) -> void:
 	capitulo = n; roteiro = Chapters.le(n).duplicate(); brindes = Chapters.brindes(n); Game.combate.venceu.connect(_conta_imagem)
@@ -232,6 +232,7 @@ func _passo(p: Dictionary) -> void:
 	while _pintando and is_inside_tree(): await get_tree().process_frame                  # ninguém interrompe um desenho no meio
 	if p.tipo in CENA and not _em_cena: entra_cena()
 	elif p.tipo in JOGO and _em_cena: await sai_cena()
+	_renova_objetivo(p)
 	match p.tipo:
 		"cor": pinta_mundo(p.ate, p.get("seg", 3.0), p.get("aura", 0.0)); if p.get("espera", false): await espera(p.get("seg", 3.0))
 		"objetivo": Game.hud.objetivo(p.texto)
@@ -287,6 +288,18 @@ func _passo(p: Dictionary) -> void:
 		"cena": await cena_unica(p.nome, p)
 		"livre", "fim": pass
 		_: push_error("passo desconhecido: " + str(p.tipo))
+	if p.tipo in ["luta", "chefe", "jogo", "defesa", "perseguicao"]: _obj_gasto = true
+
+## O alto da tela sempre diz o que fazer agora: "Lute no telhado" não fica escrito depois da luta, nem a tela fica sem nada para quem voltou por "Continuar".
+const OBJ_DE_UMA_VEZ := ["Lute", "Olhe", "Acenda", "Ache o que", "Aguente", "Proteja", "Pinte", "Recupere", "Abra", "Acorde", "Risque", "Pegue o respingo", "Pegue a deixa", "Bata", "Toque", "Aperte", "Agora você", "Sua vez", "Ande", "Pare", "Tire as máscaras", "Desenhe", "Ouça"]
+var _obj_gasto := false
+func _renova_objetivo(p: Dictionary) -> void:
+	if p.tipo == "objetivo": _obj_gasto = false; return
+	if p.tipo not in ["ir", "apanha", "lampada", "lacuna", "mergulho"]: return
+	var o := Game.hud.objetivo_atual(); if o != "" and not (_obj_gasto and OBJ_DE_UMA_VEZ.any(func(v: String) -> bool: return o.begins_with(v))): return
+	var d: float = float(p.get("x", 0.0)) - Game.jogador.global_position.x if p.tipo == "ir" and sala == null else 9.0
+	if p.tipo == "ir" and absf(d) < 2.5: return
+	Game.hud.objetivo({"ir": "Siga em frente" if d > 0.0 else "Volte um pouco", "apanha": "Siga as gotas de cor", "lampada": "Acenda a fogueira" if String(p.get("id", "")).begins_with("fogo") else "Acenda a lanterna", "lacuna": "Pinte o que falta no caminho", "mergulho": "Mergulhe e saia do outro lado"}[p.tipo]); _obj_gasto = false
 
 ## Quem vai junto: {quem: papel, a: metros atrás (0 = fica)} ou {quem, vai: x}, para andar até um lugar.
 func _segue(p: Dictionary) -> void:

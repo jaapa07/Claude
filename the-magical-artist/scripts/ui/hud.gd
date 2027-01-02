@@ -107,7 +107,7 @@ func _process(dt: float) -> void:
 		if is_instance_valid(_chefe_e): _chefe_vida.poe((_chefe_e.vida if not _chefe_e.rendido else 0.0) / maxf(_chefe_e.vida_max, 1.0))
 		else: _chefe.visible = false; poe_cerco()
 		if _chefe_vida.marca > 0.0 and is_instance_valid(_chefe_e) and _chefe_e.vida / maxf(_chefe_e.vida_max, 1.0) < _chefe_vida.marca - 0.004: _chefe_vida.marca = 0.0; Sound.toca("nota_alta", -6.0, 1.5); palavras.diz("Nova marca!", _chefe_e.centro() + Vector3(0, _chefe_e.alto * 0.6, 0.4), Color("ffd873"), 48)
-	var j := Game.jogador; _parado = _parado + dt if joga and j and j.velocity.length() < 0.4 and Game.missoes and Game.missoes.alvo_x != INF and Game.combate.vivos() == 0 else 0.0
+	var j := Game.jogador; _parado = _parado + dt if joga and j and Game.missoes and Game.missoes.alvo_x != INF and (j.velocity.length() < 0.4 or j.velocity.x * (Game.missoes.alvo_x - j.global_position.x) < -0.5) and Game.combate.vivos() == 0 else 0.0
 	_seta.modulate.a = move_toward(_seta.modulate.a, (0.55 + 0.45 * sin(_t * 5.0)) if _parado > 4.0 else 0.0, dt * 3.0); if j and Game.missoes and Game.missoes.alvo_x != INF: _seta.flip_h = Game.missoes.alvo_x < j.global_position.x
 	if _dica_acao != "": _confere_dica()
 	_falta_a = move_toward(_falta_a, 1.0 if _falta_tx != "" else 0.0, dt * 5.0); _falta.modulate.a = _falta_a; _falta.position.y = lerpf(18.0, 0.0, _falta_a) - (88.0 if _dica.modulate.a > 0.1 else 0.0)
@@ -127,6 +127,7 @@ func _solta_livro(foi_o_dedo: bool) -> void: if Game.jogador and Game.jogador.re
 func pede_pausa() -> void: if em_jogo and not livro.aberto and not historia.visible and not conquista.visible and not escolha.visible and not folha.visible and not pincel.coberta: toque.solta(); pausa.abre()
 
 # ---------------------------------------------------------------- objetivo, avisos e dicas
+func objetivo_atual() -> String: return _obj_tx.text if _obj.visible else ""
 func objetivo(s: String) -> void:
 	s = Cast.texto(s); if s == "": _obj.visible = false; return
 	if s == _obj_tx.text and _obj.visible: return
@@ -162,7 +163,9 @@ func aviso(s: String) -> void:
 	_aviso_tw = create_tween(); _aviso_tw.tween_property(_aviso, "modulate:a", 1.0, 0.12); _aviso_tw.tween_interval(1.5); _aviso_tw.tween_property(_aviso, "modulate:a", 0.0, 0.5)
 
 ## Ensina um comando: ícone, tecla e uma frase. Some quando o jogador faz.
+var dica_ult: Array = []                       # a última instrução: quem parou sem saber o que fazer a vê de novo (scripts/progression/guide.gd)
 func dica(acao: String, texto: String, pagina := "") -> void:
+	if acao != "usar": dica_ult = [acao, texto, pagina]
 	for c in _dica.get_children(): _dica.remove_child(c); c.queue_free()
 	texto = Cast.texto(texto); var k := Game.tecla(acao if acao != "segurar" else "atacar"); var f := UiKit.fonte("interface"); var w1 := f.get_string_size(k, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x + 44 if k != "" else 0.0; var w := f.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, 27).x + 130 + w1; var x := (area.size.x - w) / 2; if Game.toque: x = maxf(minf(x, area.size.x - m.z - 474.0 - w), m.x + 250.0)      # sem entrar por baixo dos botões
 	var y := area.size.y - m.w - (176 if _chefe.visible else 204 if (vigia.aberta or cerco.aberta) else 92)
@@ -170,7 +173,9 @@ func dica(acao: String, texto: String, pagina := "") -> void:
 	else: _dica.add_child(UiKit.figura(UiKit.icone(icone_de(acao)), Rect2(x + 24, y + 14, 48, 48), Color("2450b8")))
 	if k != "": _dica.add_child(UiKit.figura(UiKit.tx("placa_b.png"), Rect2(x + 78, y + 17, w1 + 4, 42), UiKit.TINTA)); var a := UiKit.rotulo(k, 24, UiKit.PAPEL); a.position = Vector2(x + 96, y + 21); _dica.add_child(a)
 	var b := UiKit.rotulo(texto, 27, UiKit.TINTA); b.position = Vector2(x + 90 + w1, y + 19); _dica.add_child(b); _dica_acao = acao; toque.destaque = {"segurar": "atacar", "retocar": "livro"}.get(acao, acao); if _dica_tw: _dica_tw.kill()
-	_dica_tw = create_tween(); _dica_tw.tween_property(_dica, "modulate:a", 1.0, 0.25); _dica_tw.tween_interval(9.0 if acao != "especial" else 6.0); _dica_tw.tween_callback(tira_dica)
+	_dica_tw = create_tween(); _dica_tw.tween_property(_dica, "modulate:a", 1.0, 0.25)
+	if acao == "usar" and oferta != "": return                                              # o convite fica na tela enquanto ele estiver perto
+	_dica_tw.tween_interval(9.0 if acao != "especial" else 6.0); _dica_tw.tween_callback(tira_dica)
 
 ## Enquanto nenhuma arma existe, quem bate é o pincel.
 ## O botão de golpe só mostra o que ele já sabe invocar: o pincel, depois a lança, depois a espada.

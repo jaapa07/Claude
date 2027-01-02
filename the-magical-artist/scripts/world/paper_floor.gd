@@ -19,6 +19,7 @@ var ativo := true                              # a história pode calar o convit
 var pintando := false
 var feitos := 0                                # quantas vezes ele redesenhou o chão
 var quedas := 0
+var so_frente := false                         # fugindo: o rasgo que ficou para trás não se oferece mais
 var recomeco := 1.0                            # de que parte da vida a Fera recomeça, se ele perder
 var nivel: WorldLevel
 var mat: ShaderMaterial
@@ -106,7 +107,7 @@ func _cuida_dele() -> void:
 func rasgo(p: Vector3) -> Array:
 	var melhor: Array = []; var d := ALCANCE
 	for i in n:
-		if est[i] < 0.5 or _corpos[i] == null: continue
+		if est[i] < 0.5 or _corpos[i] == null or so_frente and centro(i) < p.x: continue
 		var q := maxf(absf(centro(i) - p.x) - larg * 0.5, 0.0); if q < d: d = q; melhor = [i, i]
 	if melhor.is_empty(): return []
 	while melhor[1] - melhor[0] < 2 and melhor[1] + 1 < n and est[melhor[1] + 1] > 0.5 and _corpos[melhor[1] + 1]: melhor[1] += 1

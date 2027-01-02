@@ -68,6 +68,7 @@ func _ready() -> void:
 	if Game.pedido("criterios"): set_physics_process(false); RenderingServer.render_loop_enabled = false; add_child(load(Game.valor("criterios") if Game.valor("criterios").ends_with(".gd") else "res://tools/testes/criterios.gd").new()); return
 	var m := Game.missoes; m.passo.connect(_passo); m.missao_feita.connect(func(id: String) -> void: diz("missão feita: " + id); if Game.valor("ate") == id: _fecha(0)); m.abriu.connect(_abriu); m.explorou.connect(_fim_da_volta); m.acabou.connect(_fim_da_parte)
 	Game.combate.tracos.ganhou.connect(func(id: String) -> void: _mao("escolha"); diz("  traço: %s" % InkTraits.ficha(id).nome)); Game.combate.tracos.agiu.connect(func(id: String) -> void: _agiram[id] = int(_agiram.get(id, 0)) + 1); Game.pagina_ganha.connect(func(p: String) -> void: diz("  página: " + p)); Game.aviso.connect(func(s: String) -> void: if s != "" and not s.begins_with("traco") and not s.begins_with("toque") and not s.begins_with("premio") and s != "Falta tinta": diz("  aviso: " + s)); Game.invocacoes.invocou.connect(func(p: String) -> void: _chamou[p] = int(_chamou.get(p, 0)) + 1); Game.jogador.caiu.connect(_caiu); Game.jogador.por_um_fio.connect(func(_de: Vector3) -> void: _por_um_fio += 1); Game.combate.venceu.connect(func(e: InkEnemy) -> void: diz("  venceu %s em %.1f" % [e.tipo, e.global_position.x]))
+	if Game.pedido("estreias"): add_child(load("res://tools/testes/estreias.gd").new())
 	if Game.pedido("limite"): _limite = float(Game.valor("limite"))
 	_pula = Game.pedido("pula"); _dedos = Game.pedido("dedos"); _ritmo = Game.pedido("ritmo"); _maluco = Game.pedido("maluco"); _nada = float(Game.valor("nada")) if Game.pedido("nada") else 0.0; if _pula or _dedos or _ritmo or _maluco or _nada > 0.0: Game.auto = false
 	m.rito.pincelada.connect(func(_n: int) -> void: _mao("pincelada"))
@@ -331,13 +332,40 @@ func _physics_process(dt: float) -> void:
 		diz("TRAVADO: vivos %d, alvo %.1f, cena %s, estado %d" % [Game.combate.vivos(), Game.missoes.alvo_x, Game.cena, Game.jogador.estado])
 		print("   em luta: %s, pintando: %s, em cena: %s, convite: %s, tempo: %.2f, pausa: %s, fala: %s" % [Game.missoes.em_luta, Game.missoes._pintando, Game.missoes.em_cena(), Game.missoes.convite_extra, Engine.time_scale, get_tree().paused, Game.hud.fala_.aberta()])
 		print("   livre: %s, menu: %s, limite: %s, no chão: %s, livro: %s, teclas: %s" % [Game.jogador.livre(), Game.menu, Game.jogador.limite, Game.jogador.is_on_floor(), Game.hud.livro.aberto, ["direita", "esquerda", "frente", "fundo", "defender"].filter(func(t: String) -> bool: return Input.is_action_pressed(t))])
+		var gs: Variant = Game.missoes.rito.get("_gesto"); print("   auto %s, pincel: %s" % [Game.auto, "nenhum" if gs == null else "sozinho %s, ativo %s, feito %.2f de %.2f" % [gs.sozinho, gs._ativo, gs._feito, gs._total]])
 		for q: InkEnemy in Game.combate.inimigos: print("   %s %s há %.1f s em (%.1f, %.1f), dá para acertar: %s" % [q.tipo, q.estado, q.t, q.global_position.x, q.global_position.z, q.alvejavel])
 		_fecha(1); return
 	if Game.cena or not hud.em_jogo or Game.jogador.estado == PlayerController.VENCIDO: _anda(0); _segura("defender", false); _segura("atacar", false); _segura("livro", false); return
 	if Game.pedido("volta") and _t_passo < float(Game.valor("volta")) and not Game.missoes.em_luta: 
 		_anda(-1.0); _aperta("pular", 12)
 	elif Game.missoes.em_luta: _luta_(dt)
+	elif (Game.pedido("rumo") or Game.pedido("desvia")) and _perdido(dt): pass
 	else: _segue(dt)
+
+## --rumo: cada vez que o jogo passa a esperar outra coisa, fica parado uns segundos e anota o que a tela diz. --desvia: em vez de parar, vai para o lado errado, passa do ponto e recusa o que é opcional.
+var _rumo_em := ""
+var _rumo_t := 0.0
+var _rumo_visto := {}
+var _rumo_lado := 1.0
+func _perdido(dt: float) -> bool:
+	var m := Game.missoes; var h := Game.hud; var j := Game.jogador; var desvia := Game.pedido("desvia")
+	if m.mergulho and desvia:                                                                # direto para a boca do outro lado, sem apanhar nada
+		var c: Node3D = m.mergulho; var v := Vector2(float(c.b if c.quer_sair > 0.0 else c.a) - j.global_position.x - c.quer_sair * 1.6, 0.0); if absf(v.x) < 1.2: v.y = -1.0
+		_anda(signf(v.x) if absf(v.x) > 0.6 else 0.0, v.y); if m.mergulho.pede_arrancada(): _aperta("esquivar", 4)
+		return true
+	if m.montado or m.quieto or m.mergulho or not j.livre(): return false
+	var em := "%d|%s|%s|%s" % [_passo_n, h._obj_tx.text if h._obj.visible else "", "-" if m.alvo_x == INF else str(roundi(m.alvo_x / 4.0)), m.convite_extra]
+	if em != _rumo_em:
+		_rumo_em = em; if _rumo_visto.get(_passo_n, 0) < 7: _rumo_visto[_passo_n] = int(_rumo_visto.get(_passo_n, 0)) + 1; _rumo_t = maxf(float(Game.valor("rumo")), 9.0); _rumo_lado = -1.0 if m.alvo_x == INF else -signf(m.alvo_x - j.global_position.x)
+	if _rumo_t <= 0.0: return false
+	_rumo_t -= dt; _t_passo = 0.0; _segura("defender", false); _segura("livro", false)
+	if not desvia: _anda(0)
+	else:
+		_anda(_rumo_lado if _rumo_t > 4.0 else -_rumo_lado); if absf(j.velocity.x) < 0.6: _aperta("pular", 20)
+	if _rumo_t <= 0.0:
+		var mi: Dictionary = m.lista()[m.atual]; var p: Dictionary = mi.passos[int(Game.dados.passo)]; var x := j.global_position.x
+		print("RUMO %d %s:%d %s %s x %.1f | alvo %s | obj: %s | dica: %s | pode: %s | voz: %s | seta %.0f%s" % [m.capitulo, mi.id, int(Game.dados.passo), p.tipo, p.get("nome", p.get("id", "")), x, "nenhum" if m.alvo_x == INF else "%+.1f" % (m.alvo_x - x), h._obj_tx.text if h._obj.visible else "(nada)", h._dica_acao, h.oferta, h.voz._texto.text, h._parado, "" if m.alvo_x != INF or h._dica_acao != "" else " | MUDO"])
+	return true
 
 ## Um jogador impaciente: aperta o que não foi pedido. Devolve true quando ele teima em andar para o lado errado.
 func _bagunca(dt: float) -> bool:
@@ -415,6 +443,7 @@ var _carrega := false
 func _segue(dt: float) -> void:
 	if Game.missoes.quieto: _anda(0); return
 	if Game.missoes.mergulho: var r := Game.missoes.mergulho.rumo(); _anda(r.x if absf(r.x) > 0.25 else 0.0, r.y if absf(r.y) > 0.25 else 0.0); if Game.missoes.mergulho.pede_arrancada(): _aperta("esquivar", 4)
+	if Game.missoes.mergulho: if Game.missoes.mergulho.pede_golpe() and Engine.get_physics_frames() % 22 == 0: _aperta("atacar", 3)
 	if Game.missoes.mergulho: return
 	if Game.missoes.montado:
 		_anda(0); _segura("defender", false); if Game.missoes.pede_salto: _aperta("pular", 4)
@@ -425,7 +454,7 @@ func _segue(dt: float) -> void:
 	if Game.missoes.pede != "" and Game.combate.vivos() == 0: _aperta(Game.missoes.pede, 4)
 	if Game.missoes.fareja and Game.invocacoes.impede("lobo") == "" and Game.invocacoes.ativa("lobo") == null and "lobo" in Game.dados.atalhos: _aperta("pagina_%d" % (Game.dados.atalhos.find("lobo") + 1)); return
 	if _de_noite(Game.jogador.global_position, false): return
-	if _convite(): return
+	if (not Game.pedido("desvia") or Game.missoes.convite_extra != "" or Game.hud.oferta == "Mergulhar" or Game.missoes.noite.procurando or not Game.missoes.pegadas._opcoes.is_empty()) and _convite(): return
 	if _pesa(): return
 	_segura("defender", false); var j := Game.jogador; if _retoca(j, true): return
 	if Game.missoes.pede_salto and j.is_on_floor(): _anda(0); _aperta("pular", 4); return

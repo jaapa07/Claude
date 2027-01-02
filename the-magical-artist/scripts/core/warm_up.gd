@@ -45,14 +45,21 @@ func _segura(a: String) -> Resource:
 	return _guarda.get(a)
 
 ## Os materiais simples das cenas: cada combinação é um efeito diferente para o aparelho.
-static func _simples() -> Array:
-	var l: Array = []
-	for k: String in ["c", "", "cb", "b", "ct", "t", "ctz", "cn", "n", "nb", "tp", "cs"]:                                             # c: cor nos vértices; b: some de costas; t: deixa ver através; z: na frente de tudo; n: sem névoa; p: brilho que olha para a câmera; s: cor da pintura
+## SO_EM: os que só um punhado de capítulos usa (tools/testes/estreias.gd mostra os que ficaram de fora). A onda do capítulo 11 travou quase meio segundo no iPhone por causa de um destes.
+const SO_EM := {"btz": [11, 12, 18, 23], "ta": [11, 13], "x": [17], "bl": [18], "btna": [19, 20, 21, 22, 23, 24, 25, 26, 27], "btl": [19, 21, 24, 26], "ble": [21], "tz": [26], "bt": [26]}
+static func _simples(capitulo := 0) -> Dictionary:
+	var l := {}
+	for k: String in ["c", "", "cb", "b", "ct", "t", "ctz", "cn", "n", "nb", "tp", "cs"] + SO_EM.keys().filter(func(q: String) -> bool: return capitulo == 0 or capitulo in SO_EM[q]):                                             # c: cor nos vértices; b: some de costas; t: deixa ver através; z: na frente de tudo; n: sem névoa; p: brilho que olha para a câmera; s: cor da pintura; a: brilho parado; x: recortado; l: recebe luz; e: aceso por dentro
 		var m := StandardMaterial3D.new(); m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; m.vertex_color_use_as_albedo = "c" in k; m.no_depth_test = "z" in k; m.disable_fog = "n" in k; m.vertex_color_is_srgb = "s" in k
 		if "b" not in k: m.cull_mode = BaseMaterial3D.CULL_DISABLED
 		if "t" in k: m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		if "a" in k: m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+		if "x" in k: m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+		if "l" in k: m.shading_mode = BaseMaterial3D.SHADING_MODE_PER_PIXEL
+		if "e" in k: m.emission_enabled = true
+		if k == "btl": m.specular_mode = BaseMaterial3D.SPECULAR_DISABLED
 		if "p" in k: m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD; m.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
-		l.append(m)
+		l[k] = m
 	return l
 
 ## Os materiais que vêm dentro dos arquivos 3D nunca aparecem (o jogo troca pelos dele), mas o motor os prepara ao abrir cada arquivo: basta guardar um de cada.
@@ -171,8 +178,8 @@ func _prepara(capitulo: int) -> void:
 	if usa.has("interior") or usa.has("lume"):     # quem recebe a luz de uma lanterna de dentro de casa usa outra versão do efeito
 		var lz := OmniLight3D.new(); lz.omni_range = 4.0; lz.position.z = 1.0; lz.layers = CAMADA; add_child(lz); LampReach.liga(lz)
 		for n: String in ["ink_toon", "ink_outline", "mundo", "pagina", "ink_vivo", "ink_espirito", "respingo"] + (["chao", "festeiro", "povo_festa"] if usa.has("lume") else []): l["claro " + n] = _efeito.bind(cl, SOMBREADORES + n + ".gdshader", LampReach.CAMADA)
-	var i := 0; _dos_arquivos()
-	for m: Material in _simples(): l["simples%d" % i] = _simples_um.bind(m); i += 1
+	var i := 0; _dos_arquivos(); var simples := _simples(capitulo)
+	for k: String in simples: l["simples " + k] = _simples_um.bind(simples[k], k == "ct")
 	for k: String in InkWeapon.TIPOS: if (k != "pincel" or Game.quem != "heroi") and (k != "escudo2" or capitulo < MUNDO_3 or usa.has("defensor")): l["arma " + k] = _modelo.bind(InkWeapon.TIPOS[k].glb, InkWeapon.TIPOS[k].tex)
 	for a: String in _nomes("res://assets/creatures/", ".glb"): if usa.has(a.get_file().get_basename()): l[a] = _modelo.bind(a, a.replace(".glb", "_cor.png"))
 	for a: String in _nomes("res://assets/creatures/", "_sombra.glb"): if usa.has(a.get_file().trim_suffix("_sombra.glb")): l[a] = _segura.bind(a)
@@ -259,7 +266,7 @@ func _figura(k: int) -> void:
 	for q in 3: await _quadro()
 	remove_child(n)                                # fica guardada, fora da cena
 
-func _simples_um(m: Material) -> void: _guarda[m] = m; _placa(m, false)
+func _simples_um(m: Material, lote := false) -> void: _guarda[m] = m; _placa(m, lote)
 func _quadrinho(cl: CanvasLayer, m: Material) -> void:
 	var r := ColorRect.new(); r.size = Vector2(3, 3); r.material = m; cl.add_child(r); _some(r)
 

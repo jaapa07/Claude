@@ -157,7 +157,7 @@
 			{"tipo": "fala", "quem": "dylan", "texto": "E lá no fundo tem uma coisa minha. Se você achar..."},
 			{"tipo": "objetivo", "texto": "Abra a areia"},
 			{"tipo": "lacuna", "id": "braco_2", "voz": ["tinta", "De novo o círculo. Já conheço o caminho de casa."]},
-			{"tipo": "objetivo", "texto": "Atravesse por baixo da muralha"},
+			{"tipo": "objetivo", "texto": "Mergulhe e passe por baixo da muralha"},
 			{"tipo": "mergulho", "id": "braco_2", "sai": 1, "conchas": 3, "itens": [["concha", 89.6, 4.0], ["medusa", 91.6, 4.2, 1.8, 4.0], ["concha", 93.4, 7.0], ["ar", 94.8, 5.0], ["tampao", 96.6, 3.4], ["tampao", 96.8, 6.6], ["corrente", 98.2, 104.0, 2.2, 4.6, 5.0, 0.0], ["corrente", 98.2, 104.0, 5.4, 8.2, -3.4, 0.0], ["medusa", 101.2, 3.4, 1.2, 3.2], ["achado", 102.8, 7.1], ["medusa", 104.8, 6.0, 1.6, 3.6], ["ar", 105.6, 3.2], ["concha", 106.6, 5.6], ["tampao", 108.2, 3.6], ["tampao", 108.2, 6.8], ["coral", 88.2, "coral_b", 1.1], ["coral", 91.0, "coral", 1.0], ["coral", 94.0, "coral_c", 1.3], ["coral", 99.4, "coral_b", 1.4], ["coral", 103.8, "coral", 1.2], ["coral", 106.8, "coral_c", 1.0]], "falas": {"entra": ["tinta", "Que fundo! Fique perto das bolhas grandes, elas enchem o fôlego."], "2": ["tinta", "Areia dura à frente. Arrancada nela!"], "-1": ["heroi", "Um barquinho. De brinquedo."], "3": ["tinta", "Três conchas. Para cima e para a direita!"], "falta": ["dylan", "Ficou uma lá no fundo. Deixa, o mar gosta de companhia."]}, "leva": [["dylan", 1.6, -0.8], ["menina", 2.6, -1.2], ["kellan", 3.8, -1.5]]},
 			{"tipo": "camera", "de": [112.4, 1.8, 6.4], "para": [112.2, 1.1, -0.6], "seg": 1.1, "fov": 40},
 			{"tipo": "fala", "quem": "dylan", "texto": "É o meu barco. Meu avô fez. Ele foi com a última onda."},

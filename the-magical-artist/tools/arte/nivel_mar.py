@@ -23,6 +23,7 @@ def mar():
     for n, x, y in SALAS: P(n, x, 0, 0, 1., y=y)
     for n, x, z, yw, e, y in (('casa_b', 34.6, -9.4, 5, 1.1, -.5), ('casa_a', 56.4, -10.2, -6, 1.12, -.7)):
         P(n, x, z, yw, e, y=y); P('cs_mr_cais', x, z - .4, 0, .92, y=y - .02)
+    f.caixa(205.4, YC + 2.5, 0, .6, 6., 7.)                                                 # a ponta da proa: dali em diante é mar
     P('barraca_peixe', 46.4, -3.2, 0, 1., y=0.); f.marcos['amarra'] = [150., YC, -3.4, 0]
     f.lacunas = [dict(id='ponte_porto', que='ponte', x=76.75, esc=1.12, de=74., ate=79.5)]
     for k, x in (('inicio', -11.), ('porto', 44.), ('frota', 120.), ('conves', 162.), ('proa', 200.), ('fim', 202.)): f.marcos[k] = [x, X(x), 0, 0]

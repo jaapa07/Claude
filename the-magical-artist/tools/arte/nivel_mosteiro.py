@@ -39,6 +39,7 @@ def mosteiro():
     for n, x, z, yw, e in (('jizo', 174.4, -3.6, 0, 1.2), ('lanterna_pedra', 183.2, -3.7, 0, 1.2), ('bandeira', 187.4, -4.0, 0, 1.05), ('jizo', 190.8, -3.7, -6, 1.15), ('jizo', 191.7, -3.9, 8, 1.05), ('lanterna_pedra', 203.8, -3.7, 0, 1.2), ('ge_cristais', 198.6, -3.9, 0, .9)): P(n, x, z, yw, e)
     # ---- 7. o campanário
     P('ms_lance', 206., 0, 0, .3334, y=Y4); P('ms_campanario', 223.4, -3.7, 0, 1.12, y=Y5 - .04, marca='campanario'); casa('casa_d', 213.6, -10.4, 6, 1.1)
+    f.caixa(223.4, Y5 + .5, -3.7, 5.2, 1.1, 4.6); f.caixa(223.4, Y5 + .3, -.9, 2.1, .7, 1.)            # a base do campanário e a escada
     for n, x, z, yw, e in (('lanterna_pedra', 218.6, -3.9, 0, 1.25), ('lanterna_pedra', 228.2, -3.9, 0, 1.25), ('bandeira', 215.4, -4.1, 0, 1.1), ('ge_cristais', 239.6, -3.9, 20, 1.), ('cerca', 217.6, 4.5, 1, 1.), ('cerca', 231.0, 4.5, -2, 1.)): P(n, x, z, yw, e)
     f.lacunas = [dict(id='ponte_sinos', que='ponte', x=178.75, esc=1.12, de=176., ate=181.5)]
     F = lambda id, x, z=-2.2, **k: dict(dict(id=id, fogo=True, x=x, z=z), **k); f.lampadas = [F('fogo_pe', .6), F('fogo_lance', 28.6), F('fogo_lance_2', 50.6), F('fogo_portao', 77.4), F('fogo_patio', 104.6), F('fogo_licao', 124.), F('fogo_alto', 143.6), F('fogo_alto_2', 160.), F('fogo_sinos', 172.2), F('fogo_vento', 190.4), F('fogo_sino', 216.8), F('fogo_sino_2', 227.5)]
