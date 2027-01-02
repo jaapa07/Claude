@@ -334,7 +334,7 @@
   },
   {
    "voice": "narradora",
-   "text": "O rei Torvald estava deitado. Com a cabeça no colo da filha. E a neve parecia um cobertor.",
+   "text": "O rei estava deitado. Com a cabeça no colo da filha. E a neve parecia um cobertor.",
    "key": {
     "filha": "yellow"
    },
@@ -342,7 +342,7 @@
     "parecia",
     "cobertor"
    ],
-   "say": "O rei Torvald estava deitado. Com a cabeça no colo da filha. E a neve parecia um cobertor."
+   "say": "O rei estava deitado. Com a cabeça no colo da filha. E a neve parecia um cobertor."
   },
   {
    "voice": "torvald",

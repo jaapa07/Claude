@@ -213,15 +213,15 @@
   },
   {
    "voice": "narradora",
-   "text": "O rei Torvald era velho. Pesado. Lento. Mas, naquele dia, ele foi mais rápido do que uma flecha.",
+   "text": "O rei era velho. Pesado. Lento. Mas, naquele dia, ele foi mais rápido do que uma flecha.",
    "key": {
     "rápido": "yellow"
    },
    "must": [
-    "torvald",
-    "naquele"
+    "naquele",
+    "flecha"
    ],
-   "say": "O rei Torvald era velho. Pesado. Lento. Mas, naquele dia, ele foi mais rápido do que uma flecha.",
+   "say": "O rei era velho. Pesado. Lento. Mas, naquele dia, ele foi mais rápido do que uma flecha.",
    "pause": 1.0
   },
   {

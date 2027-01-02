@@ -107,15 +107,16 @@
   },
   {
    "voice": "narradora",
-   "text": "Naquela noite, ele levou um presente para o rei Torvald. O machado do Leif.",
+   "text": "Naquela noite, ele levou um presente para o rei. O machado do Leif.",
    "key": {
+    "rei": "yellow",
     "machado": "yellow"
    },
    "must": [
     "presente",
     "machado"
    ],
-   "say": "Naquela noite, ele levou um presente para o rei Torvald. O machado do Leif."
+   "say": "Naquela noite, ele levou um presente para o rei. O machado do Leif."
   },
   {
    "voice": "corvo",

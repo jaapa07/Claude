@@ -69,7 +69,7 @@ corvo|Majestade, os celtas vão _atacar_!
 corvo|Majestade, os nórdicos vão _atacar_!
 narradora|Ele só trocava o *chapéu*.|.7
 narradora|Há doze anos, o Corvo vendia raiva para os dois *lados*. E a guerra pagava _bem_.
-narradora|Naquela noite, ele levou um presente para o rei Torvald. O *machado* do Leif.
+narradora|Naquela noite, ele levou um presente para o *rei*. O *machado* do Leif.
 corvo|Achei embaixo da ponte. O seu neto tem uma amiga _celta_.|.7
 torvald|Isso é *mentira*!
 leif|É verdade, vô. Ela não é inimiga. Ela é sua *neta*.
@@ -160,7 +160,7 @@ narradora|O machado parou no *ar*. Ela tinha os olhos da Astrid.
 torvald|Astrid? É *você*?
 nia|Não. Eu sou a *neta* que o senhor não conheceu.|.8
 narradora|Só que a flecha da rainha já tinha _saído_. E ia direto no *Leif*.|1.2
-narradora|O rei Torvald era velho. Pesado. Lento. Mas, naquele dia, ele foi mais *rápido* do que uma flecha.|1.0
+narradora|O rei era velho. Pesado. Lento. Mas, naquele dia, ele foi mais *rápido* do que uma flecha.|1.0
 leif|Vô! Não! *Vô*!
 torvald|Eu virei de costas uma vez, menino. Duas, *não*.|.8
 narradora|O arco caiu da mão da _rainha_.
@@ -197,7 +197,7 @@ astrid|Meus filhos. Como vocês *cresceram*.|1.0
 leif|Mãe, eu aprendi a *nadar*.
 astrid|E quem foi que te _ensinou_?
 leif|Foi o *vovô*.|.8
-narradora|O rei Torvald estava deitado. Com a cabeça no colo da *filha*. E a neve parecia um cobertor.
+narradora|O rei estava deitado. Com a cabeça no colo da *filha*. E a neve parecia um cobertor.
 torvald|Doze anos te procurando. E você estava de mãos *dadas*. Que bom.|1.2
 narradora|Ele fechou os olhos. E, pela primeira vez na vida, não parecia ter *frio*.|1.4
 narradora|A ponte ainda existe. No meio dela, tem uma bandeira. Um *lobo* com um trevo.
