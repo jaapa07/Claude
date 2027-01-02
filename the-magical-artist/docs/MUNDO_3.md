@@ -51,7 +51,7 @@ Plano dos capítulos 19 a 27. A base é `docs/ROTEIRO.md`; aqui está o que se f
 - **Espelho barato** (`scripts/world/mirror.gd`, `"espelho"` na fase): sem segunda câmera, desenha de novo só quem importa do outro lado do vidro e embaixo do chão. Cada um pode existir nos dois lados, só lá ou só cá. Inimigo só do espelho: `{"miragem": true}` na onda.
 - **Traço invertido** (`mirror_stroke.gd`): `MirrorStroke.risca(...)` em qualquer cena.
 - **Espadas Flutuantes** (`swords_summon.gd`): três lâminas, uma por golpe; acham quem só existe no espelho.
-- O modelo do Reflexo está pedido à Arte; até chegar, o corpo é o do Sincelo com elmo de chifres.
+- O modelo do Reflexo já está no jogo: armadura de samurai de gelo, com nada dentro além de uma luz.
 
 ## O que o 24 deixou pronto
 - **Coisas que só abrem a dois** (`scripts/world/pair_work.gd`): qualquer fase liga com `"pares"` no arquivo. Grade, ponte levadiça e portão. Nascem abertas; a história fecha.
@@ -97,6 +97,9 @@ Kits da vila, do navio e do mar com **neve por sombreador** (`mundo_neve.gdshade
 | Bjorn | `assets/characters/moradores/bjorn.glb`, 2 m | 14.610 | 25: os de morador, espera, reverencia, nao_falo, segura, segurando, solta, sino, martela, varre | `tools/arte/mundo3.py` |
 | Monge de Gelo | `assets/creatures/monge.glb`, 2,35 m (a casca é peça à parte) | 10.223 | 9: parado, anda, palma, pisa, dano, quebra, levanta, nasce, morre | `tools/arte/mundo3.py` |
 | Fera Sem Rosto | `assets/creatures/fera.glb`, 3 m de altura | 16.715 | 12: parado, anda, corre, investida, patada, bote, avisa, uiva, hesita, dano, cai, caido | `tools/arte/mundo3_fera.py` |
+| Moldura | `assets/creatures/moldura.glb`, 1,95 m (a tela recebe o rosto de quem foi preso) | 7.354 | 9: parado, anda, morde, engole, cospe, dano, tonta, nasce, morre | `tools/arte/moldura.py` |
+| O Escultor | `assets/creatures/escultor.glb`, 2,25 m; o pó do nariz é `escultor_po.glb` | 16.100 | 30, com as três batidas, `tonto`, `devolve` e os do mundo 5: `fios` e `puxado` | `tools/arte/mundo3.py` |
+| O Reflexo | `assets/creatures/reflexo.glb`, 2,3 m sem os chifres (viseira no osso `visor`) | 8.679 | 10: parado, anda, corte, desce, estocada, tonto, dano, entra, visor, morre | `tools/arte/mundo3.py` |
 
 **Situação:** os capítulos 19 a 24 estão abertos para quem joga. O 26 está inteiro e escondido (`"rascunho": true`); o 25 também (`docs/capitulos/25_o_castelo_de_espelhos.md`), e o 27 ainda não começou. O modelo do Escultor já está no jogo.
 
@@ -114,7 +117,7 @@ Escolhas feitas para não parar. Todas são fáceis de trocar: nomes em `data/el
 | Sincelo, desenho | guerreiro de chapéu largo (opção 1), com capa de palha no modelo 3D em vez da armadura do desenho | duende de pingentes, menor e mais engraçado |
 | Bjorn | opção 1: cabelo comprido preso e barba curta, com o colar de contas e as manoplas por cima | monge careca com o colar de contas; rapaz magro de camisa branca |
 | Monge de Gelo, desenho | capuz sem rosto, robe claro, punhos e ombros de gelo | barba de gelo; armadura cinza |
-| O Escultor | falta escolher; recomendado o homem de prata, calmo e triste | metade gelo, de preto |
+| O Escultor, desenho | homem de prata, calmo e triste (opção 1), escolhido pela coordenação para não parar; ainda não aprovado | metade gelo, de preto |
 | Fim do 20 | ela devolve o livro e deixa meia página, que Sakray termina | ela só devolve o livro, e a página vem do rosto, no 22 |
 | Nome da Freya no 20 | continua "???" até o rosto voltar, no 22 | ela diz o nome na toca |
 | Fundo do 19 | montanhas, sol baixo e castelo longe | mais frio e sem sol; montanha refletida |
