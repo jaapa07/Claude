@@ -15,10 +15,10 @@ finn|Foi por causa de um _queijo_!
 narradora|Não foi. Mas isso, ninguém tinha coragem de *dizer*.|.8
 narradora|O Leif tinha doze anos. E um machado maior do que *ele*.
 torvald|Hoje você vira homem, meu *neto*. Acerta o primeiro celta que _aparecer_.
-leif|Mas e se o primeiro celta for *legal*, vô?
+leif|Mas e se o primeiro celta for *legal*?
 torvald|Não existe celta legal. Eles levaram a sua _mãe_.|.9
 narradora|Do outro lado, a Nia ouvia a *mesma* história.
-brana|Eles levaram o seu _pai_, Nia. Não erre essa *flecha*.
+brana|Eles levaram o seu _pai_, Nia. Não perca essa *flecha*.
 nia|Eu nunca erro, *vó*.|.7
 narradora|O tambor bateu. O chifre tocou. E dois exércitos correram para o meio da _neve_.|.6
 narradora|O Leif correu também. Só que para o lado *errado*. Atrás de um _choro_.

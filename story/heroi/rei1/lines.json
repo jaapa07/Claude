@@ -166,7 +166,7 @@
   },
   {
    "voice": "leif",
-   "text": "Mas e se o primeiro celta for legal, vô?",
+   "text": "Mas e se o primeiro celta for legal?",
    "key": {
     "legal": "yellow"
    },
@@ -174,7 +174,7 @@
     "primeiro",
     "legal"
    ],
-   "say": "Mas e se o primeiro celta for legal, vô?"
+   "say": "Mas e se o primeiro celta for legal?"
   },
   {
    "voice": "torvald",
@@ -203,7 +203,7 @@
   },
   {
    "voice": "brana",
-   "text": "Eles levaram o seu pai, Nia. Não erre essa flecha.",
+   "text": "Eles levaram o seu pai, Nia. Não perca essa flecha.",
    "key": {
     "pai": "red",
     "flecha": "yellow"
@@ -212,7 +212,7 @@
     "levaram",
     "flecha"
    ],
-   "say": "Eles levaram o seu pai, Nia. Não erre essa flecha."
+   "say": "Eles levaram o seu pai, Nia. Não perca essa flecha."
   },
   {
    "voice": "nia",
