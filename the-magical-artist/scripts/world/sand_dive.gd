@@ -41,7 +41,17 @@ var _boca := 0.0                               # por onde entrou: x
 var _saindo := false
 var _antes := {}
 
-func _init(dados: Dictionary) -> void: d = dados; d.historia = true; id = d.id; a = d.a; b = d.b; fundo = d.get("fundo", 7.0); name = "canal_" + id
+func _init(dados: Dictionary) -> void: d = dados; d.historia = true; id = d.id; a = d.a; b = d.b; fundo = d.get("fundo", 7.0); name = "canal_" + id; a0 = a; b0 = b
+
+# ---- o mar grande (scripts/world/sea_place.gd). NOVOS: que braços já o usam; enquanto estiver vazio, só com --mar na linha de comando
+const NOVOS := []
+var mar: Node3D                                # SeaPlace; vem por load() para este arquivo não depender dele enquanto a chave estiver desligada
+const LUGAR := "res://scripts/world/sea_place.gd"
+var tem := {}                                  # o que ele já trouxe de lá: {número do item: true}
+var a0 := 0.0                                  # as medidas de cima; a e b valem as de baixo enquanto ele nada
+var b0 := 0.0
+var _itens: Array = []
+func grande() -> bool: return id in NOVOS or id == "braco_2" and Game.pedido("mar")
 
 func terra(x: float) -> float: return (get_parent() as Node3D).nivel.terreno(x)
 func bocas() -> Array: return [a + 1.6, b - 1.6]
@@ -87,6 +97,8 @@ func _corta(sim: bool, seg := 0.7) -> void:
 # ---------------------------------------------------------------- o que há lá embaixo
 ## itens: [["concha", x, y], ["ar", x, y], ["tampao", x, y], ["medusa", x, y, sobe, seg], ["coral", x, peça, tamanho], ["corrente", x0, x1, y0, y1, vx, vy], ["pedra", x, y, raio], ["achado", x, y, nome]]   y = metros abaixo da areia
 func enche(itens: Array) -> void:
+	_itens = itens; tem.clear()
+	if grande(): coisas.clear(); conchas = 0; return
 	_monta(); for c in coisas: if is_instance_valid(c.get("no")): c.no.queue_free()
 	coisas.clear(); conchas = 0
 	for q: Array in itens:
@@ -119,16 +131,33 @@ func _fitas(c: Dictionary) -> Node3D:
 # ---------------------------------------------------------------- o mergulho
 func mergulha() -> void:
 	if dentro: return
+	if grande(): _mergulha_no_mar(); return
 	var j := Game.jogador; var m := Game.missoes; dentro = true; _saindo = false; _tonto = 0.0; _arranca = 0.0; ar = float(BOLHAS); m.mergulho = self; m.passeio.desce(); m.recolhe(); j.arma.solta(); j.pincel.solta(); j.recolhe_especial(); j.estado = PlayerController.CENA; Game.hud.oferece("")
 	_boca = a + 1.6 if absf(j.global_position.x - a) < absf(j.global_position.x - b) else b - 1.6; j.set_physics_process(false); j.velocity = Vector3.ZERO; _corta(true); _mostra(true)
 	Sound.toca("pulo"); j.corpo.base("pular", 0.05); var de := j.global_position; var topo := Vector3(_boca, terra(_boca), Z); var tw := create_tween(); tw.tween_method(func(u: float) -> void: j.global_position = de.lerp(topo, u) + Vector3(0, 1.7 * sin(PI * u) - 0.6 * u, 0); j.corpo.rotation.x = 1.9 * smoothstep(0.35, 1.0, u), 0.0, 1.0, 0.62); _antes.cam = {"dist": Game.cam.dist, "altura": Game.cam.altura, "luta": Game.cam.luta}; await tw.finished
 	Sound.toca("molha", 0.0, 0.8); Sound.abafa(true, 0.4); Game.combate.fx.respingo(topo, Vector3.UP, 6.0, 26, InkFx.AZUL, 0.13, 0.8); j.corpo.rotation.x = 0.0; j.corpo.base("nadar" if _tem("nadar") else "cair", 0.2); _p = Vector2(_boca, 1.4); _v = Vector2(0, 5.0); _t = 0.0; for e in _bolhas: e.visible = true
 	Game.hud.dica("esquivar", "Arrancada: quebra areia dura")
 
+## Salta na boca, a tinta cobre a tela e ele já está lá embaixo. A volta é igual.
+func _mergulha_no_mar() -> void:
+	var j := Game.jogador; var m := Game.missoes; var h := Game.hud; var w: Node3D = (get_parent() as Node3D).nivel; var des: Node3D = get_parent(); dentro = true; _saindo = false; m.mergulho = self; m.passeio.desce(); m.recolhe(); j.arma.solta(); j.pincel.solta(); j.recolhe_especial(); j.estado = PlayerController.CENA; h.oferece("")
+	_boca = _perto_de(j.global_position.x); j.set_physics_process(false); j.velocity = Vector3.ZERO; var protegia: bool = des.protegido; des.protegido = true
+	Sound.toca("pulo"); j.corpo.base("pular", 0.05); var de := j.global_position; var topo := Vector3(_boca, terra(_boca), 0.6); var tw := create_tween(); tw.tween_method(func(u: float) -> void: j.global_position = de.lerp(topo, u) + Vector3(0, 1.7 * sin(PI * u) - 0.9 * u, 0); j.corpo.rotation.x = 1.9 * smoothstep(0.35, 1.0, u), 0.0, 1.0, 0.62); await tw.finished
+	Sound.toca("molha", 0.0, 0.8); Sound.abafa(true, 0.4); Game.combate.fx.respingo(topo, Vector3.UP, 6.0, 26, InkFx.AZUL, 0.13, 0.8); j.corpo.visible = false; await h.veu.cobre(0.3)
+	var lugar: GDScript = load(LUGAR); mar = lugar.new(); w.get_parent().add_child(mar); mar.global_position = Vector3((a0 + b0) * 0.5, topo.y + lugar.ABAIXO, 0.0); mar.monta(self, _itens, tem); w.visible = false; a = mar.global_position.x - lugar.BOCA - 1.6; b = mar.global_position.x + lugar.BOCA + 1.6
+	j.global_position = mar.global_position; j.move_and_slide(); j.corpo.visible = true; j.corpo.rotation.x = 0.0; j.corpo.base("nadar", 0.05); mar.poe(_boca); await get_tree().process_frame; await get_tree().process_frame; h.veu.lava(0.5); h.dica("esquivar", "Arrancada: quebra areia dura")
+	var s: Array = await mar.saiu_por; _saindo = true; var lado: float = s[0]; await h.veu.cobre(0.3)
+	for c: Dictionary in mar._coisas: if c.que == "achado" and c.vale: coisas = [{"que": "achado", "vale": true, "no": null, "i": c.i}]
+	j.arma.solta(); mar.desmonta(); mar = null; w.visible = true; a = a0; b = b0; des.protegido = protegia; var x: float = bocas()[0 if lado < 0.0 else 1]; var o := Vector3(x, terra(x) - 0.9, 0.6); var fim := Vector3(x + 1.9 * lado, terra(x + 1.9 * lado) + 0.05, 0.4)
+	j.corpo.transform = Transform3D(Basis(Vector3.UP, PI * 0.5 * lado), Vector3.ZERO); j.lado = lado; j.global_position = o; Game.cam._cena = 0.0; Game.cam.quer_cena = false; Game.cam.foco = fim; Game.cam.salta(); await get_tree().process_frame; h.veu.lava(0.4); Sound.abafa(false, 0.3); Sound.toca("molha", 0.0, 1.1); Game.combate.fx.respingo(o + Vector3(0, 0.9, 0), Vector3.UP, 7.0, 30, InkFx.AZUL, 0.14, 0.9); j.corpo.base("pular", 0.05)
+	tw = create_tween(); tw.tween_method(func(u: float) -> void: j.global_position = o.lerp(fim, u) + Vector3(0, 2.3 * sin(PI * u), 0), 0.0, 1.0, 0.75); await tw.finished
+	dentro = false; m.mergulho = null; j.set_physics_process(true); j.aparece(fim, lado); j.corpo.base("loco", 0.15); j.estado = PlayerController.CENA if Game.cena else PlayerController.LIVRE; Sound.toca("pouso"); h.tira_dica(); saiu.emit(lado)
+	if s[1] and h.voz: h.voz.ja("tinta", "A areia devolveu você. Respira, e vamos de novo.")
+
 func _tem(n: String) -> bool: return Game.jogador.corpo.mix.clips.has(n)
 
 func _process(dt: float) -> void:
-	if not dentro or _t < 0.0 or Game.menu or _saindo or not _painel.visible: return
+	if mar or _painel == null or not dentro or _t < 0.0 or Game.menu or _saindo or not _painel.visible: return
 	var j := Game.jogador; if j.is_physics_processing() or _v == Vector2.ZERO and _t == 0.0 and _p == Vector2.ZERO: return
 	_t += dt; _pausa -= dt; _tonto -= dt; _arranca -= dt; ar -= dt / FOLEGO; var q := Game.direcao() if _tonto <= 0.0 else Vector2.ZERO
 	if Input.is_action_pressed("pular"): q.y = -1.0
@@ -193,7 +222,7 @@ func _sai(x: float, falta_ar: bool) -> void:
 func acha_sozinho() -> bool:
 	for c in coisas:
 		if c.vale and c.que == "achado":
-			c.vale = false
+			c.vale = false; tem[c.get("i", -1)] = true
 			if is_instance_valid(c.no): c.no.queue_free()
 			Sound.toca("premio"); Game.combate.fx.clarao(Game.jogador.centro(), 2.0, 0.5, 1.0, 1.2); pegou.emit(-1); return true
 	return false
@@ -201,13 +230,17 @@ func acha_sozinho() -> bool:
 # ---------------------------------------------------------------- para o robô e para a ajuda: para onde nadar agora
 var quer_sair := 1.0                            # qual boca (-1 ou 1) a história quer
 func rumo() -> Vector2:
+	if mar: return mar.rumo(quer_sair)
+	if grande(): return Vector2.ZERO
 	if _saindo: return Vector2.ZERO
 	var alvo := Vector2(b - 1.6 if quer_sair > 0.0 else a + 1.6, 0.0); var melhor := INF
 	for c in coisas: if c.vale and c.que in ["concha", "achado"] and absf(c.x - _p.x) < melhor and (c.x - _p.x) * quer_sair > -3.0: melhor = absf(c.x - _p.x); alvo = Vector2(c.x, c.y)
 	if ar < 2.0: for c in coisas: if c.vale and c.que == "ar" and absf(c.x - _p.x) < 7.0: alvo = Vector2(c.x, c.y)
 	if absf(alvo.x - _p.x) > 1.2: alvo.y = maxf(alvo.y, 2.8)
 	return (alvo - _p).normalized()
+func pede_golpe() -> bool: return mar != null and mar.pede_golpe()
 func pede_arrancada() -> bool:
+	if mar: return mar.pede_arrancada()
 	for c in coisas: if c.vale and (c.que == "tampao" and absf(c.x - _p.x) < 2.2 and absf(c.y - _p.y) < 2.2 or c.que == "medusa" and Vector2(c.x, terra(c.x) - c.no.position.y).distance_to(_p) < 2.0): return true
 	return false
 
