@@ -4,7 +4,8 @@ extends Node3D
 
 var _im := ImmediateMesh.new()
 var raio := 0.5
-var cor := Color("ffd98a")
+var base := Color("ffd98a")
+var cor := base
 var _abre := 1.0
 var _brilha := 0.0
 
@@ -16,7 +17,7 @@ func poe(v: float) -> void: _abre = v
 func acerta(bom: bool) -> void: _brilha = 1.0; cor = Color("9fe8ff") if bom else Color("b06aa8")
 
 func _process(dt: float) -> void:
-	_brilha = maxf(_brilha - dt * 3.0, 0.0); if _brilha <= 0.0: cor = Color("ffd98a")
+	_brilha = maxf(_brilha - dt * 3.0, 0.0); if _brilha <= 0.0: cor = base
 	_im.clear_surfaces(); _anel(raio, 0.030 + 0.05 * _brilha, Color(cor, 0.9)); if _abre > -0.35: _anel(raio * (1.0 + 1.7 * maxf(_abre, 0.0)), 0.022, Color(1, 1, 1, clampf(1.3 - _abre, 0.0, 1.0) * clampf(1.0 + _abre * 2.8, 0.0, 1.0)))
 
 func _anel(r: float, l: float, c: Color) -> void:

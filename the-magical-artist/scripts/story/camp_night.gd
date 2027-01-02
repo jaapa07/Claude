@@ -1,6 +1,6 @@
 extends StoryScene
 ## Arrumar o acampamento (jogada): uma volta pelas tendas, na ordem que ele quiser; a fogueira se acende com um traço.
-## passo: {pontos: [{x, nome, que: "fogo" | "olha", falas}]}
+## passo: {pontos: [{x, nome, que: "fogo" | "olha" | "jogo" (e em `jogo`, o passo da brincadeira), falas}]}
 static var chama: NightFlame
 
 static func acende(x: float, z: float) -> void:
@@ -13,7 +13,9 @@ func _cena(p: Dictionary) -> void:
 		await m.get_tree().physics_frame; if not m.is_inside_tree(): await m.nunca
 		var x := j.global_position.x; l.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return absf(float(a.x) - x) < absf(float(b.x) - x)); var q: Dictionary = l[0]; m.alvo_x = q.x; var perto := absf(float(q.x) - x) < 1.1 and j.livre() and j.is_on_floor(); m.convite_extra = Cast.texto(q.nome) if perto else ""
 		if not perto or not Input.is_action_just_pressed("usar"): continue
-		m.convite_extra = ""; m.alvo_x = INF; hud.oferece(""); m.entra_cena(); l.erase(q); var o := Vector3(q.x, chao(q.x), -1.2)
+		m.convite_extra = ""; m.alvo_x = INF; hud.oferece(""); l.erase(q)
+		if q.que == "jogo": await m.joga(q.jogo.nome, q.jogo); await m.sai_cena(0.5); continue
+		m.entra_cena(); var o := Vector3(q.x, chao(q.x), -1.2)
 		if q.que == "fogo": await _fogo(o)
 		else: cam.cena(o + Vector3(0.8, 1.6, 6.2), o + Vector3(0.1, 1.0, 0), 0.8, 40.0); j.vira(o); await espera(0.6)
 		await falas(q.falas); hud.cala(); await m.sai_cena(0.6)

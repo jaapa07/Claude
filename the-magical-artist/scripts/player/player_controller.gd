@@ -61,7 +61,7 @@ func _ready() -> void:
 	floor_snap_length = 0.35
 	floor_max_angle = deg_to_rad(52)
 	var c := CollisionShape3D.new(); var s := CapsuleShape3D.new(); s.radius = 0.27; s.height = 1.45; c.shape = s; c.position.y = 0.725; add_child(c)
-	add_child(corpo)
+	add_child(corpo); add_child(preload("res://scripts/player/port_step.gd").new())
 	corpo.base("loco", 0.01)
 	arma.dono = self
 	add_child(arma); pincel.dono = self; add_child(pincel)
