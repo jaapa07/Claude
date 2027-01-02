@@ -2,7 +2,6 @@
 	"mundo": "cap27",
 	"fase": "degelo",
 	"parte": 27,
-	"rascunho": true,
 	"so_voz": ["tinta"],
 	"nao_vem": ["fera", "olho", "mascara", "caco", "golem", "menina", "menino", "escultor", "reflexo"],
 	"forca": {"vida": 5.6, "dano": 2.2, "dano_pc": 1.15, "brilho": 0.5},

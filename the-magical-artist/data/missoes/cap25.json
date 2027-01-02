@@ -2,7 +2,6 @@
 	"mundo": "cap25",
 	"fase": "espelhos",
 	"parte": 25,
-	"rascunho": true,
 	"so_voz": ["tinta"],
 	"nao_vem": ["fera", "monge", "menina", "menino", "moldura"],
 	"forca": {"vida": 3.8, "dano": 1.9, "dano_pc": 1.15, "brilho": 0.5},

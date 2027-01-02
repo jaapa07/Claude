@@ -2,7 +2,6 @@
 	"mundo": "cap26",
 	"fase": "oficina",
 	"parte": 26,
-	"rascunho": true,
 	"so_voz": ["tinta"],
 	"nao_vem": ["fera", "olho", "mascara", "caco", "golem"],
 	"forca": {"vida": 5.5, "dano": 2.2, "dano_pc": 1.15, "brilho": 0.5},
