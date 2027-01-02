@@ -86,7 +86,7 @@ func _age(dt: float) -> void:
 		e.global_position.x = x + s * perto
 		if t > float(_cola.get(e, -9.0)): _cola[e] = t + COLA + 1.1; e.prende(COLA); _flash = maxf(_flash, 0.4); Sound.toca("papel", -4.0, 1.2); Game.combate.fx.respingo(e.centro() - Vector3(s * e.raio, 0, 0), Vector3(s, 0.4, 0.3), 2.4, 8, [Color("8a6a3c"), Color("f3e6c4")], 0.09, 0.5)
 
-func _exit_tree() -> void: Game.combate.muralhas.erase(self)
+func _exit_tree() -> void: if Game.combate: Game.combate.muralhas.erase(self)
 func some() -> void:
 	if _fim: return
 	super(); (_corpo_.get_child(0) as CollisionShape3D).set_deferred("disabled", true); Game.combate.muralhas.erase(self); Sound.toca("papel", -2.0, 0.6); Game.combate.fx.respingo(global_position + Vector3(0, alto * 0.6, 0.5), Vector3.UP, 4.0, 18, [Color("8a6a3c"), Color("f3e6c4")], 0.14, 0.8)
