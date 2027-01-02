@@ -20,7 +20,7 @@ func _roda() -> void:
 			if p[0] == "rei": for mt in v.mats: InkMaterials.ajusta(mt, "tex", load("res://assets/characters/moradores/kellan_branco_cor.png"))
 			Game.cam.cena(c + Vector3(0, 1.62, 1.1), c + Vector3(0, 1.60, 0), 0.0, 40.0); RenderingServer.render_loop_enabled = true; for i in 5: await _quadro()
 			await _foto("%s_%s" % [p[0], p[1]]); v.queue_free(); await _quadro(); continue
-		if p[0] == "escultor": n = SculptorBoss.atriz(self, c, 1.0, p[1]); ap = n.ap; n.set_physics_process(false); n.set_process(false); n.param("po", 1.0 if p.size() > 5 and p[5] == "po" else 0.0)      # como ele aparece no jogo; com sexto campo, de perto; "po" põe o pó de gelo no rosto
+		if p[0] == "escultor": n = SculptorBoss.atriz(self, c, 1.0, p[1]); ap = n.ap; n.set_physics_process(false); n.set_process(false); n.param("po", 1.0 if p.size() > 5 and p[5] == "po" else 0.0); n.param("energia", 3.2 if p.size() > 5 and p[5] == "av" else 1.0)      # como ele aparece no jogo; com sexto campo, de perto; "av" só mostra o brilho do aviso; "po" põe o pó de gelo no rosto
 		elif ResourceLoader.exists("res://assets/characters/moradores/%s.glb" % p[0]): Cast.ficha(p[0]).modelo = p[0]; n = Villager.new(p[0]); add_child(n); n.poe_estado(int(p[4]) if p.size() > 4 else 2); ap = n.ap; n.set_process(false)
 		else:
 			var base := "res://assets/creatures/" + p[0]; n = (load(base + ".glb") as PackedScene).instantiate(); add_child(n); ap = n.find_children("*", "AnimationPlayer", true, false)[0]
@@ -30,7 +30,7 @@ func _roda() -> void:
 				InkMaterials.ajusta(mt, "alto", m.get_aabb().size.y)
 		n.global_position = c; n.rotation.y = deg_to_rad(float(p[3]) if p.size() > 3 else 25.0); if not ap.has_animation(p[1]): print("sem movimento ", q, " ", ap.get_animation_list()); n.free(); continue
 		ap.play(p[1], 0.0); ap.seek(float(p[2]), true); ap.pause(); Game.cam.cena(c + Vector3(0, alto * 0.5, alto * 1.5), c + Vector3(0, alto * 0.46, 0), 0.0, 40.0)
-		if p.size() > 5 and n is SculptorBoss: var rc: Vector3 = n.osso("head") + Vector3(0, 0.15, 0); Game.cam.cena(rc + Vector3(0, 0.02, 0.95), rc, 0.0, 40.0)
+		if p.size() > 5 and p[5] != "av" and n is SculptorBoss: var rc: Vector3 = n.osso("head") + Vector3(0, 0.15, 0); Game.cam.cena(rc + Vector3(0, 0.02, 0.95), rc, 0.0, 40.0)
 		if p.size() > 5 and n is Villager: n._poe_cara(p[5].get_slice("+", 0), p[5].get_slice("+", 1) if "+" in p[5] else ""); var ro: Vector3 = (n.skel.global_transform * n.skel.get_bone_global_pose(n.skel.find_bone("head"))).origin + Vector3(0, 0.12, 0); Game.cam.cena(ro + Vector3(0, 0.02, 0.62), ro, 0.0, 40.0)      # de perto, com a cara pedida: pisca, ri, fala_a, fala_b, triste
 		RenderingServer.render_loop_enabled = true; for i in 5: await _quadro()
 		var r := RenderingServer; print("ok %s: %d chamadas, %d triângulos" % [q, r.get_rendering_info(r.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), r.get_rendering_info(r.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME)]); await _foto("%s_%s_%s" % [p[0], p[1], p[2]]); n.queue_free(); await _quadro()

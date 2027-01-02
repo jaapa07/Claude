@@ -24,7 +24,12 @@ def rotula():
 CX=.058
 JU=dict(head=(0,1.975,.015),juba1=(0,1.93,-.09),juba2=(0,1.56,-.17),ombro=(.200,1.840,.035),coto=(.285,1.575,.030),punho=(.368,1.305,.115),dedo=(.382,1.180,.150))
 def prepara():
-    P,N0,U,F,Pw,G,C,h,m,lab,img=rotula(); cor_mao=(np.median(C[np.isin(lab,(DR,DL))],0)*.35+np.median(C[(lab==K_)&(m[:,1]>1.97)],0)*.65)/255; P=Pw.copy(); P[:,0]-=CX; UV=U[F]; NC=N0[F]
+    P,N0,U,F,Pw,G,C,h,m,lab,img=rotula(); cor_mao=(np.median(C[(lab==K_)&(m[:,1]>1.97)],0))/255; P=Pw.copy(); P[:,0]-=CX; UV=U[F]; NC=N0[F]
+    mao_=[]; pinta=np.zeros(img.shape[:2],np.uint8)
+    for l,lb,c in (('R',DR,-1),('L',DL,1)):                    # as mãos do autor, recolhidas: só a ponta dos dedos sai da manga, no tom do rosto
+        f=lab==lb; v,g=np.unique(G[f],return_inverse=True); g=g.reshape(-1,3); q=P[v]; o,b=[np.array(JU[k])*[c,1,1] for k in ('punho','dedo')]; d=uni(b-o); t=(q-o)@d; q=o+(t-.118)[:,None]*d+(q-o-t[:,None]*d)*(.62+.14*ss(.08,.16,t))[:,None]; mao_.append(solda_cantos(q,g,UV[f],normais_de(q,g),{'hand_'+l:np.ones(len(q))},np.full(len(q),.93)))
+        for u in UV[f]: cv2.fillPoly(pinta,[np.round(u*img.shape[1::-1]).astype(np.int32)],1)
+    pinta=cv2.dilate(pinta,np.ones((9,9)))>0; img=img.copy(); ga=(cor_mao*255/np.median(C[np.isin(lab,(DR,DL))],0))[::-1]; img[pinta]=(img[pinta]*ga).clip(0,255).astype(np.uint8)
     fica=~np.isin(lab,(DR,DL)); G,UV,lab,NC=G[fica],UV[fica],lab[fica],NC[fica]
     # cabelo: as mechas que voavam para o lado caem para trás, encostadas nas costas
     from pincel import raster
@@ -62,7 +67,8 @@ def prepara():
     fn=areas(P,G); nv=np.zeros_like(P); [np.add.at(nv,G[lab==K_][:,j],fn[lab==K_]) for j in range(3)]; nn[lab==K_]=uni(nv+1e-15)[G[lab==K_]]
     img=img[...,::-1]; corpo=solda_cantos(P,G[~ca],UV[~ca],nn[~ca],W,ao); pele=cv2.resize(img,(2048,2048),interpolation=cv2.INTER_AREA).astype(np.float32)/255
     frente=(lab[ca]==K_); c3=P[G[ca]].mean(1); esc=np.where(frente&(c3[:,1]>1.94)&(c3[:,2]>.02),2.6,np.where(frente,1.5,1.)); u2,rosto,T,tri,ba=folha_de(img,UV[ca],esc,2048); cabeca=solda_cantos(P,G[ca],u2,nn[ca],W,ao); pos=np.zeros(rosto.shape,np.float32); pos[T]=(P[G[ca][tri[T]]]*ba[T][...,None]).sum(1); eh=np.zeros(T.shape,bool); eh[T]=frente[tri[T]]
-    return dict(corpo=corpo,cabeca=cabeca,pele=pele,rosto=rosto,pos=pos,eh=eh,T=T,mao=cor_mao)
+    import mundo2 as M2; corpo=M2.cola(corpo,*mao_)
+    return dict(corpo=corpo,cabeca=cabeca,pele=pele,rosto=rosto,pos=pos,eh=eh,T=T,mao=mao_)
 def limpa_rosto(d):
     """Os pingos brancos na pele, perto da orelha e da têmpora, e a marca do pó como segunda pintura."""
     r,pos,eh=d['rosto'],d['pos'],d['eh']; h=cv2.cvtColor(r,cv2.COLOR_RGB2HSV); lado=eh&(np.abs(pos[...,0])>.034)&(pos[...,1]>1.95)&(pos[...,1]<2.075)&(pos[...,2]<.135); ruim=lado&~(((h[...,0]<42)|(h[...,0]>335))&(h[...,1]>.16)); ruim=cv2.dilate(ruim.astype(np.uint8),np.ones((9,9)))>0; ruim&=lado; bom=lado&~ruim; a=bom.astype(np.float32); s=0;p=0

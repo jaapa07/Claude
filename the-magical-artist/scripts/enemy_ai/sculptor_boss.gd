@@ -1,6 +1,6 @@
 class_name SculptorBoss
 extends BigBoss
-## Chefe do capítulo 26, o Escultor. Cajado de cinzel e um martelo que para o tempo: três batidas, e na terceira só o Sakray se mexe (scripts/world/still_time.gd).
+## Chefe do capítulo 26, o Escultor. Não usa as mãos: o cajado de cinzel e o martelo voam ao lado dele, movidos pelo olhar. É um martelo que para o tempo: três batidas, e na terceira só o Sakray se mexe (scripts/world/still_time.gd).
 ## Com o tempo andando, a casca de gelo segura quase tudo. No instante parado, cada golpe vira uma marca, e todas acontecem de uma vez quando o tempo volta.
 ## Este arquivo não conhece a sala, os amigos nem a história: quem os junta é scripts/story/sculptor_fight.gd. Assim ele luta em qualquer lugar.
 ## Também é ator nas cenas: SculptorBoss.atriz(...).
@@ -58,10 +58,17 @@ var _soma := 0.0
 func _entra(e: String) -> void:
 	super(e)
 	match e:
-		"golpe": _batidas = 0; if _g.que == "martelo": vel = Vector3.ZERO; Sound.toca("cinzel", -2.0, 0.7)
+		"golpe":
+			_batidas = 0; if _g.que == "martelo": vel = Vector3.ZERO; Sound.toca("cinzel", -2.0, 0.7)
+			elif _g.has("ponto"): _risca_chao(float(_g.de) / _pr())
 		"parou": toca("batida3", 0.0); golpe = ""; vel = Vector3.ZERO
 		"larga": toca("guarda_martelo", 0.25)
 		"tonto": _tira_aviso()
+
+## O anel de tinta no chão mostra onde o cajado vai bater e se fecha na hora do golpe (uma malha só, sem partícula).
+func _risca_chao(seg: float) -> void:
+	var r := _k(float(_g.raio)); var tm := TorusMesh.new(); tm.inner_radius = r - 0.08; tm.outer_radius = r; tm.rings = 32; tm.ring_segments = 4; var a := MeshInstance3D.new(); a.mesh = tm; a.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; var mt := StandardMaterial3D.new(); mt.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; mt.albedo_color = Color("1f6bff"); a.material_override = mt
+	Game.combate.add_child(a); var c := _onde(); c.y = chao() + 0.04; a.global_position = c; a.scale = Vector3(0.35, 0.2, 0.35); var tw := a.create_tween(); tw.tween_property(a, "scale", Vector3(1.0, 0.2, 0.8), seg).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT); tw.tween_property(a, "scale", Vector3(0.05, 0.1, 0.05), 0.12); tw.tween_callback(a.queue_free)
 
 func _ia(dt: float) -> void:
 	_sem_martelo += dt; if _sem_martelo > float(d.cada) and estado in ["espera", "anda"]: _sem_martelo = 0.0; quer = "martelo"                 # o tempo para de tempos em tempos, nunca por sorteio só
@@ -73,10 +80,11 @@ func _ia(dt: float) -> void:
 
 func _golpeia(dt: float) -> void:
 	if _g.que == "martelo": _martela(); return
-	super(dt); if estado != "golpe" or _g.que != "lasca": return
-	var u := t * _pr()
+	super(dt); if estado != "golpe": return
+	var u := t * _pr(); if u < float(_g.de): param("energia", 1.0 + 2.4 * smoothstep(0.0, float(_g.de) * 0.7, u))                  # o brilho do aviso fica aceso até o golpe sair
+	if _g.que != "lasca": return
 	if u >= float(_g.de) and _feito == 0:
-		_feito = 1; var n: int = 3 + fase; var o := osso("cajado") if skel.find_bone("cajado") >= 0 else centro(); o = o.lerp(centro() + Vector3(lado * 0.9, 0.5, 0), 0.5); o.z = 0.2; var a := alvo_centro()
+		_feito = 1; var n: int = 3 + fase; var o := osso("cajado") if skel.find_bone("cajado") >= 0 else centro(); o.y += 0.4; o = o.lerp(centro() + Vector3(lado * 0.9, 0.5, 0), 0.5); o.z = 0.2; var a := alvo_centro()
 		for i in n: IceShard.lanca(o, o + (a - o).normalized().rotated(Vector3(0, 0, 1), (i - (n - 1) * 0.5) * 0.20), ficha.dano * float(_g.dano), 9.0 + fase, self)
 		Sound.toca("racha_mascara", -4.0, 1.5); Game.combate.fx.respingo(o, Vector3(lado, 0.2, 0), 5.0, 14, GELO, 0.12)
 

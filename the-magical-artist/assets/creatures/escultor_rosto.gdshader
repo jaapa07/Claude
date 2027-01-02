@@ -34,6 +34,7 @@ void fragment() {
 	vec3 c = corpo * mix(vec3(0.80, 0.78, 0.90), vec3(1.0), smoothstep(0.16, 0.44, l)) * mix(vec3(0.62, 0.56, 0.74), vec3(1.0), smoothstep(0.45, 0.95, v_ao));
 	c = mix(c, mix(borda.rgb, vec3(0.13, 0.33, 1.0), az), smoothstep(0.78, 0.92, fr) * 0.35);
 	c += mix(veio.rgb, vec3(0.30, 0.70, 1.0), az) * max(t.a - 0.094, 0.0) * 1.104 * acende * energia;
+	c = mix(c, vec3(0.10, 0.52, 1.0), smoothstep(0.115, 0.15, t.a) * acende * clamp((energia - 1.0) * 0.5, 0.0, 1.0) * 0.72);       // no aviso do golpe, o cajado e o martelo ficam azuis
 	if (volume < 1.0) { float ce = texture(ink_tex, vec2(v_wp.x * 0.12, v_wp.y * 2.6)).r; c = mix(c, borda.rgb * mix(0.62, 1.08, smoothstep(0.35, 0.65, ce)), 1.0 - smoothstep(0.15, 0.95, volume + (ce - 0.5) * 0.3)); }
 	c = mix(c, vec3(0.75, 0.95, 1.0), frente * 0.9); if (risca < 1.0) c = mix(c, borda.rgb * 1.25 + 0.10, smoothstep(0.05, 0.0, falta));
 	ALBEDO = mix(c * mix(vec3(0.86, 0.86, 0.88), vec3(0.95), acende), vec3(1.0), flash);
