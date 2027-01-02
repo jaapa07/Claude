@@ -7,6 +7,7 @@ var m: MissionManager
 var _fora: Array[String] = []
 var _leves: Array = []                          # [malha, lod_bias de antes]
 var _n := 0
+var esconde := true                             # nos chefes os amigos ficam onde estão: só as malhas aliviam, e a do chefe não muda
 var _k := 0.3
 
 ## `pecas`: nomes de peças do cenário que ficam atrás de tudo.
@@ -23,8 +24,8 @@ func _beira(z: float) -> float: var c := m.get_viewport().get_camera_3d(); var t
 func _physics_process(_dt: float) -> void:
 	_n += 1; var x := m.get_viewport().get_camera_3d().global_position.x; var lutam := m.find_children("*", "", false, false).filter(func(f: Node) -> bool: return f is FriendFighter).map(func(f: FriendFighter) -> Villager: return f.v)
 	if Game.cena: return
-	for q: String in m.gente: var g: Villager = m.gente[q]; if g.visible and not g in lutam and absf(g.global_position.x - x) > _beira(g.global_position.z): g.visible = false; _fora.append(q)
-	if _n % 3 == 1: for o: Node in Game.combate.inimigos + Game.invocacoes.get_children(): if is_instance_valid(o) and not o.has_meta("leve"): o.set_meta("leve", true); BookShelf.simples(o, _k)
+	if esconde: for q: String in m.gente: var g: Villager = m.gente[q]; if g.visible and not g in lutam and absf(g.global_position.x - x) > _beira(g.global_position.z): g.visible = false; _fora.append(q)
+	if _n % 3 == 1: for o: Node in Game.combate.inimigos + Game.invocacoes.get_children(): if is_instance_valid(o) and not o.has_meta("leve") and not (o is InkEnemy and o.chefe()): o.set_meta("leve", true); BookShelf.simples(o, _k)
 ## Entram pelo lado de onde vieram; quem segue o Sakray chega até ele andando.
 func volta() -> void:
 	var x := m.get_viewport().get_camera_3d().global_position.x; var i := 0

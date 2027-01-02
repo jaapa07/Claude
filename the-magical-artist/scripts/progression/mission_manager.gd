@@ -658,7 +658,7 @@ func _danca_antes(p: Dictionary) -> void:
 	var r: Array = p.roda; await espera(0.9); MimicEnemy.todos_na_roda(bichos.ponto(r[0]), r[1], r[2]); await espera(r[3]); MimicEnemy.todos_lutam()
 
 func _chefe(p: Dictionary) -> void:
-	var a := Vector2(p.arena[0], p.arena[1]); var j := Game.jogador; var feitas := {}; Game.folga = 0.0
+	var a := Vector2(p.arena[0], p.arena[1]); var j := Game.jogador; var feitas := {}; Game.folga = 0.0; var fora: OffStage = OffStage.new(self) if p.has("alivia") else null; if fora: fora.esconde = false; add_child(fora)
 	while is_inside_tree():
 		_arena(a, p.get("dist", 13.0)); var x: float = p.x; var e := Game.combate.cria(p.quem, Vector3(x, Game.nivel.altura(x), p.get("z", 0.0)), {"arena": a}); chefe_e = e
 		if p.has("entrada") and not feitas.has("entrada"): feitas["entrada"] = true; await cena_unica("entrance", p); await sai_cena(0.8)
@@ -674,6 +674,7 @@ func _chefe(p: Dictionary) -> void:
 		await _caiu(a, p, e.ficha.pagina, 1.0 - e.vida / maxf(e.vida_max, 1.0)); _apaga_acesas()
 	Game.dados.marcas.erase(_chave_da_luta())
 	if j.estado == PlayerController.VENCIDO: j.levanta()
+	if fora: fora.volta()
 	_acesas.clear(); Game.hud.chefe(null); em_luta = false; Game.cam.luta = {}; Sound.musica("", 1.6); Game.combate.limpa_orbes(); Game.invocacoes.limpa(); await espera(0.9); _limites()
 
 ## Um respingo fugiu com alguma coisa: ele provoca, corre e cansa. Três toques e devolve.
