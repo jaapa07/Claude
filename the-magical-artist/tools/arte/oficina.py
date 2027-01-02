@@ -11,7 +11,7 @@ from gelo import G, cristal
 def arco():
     """Um arco de gelo de 6,6 m de altura e 7 de vão, com a quina lascada. De frente para quem olha."""
     p = Peca(); g = R_(4); t = np.linspace(0, np.pi, 19)
-    for dz, r in ((0, .46), (.34, .22)): p.tub(G, [(-3.5, 0, dz)] + [(-3.5 * np.cos(a), 3.3 + 3.2 * np.sin(a)**.8, dz) for a in t] + [(3.5, 0, dz)], r, 8, quina=1.6, frente=(0, 0, 1))
+    for dz, r in ((0, .46), (.34, .22)): [p.tub(G, [(s * 3.5 * np.cos(a), 3.3 + 3.2 * np.sin(a)**.8, dz) for a in t[9::-1]] + [(s * 3.5, 0, dz)], r, 8, quina=1.6, frente=(0, 0, 1)) for s in (-1, 1)]      # cada metade desce do alto: num tubo só, a esquerda saía do avesso
     for s in (-1, 1): B(p, G, (s * 3.5, .35, .1), (1.5, .8, 1.5)); B(p, G, (s * 3.5, .95, .1), (1.2, .4, 1.2)); [cristal(p, s * 3.5 + g.uniform(-.8, .8), .8 + g.uniform(-.2, .3), g.uniform(.6, 1.4), g.uniform(.12, .2), int(g.integers(99)), .3) for _ in range(3)]
     p.bola('ouro', (0, 6.5, .42), (.30, .34, .16), 10, 7); [p.tub(G, [(x, 3.3 + 3.2 * np.sqrt(max(1 - (x / 3.5)**2, 0)) - .3, .1), (x + .03, 3.3 + 3.2 * np.sqrt(max(1 - (x / 3.5)**2, 0)) - .3 - h, .1)], [.11, .01], 6, frente=(0, 0, 1)) for x, h in ((-2.2, .9), (-1.1, .6), (.9, 1.1), (1.9, .7))]; return p
 

@@ -259,8 +259,8 @@ func _rostos(esc: Color) -> void:
 func _diario(esc: Color) -> void:
 	_txt(_esq, "Artefatos", Vector2(62, 108), 30, Color("8c2f22"), "titulo")
 	for k in 5:
-		var ok: bool = k < Game.dados.artefatos.size(); _esq.add_child(UiKit.figura(UiKit.icone("gota"), Rect2(66 + k * 78, 152, 56, 56), [Color("2060ff"), UiKit.VERMELHO, UiKit.OURO, Color("2f9e6a"), Color("8a4be0")][k] if ok else Color(0.55, 0.52, 0.48, 0.45)))
-	_txt(_esq, "Azul Primeiro" if not Game.dados.artefatos.is_empty() else "Cinco cores, em cinco mundos.", Vector2(62, 214), 24, esc, "historia"); _lista(_esq, "Vestígios", Vector2(62, 268), Game.dados.vestigios.map(Game.missoes.texto_do_vestigio), "As folhas dela ficaram pelo caminho. Olhe em volta.", esc); _lista(_dir, "Lembranças", Vector2(46, 40), Game.dados.memorias, "Cada imagem capturada guarda uma lembrança.", esc)
+		var ok: bool = k < Game.dados.artefatos.size(); _esq.add_child(UiKit.figura(UiKit.icone("gota"), Rect2(66 + k * 78, 152, 56, 56), [Color("2060ff"), UiKit.OURO, UiKit.VERMELHO, Color("241a38"), Color("f4ecd8")][k] if ok else Color(0.55, 0.52, 0.48, 0.45)))
+	_txt(_esq, String(Game.dados.artefatos[-1]) if not Game.dados.artefatos.is_empty() else "Cinco cores, em cinco mundos.", Vector2(62, 214), 24, esc, "historia"); _lista(_esq, "Vestígios", Vector2(62, 268), Game.dados.vestigios.map(Game.missoes.texto_do_vestigio), "As folhas dela ficaram pelo caminho. Olhe em volta.", esc); _lista(_dir, "Lembranças", Vector2(46, 40), Game.dados.memorias, "Cada imagem capturada guarda uma lembrança.", esc)
 
 func _lista(pai: Control, titulo: String, p: Vector2, l: Array, vazio: String, esc: Color) -> void:
 	_txt(pai, titulo, p, 30, Color("8c2f22"), "titulo"); var y := p.y + 50

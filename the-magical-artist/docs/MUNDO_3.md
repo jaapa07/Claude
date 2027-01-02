@@ -41,6 +41,12 @@ Plano dos capítulos 19 a 27. A base é `docs/ROTEIRO.md`; aqui está o que se f
 - **Monge de Gelo** (21): pesado, só cai com golpe carregado ou com som.
 - **Moldura** (23): um quadro que anda e prende o último golpe do jogador numa pintura; quebrar a pintura devolve o golpe.
 
+## O que o 27 deixou pronto
+- **Degelo** (`scripts/world/thaw.gd`, `ice_floe.gd`): água que sobe e desce, placas firmes e finas, balsa, poças, enxurrada, blocos que caem. Quem vem junto salta as placas sozinho.
+- **A água** (`assets/environments/gelo/degelo.gdshader`): também é mar congelado (`preso`) e mar de tinta (`tinta`), pronta para a abertura do 28.
+- **Gente que acorda** (`Thaw.acorda`): a cor e o movimento voltam de onde pararam.
+- **O fim:** Sakray afunda sozinho na tinta, no cais ao lado do farol, depois de soltar a mão de {mapeiro}: "Desenha o caminho até lá embaixo." Os cinco amigos ficam em cima.
+
 ## O que o 26 deixou pronto
 - **Instante parado** (`scripts/world/still_time.gd`): `StillTime.para(segundos)` congela inimigos, orbes, páginas, amigos e a neve; os golpes dados nesse tempo acontecem de uma vez na volta. Serve a qualquer luta, e é o poder do Escultor no mundo 5.
 - **O Escultor** (`scripts/enemy_ai/sculptor_boss.gd`): a luta, sem depender da sala nem dos amigos, e ator nas cenas: `SculptorBoss.atriz(...)`. O palco do capítulo está em `scripts/story/sculptor_fight.gd`.
@@ -101,7 +107,7 @@ Kits da vila, do navio e do mar com **neve por sombreador** (`mundo_neve.gdshade
 | O Escultor | `assets/creatures/escultor.glb`, 2,25 m; o pó do nariz é `escultor_po.glb` | 16.100 | 30, com as três batidas, `tonto`, `devolve` e os do mundo 5: `fios` e `puxado` | `tools/arte/mundo3.py` |
 | O Reflexo | `assets/creatures/reflexo.glb`, 2,3 m sem os chifres (viseira no osso `visor`) | 8.679 | 10: parado, anda, corte, desce, estocada, tonto, dano, entra, visor, morre | `tools/arte/mundo3.py` |
 
-**Situação:** os capítulos 19 a 24 estão abertos para quem joga. O 26 está inteiro e escondido (`"rascunho": true`); o 25 também (`docs/capitulos/25_o_castelo_de_espelhos.md`), e o 27 ainda não começou. O modelo do Escultor já está no jogo.
+**Situação:** os capítulos 19 a 24 estão abertos para quem joga. O 26 está inteiro e escondido (`"rascunho": true`); o 25 (`docs/capitulos/25_o_castelo_de_espelhos.md`) e o 27 (`docs/capitulos/27_degelo.md`) também. O mundo 3 está inteiro. O modelo do Escultor já está no jogo.
 
 ## Para o autor rever
 Escolhas feitas para não parar. Todas são fáceis de trocar: nomes em `data/elenco.json`, falas no gerador do capítulo, desenhos guardados.
@@ -152,6 +158,14 @@ Escolhas feitas para não parar. Todas são fáceis de trocar: nomes em `data/el
 | O fio roxo (26) | escorrega do pulso dele e vai embora; ele nunca o tinha visto | Sakray guarda o fio |
 | O Escultor depois da luta (26) | fica e segura a escada enquanto o gelo derrete | desce com o grupo para a praça |
 | O bigode do {dylan} (26) | fica até o fim da escada | some assim que o tempo volta |
+| Onde estava o Vermelho Primeiro (27) | no fundo da xícara do neto, que a {avo} continuou servindo | guardado no castelo |
+| O nome do neto (27) | {neto}, dito pela primeira vez na casa de chá | ela nunca diz o nome |
+| O neto (27) | é de gelo mesmo, e vira neve quando ela abre os braços | ele era de verdade e acorda |
+| O botão da despedida (27) | um só, "Ficar junto"; quem solta é ela | o jogador solta |
+| A dança da {freya} (27) | o Escultor bate a quarta batida, no tempo, e ajuda a terminar | ninguém interrompe |
+| {mapeiro} (27) | Sakray continua bravo e anda do lado dele mesmo assim | o perdão vem inteiro, no porto |
+| As vinte moedas (27) | compram lenha para um fogo só | ele as joga no mar |
+| Quem cai na tinta (27) | só Sakray, que solta a mão de {mapeiro} e pede que ele desenhe o caminho | os dois caem juntos |
 | Quem vai com ele no 25 | sozinho na primeira missão; os outros seguiram de longe | o grupo inteiro já entra junto |
 | A primeira palavra do Bjorn (25) | "Cheguei.", baixinho | o próprio nome, ou um grito que não derruba nada |
 | O recado no espelho (25) | "Cinco. Que sala cheia. Uma hora alguém sai." | só as três batidas, sem letra |

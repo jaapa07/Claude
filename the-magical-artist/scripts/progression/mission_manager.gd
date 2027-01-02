@@ -122,7 +122,7 @@ func simula(n: int, cap := capitulo) -> Dictionary:
 					elif p.nome == "cape_scrap": d.memorias.append(p.resumo)
 					elif p.nome == "light_lesson": d.especial = true
 					elif p.nome == "blue_house": d.vida_max += 20.0
-					elif p.nome == "first_blue": d.artefatos.append(p.nome_dele)
+					elif p.nome in ["first_blue", "first_red"]: d.artefatos.append(p.nome_dele)
 					elif p.nome == "first_lantern": d.paginas.append("lanterna")
 					elif p.nome == "fox_caught": d.rostos[p.quem] = maxi(int(d.rostos.get(p.quem, 0)), 1)
 					elif p.nome == "learn_page": d.paginas.append(p.pagina); if p.has("na_mao"): na_mao[int(p.na_mao)] = p.pagina

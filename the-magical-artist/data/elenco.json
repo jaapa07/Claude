@@ -33,6 +33,7 @@
 	"tocador": {"nome": "Eskil", "titulo": "Bate o tambor da praça", "cor": "c0442f", "retrato": "tocador", "voz": 0.95},
 	"menina_bola": {"nome": "Ylva", "titulo": "Mira boa, consciência pesada", "cor": "2f8f8a", "retrato": "menina_bola", "voz": 1.65},
 	"avo": {"nome": "Ragna", "titulo": "Pediu para ser a última", "cor": "7f6aa8", "retrato": "avo", "voz": 1.05},
+	"neto": {"nome": "Nilo", "titulo": "Neto da Ragna, falava sem parar", "cor": "7f6aa8", "retrato": "povo", "voz": 1.5},
 	"escultor": {"nome": "O Escultor", "titulo": "Nunca acertou o sorriso", "cor": "6f93d8", "retrato": "escultor", "voz": 0.78},
 	"edvin": {"nome": "Edvin", "titulo": "Nunca acertou o sorriso", "cor": "6f93d8", "retrato": "escultor", "voz": 0.78},
 	"signe": {"nome": "Signe", "titulo": "Queria ver a neve", "cor": "6fb4d8", "retrato": "signe", "voz": 1.15},
