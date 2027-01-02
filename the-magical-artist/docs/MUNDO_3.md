@@ -109,6 +109,17 @@ Kits da vila, do navio e do mar com **neve por sombreador** (`mundo_neve.gdshade
 
 **Situação:** os capítulos 19 a 24 estão abertos para quem joga. O 26 está inteiro e escondido (`"rascunho": true`); o 25 (`docs/capitulos/25_o_castelo_de_espelhos.md`) e o 27 (`docs/capitulos/27_degelo.md`) também. O mundo 3 está inteiro. O modelo do Escultor já está no jogo.
 
+## Ideia do autor: a Freya de tinta, super especial
+
+O autor sugeriu: a Freya em forma de tinta é um **super especial** que o Sakray ganha. Ainda não feito.
+
+Proposta, ainda não aprovada pelo autor:
+- **Quando ganha:** no 27, na missão "A volta inteira", quando ela termina a dança que tinha parado. É o presente dela, e ela continua andando com o grupo.
+- **Como nasce:** o jogador risca uma volta inteira com o pincel, e a Freya se forma da tinta: azul-noite com bordas azul-elétrico, as nove caudas abertas. Nada aparece pronto.
+- **O que faz:** gira uma volta, e as nove caudas batem uma por uma em quem estiver em volta. No fim, a geada prende os inimigos por um instante.
+- **Uso:** mais raro que o especial comum, com a barra cheia duas vezes. Contra chefe, tira bastante vida, mas não o prende.
+- **Peso:** usa o mesmo modelo dela com a tinta por cima, sem textura nova grande.
+
 ## Para o autor rever
 Escolhas feitas para não parar. Todas são fáceis de trocar: nomes em `data/elenco.json`, falas no gerador do capítulo, desenhos guardados.
 
