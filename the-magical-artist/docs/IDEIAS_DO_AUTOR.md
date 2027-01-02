@@ -1,6 +1,6 @@
 # Ideias do autor guardadas
 
-O que o autor pediu para fazer agora: **melhorar o mundo 2 e finalizar o mundo 3**. Depois disso o projeto fica em espera, com as ideias abaixo guardadas para quando ele voltar.
+**O projeto está em espera desde 2 de janeiro de 2027, a pedido do autor.** O mundo 3 foi finalizado e o mundo 2 foi reforçado (mar de baixo, lutas e missões novas em todos os capítulos, `REFORCO_MUNDO_2.md`). As ideias abaixo ficam guardadas para quando ele voltar.
 
 ## Para depois
 
@@ -15,7 +15,13 @@ O que o autor pediu para fazer agora: **melhorar o mundo 2 e finalizar o mundo 3
 - O Leif como vendedor da loja.
 - O primeiro pedaço a fazer do mundo 1 aberto: a shuriken.
 
-## Em andamento, para o autor aprovar
+## Pronto, esperando o autor aprovar
 
-- **Freya raposa** andando com o Sakray depois do 22, e a **Freya de tinta** como super especial (`MUNDO_3.md`).
-- **Mar de baixo maior**, com monstros e pequenas missões de tinta (mundo 2).
+- **Freya raposa** andando com o Sakray depois do 22, e a **Freya de tinta** como super especial (`MUNDO_3.md`). Os modelos e movimentos existem; falta ligar nos capítulos. Perguntas: o visual está aprovado? Focinho mais curto (recomendado)? Luta como raposa (recomendado) ou vira gente? Troca a raposa antiga do 19 e do 20 (recomendado)?
+
+## Por onde recomeçar
+
+1. Ouvir o que o autor achou jogando: calor e travadas no iPhone 13 (11 ao lado do mascarado e 17 nas estantes são os mais pesados), ritmo do tambor do 17, espera da gota certa do 13, clareza do porão do 14 ao sol, dificuldade dos chefes do mundo 3.
+2. Ligar a Freya raposa.
+3. As missões extras do mundo 2, começando por *Três duelos ao pôr do sol* (`REFORCO_MUNDO_2.md`, parte 3).
+4. Mundo 1 aberto, moedas e nanquins. Depois, o mundo 4.
