@@ -3,7 +3,7 @@ extends StoryScene
 ## passo: {rodadas: [{x: [..], certo: i, sai: "sedento"|"respingo"..., voz: [quem, texto]}], vazio: [[quem, texto]...], sussurro: [quem, texto], arena: [a, b], musica, depois}
 
 func _cena(p: Dictionary) -> void:
-	var erros := 0
+	var erros := 0; var leve := QuietGround.na(m, p)
 	for r: Dictionary in p.rodadas:
 		var l: Array = []; for i in (r.x as Array).size(): l.append(_chapeu(float(r.x[i]), 0.35 * (1.0 if i % 2 == 0 else -1.0)))
 		var certo: int = r.certo; var fez := false; var t := 0.0; if r.has("voz"): hud.voz.fala(r.voz[0], r.voz[1])
@@ -19,6 +19,7 @@ func _cena(p: Dictionary) -> void:
 			erros += 1; Sound.toca("riso", -9.0, 1.4); Game.combate.gotas.solta(o + Vector3(0, 0.6, 0.3), 4); var f: Array = p.sussurro if erros == 2 else p.vazio[(erros - 1) % (p.vazio as Array).size()]; hud.voz.ja(f[0], f[1])
 		m.alvo_x = INF; m.convite_extra = ""; hud.oferece(""); for q: Variant in l: if q != null and is_instance_valid(q): _voa(q, 0.6)
 		_descobre(); await m._luta({"arena": p.arena, "ondas": [[[r.sai, r.x[certo], 0.0]]], "musica": p.get("musica", "combate"), "depois": p.get("depois", "deserto"), "dist": 11.6}); await espera(0.5)
+	if leve: leve.acaba()
 
 ## Quem foi puxado sai sem chapéu.
 func _descobre() -> void:

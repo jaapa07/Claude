@@ -8,7 +8,8 @@ var _folga := 2.0
 
 func _cena(p: Dictionary) -> void:
 	_vigia(p); if p.has("dica"): hud.dica("defender", p.dica)
-	await m._luta(p.luta); _fim = true; hud.tira_dica()
+	var leve := QuietGround.na(m, p); await m._luta(p.luta); _fim = true; if leve: leve.acaba()
+	hud.tira_dica()
 
 func _vigia(p: Dictionary) -> void:
 	var tinha := {}
