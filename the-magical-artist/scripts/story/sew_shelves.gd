@@ -9,7 +9,7 @@ var _sel := 1
 var _solto := true
 
 func _cena(p: Dictionary) -> void:
-	_est = BookShelf.todas(p.estantes); var x: float = p.x; m.entra_cena(); cam.cena(Vector3(x, chao(x) + 2.9, 15.0), Vector3(x, chao(x) + 1.3, -3.0), 1.0, 44.0); if p.has("muda"): await m._muda(p.muda)
+	BookShelf.alivia_fundo(); _est = BookShelf.todas(p.estantes); var x: float = p.x; m.entra_cena(); cam.cena(Vector3(x, chao(x) + 2.9, 15.0), Vector3(x, chao(x) + 1.3, -3.0), 1.0, 44.0); if p.has("muda"): await m._muda(p.muda)
 	for e: BookShelf in _est: e.rasgo = _abre(e); Sound.toca("papel", -3.0, 0.6); await espera(0.15)
 	await falas(p.antes); hud.cala(); await m.sai_cena(0.4); await comeca(Vector3(x, chao(x), 0.6), Vector3(x, chao(x), -3)); cam.cena(Vector3(x, chao(x) + 2.9, 15.0), Vector3(x, chao(x) + 1.3, -3.0), 0.6, 44.0); hud.voz.ja(p.escolhe[0], p.escolhe[1]); _mostra(p); hud.dica("atacar", "Direção escolhe, ataque começa a costura"); m.pede = "atacar"
 	while true:

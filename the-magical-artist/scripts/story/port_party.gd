@@ -1,7 +1,8 @@
 extends StoryScene
 ## Arruma a festa do porto (capítulo 17): o Guardião manso e as estantes no fundo, mesmo para quem chega por um jogo salvo. Com `le`, alguém lê o que se salvou primeiro.
-## passo: {estantes, le: {id: falas}, x}
+## passo: {leve: só prepara o fundo; estantes, le: {id: falas}, x}
 func _cena(p: Dictionary) -> void:
+	BookShelf.alivia_fundo(); if p.get("leve", false): return                      # só isso: o fundo leve, antes do chefe
 	var est := BookShelf.todas(p.estantes); load("res://scripts/story/standing_shelves.gd").acha(m); var id: String = Game.dados.estante if Game.dados.estante != "" else "mar"
 	if not p.has("le"):
 		for e: BookShelf in est: if e.rasgo == null: e.rasgo = load("res://scripts/story/sew_shelves.gd")._abre(e); e.rasgo.poe(1.0 if {"mar": 0, "receitas": 1, "desenhos": 2}[id] == est.find(e) else 0.5)
