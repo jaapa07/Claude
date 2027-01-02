@@ -159,7 +159,7 @@ narradora|Ninguém parou. Era barulho _demais_.
 narradora|No meio da confusão, o rei levantou o machado contra uma menina celta. Era a *Nia*.
 nia|Espera! Eu sou a irmã do *Leif*! Eu sou a sua *neta*!|.8
 narradora|O machado parou no *ar*.
-torvald|Você tem os olhos da minha *filha*.|.8
+torvald|Os seus olhos! São iguais aos da minha *filha*!|.8
 narradora|Mas, do outro lado, a rainha não viu nada disso. Ela só viu um menino *nórdico*. E mirou nele.
 nia|Vovó, não! Ele é o meu *irmão*!
 narradora|Tarde demais. A flecha já tinha _saído_. E ia direto no *Leif*.|.9
