@@ -54,15 +54,15 @@ Nenhuma mostra o rosto do Apagador. Sombra que o mostra é vulto sem rosto e sem
 
 **O fio roxo do Coordenador, duas vezes:** no 32 (uma das oito penas do Polvo está amarrada no punho, com nó de luva) e no 36 (o fio sobe da nuca da Cantora e some no alto, no instante em que ela cai). Ninguém comenta a primeira; na segunda, Sigrid vê.
 
-## Aliados do autor: a maga roxa e o espadachim
+## Aliados do autor: Eydis, a maga roxa, e Ronan, o espadachim
 
 Escolha do autor: a maga de vestido roxo e cajado de cristal (`celeste_maga.glb`) e o aventureiro de capa azul e espada (`caio_espadachim.glb`), do repositório glbpack, entram para **ajudar o Sakray**. Os outros guerreiros do glbpack também estão liberados para uso no jogo. O visual fica como o autor fez.
 
 Proposta, ainda não aprovada pelo autor:
-- **A maga** chega no capítulo 29: conhece orbes, e o cristal do cajado ilumina o escuro em volta. Ajuda com luz e proteção.
-- **O espadachim** chega no capítulo 30, à deriva no mar sem margem. Ajuda na luta contra a Serpente, no 31.
+- **Eydis** chega no capítulo 29: conhece orbes, e o cristal do cajado ilumina o escuro em volta. Ajuda com luz e proteção.
+- **Ronan** chega no capítulo 30, à deriva no mar sem margem. Ajuda na luta contra a Serpente, no 31.
 - Voltam em momentos marcados, sem andar com o grupo o tempo todo: no celular, cada personagem a mais pesa.
-- Nomes: o jogo usa nomes nórdicos ou celtas. Faltam os dois, e o autor decide.
+- Nomes aprovados pelo autor: **Eydis** (a maga) e **Ronan** (o espadachim). Não usar em mais ninguém.
 
 ## Monstros novos
 - **Traça** (28): mariposa de papel velho, com olhos pintados nas asas. Come traço: vem na luz e pousa onde a marca está acesa. Ocupada comendo, não vê ninguém. No escuro, voa à toa. *Vence-se assim:* acenda longe, apague perto, bata nela pousada. Depois dela, todo capítulo do mundo 4 pode pedir isca.
