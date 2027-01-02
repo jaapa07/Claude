@@ -74,7 +74,7 @@ class Marca extends Node3D:
 	var _sai := false
 	func _init(nome: String) -> void:
 		var tm := TorusMesh.new(); tm.inner_radius = 0.25; tm.outer_radius = 0.30; tm.rings = 28; tm.ring_segments = 6; _anel.mesh = tm; _anel.rotation.x = PI / 2; _mt.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; _mt.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; _mt.no_depth_test = true; _mt.render_priority = 2; _anel.material_override = _mt; _anel.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(_anel)
-		_nome.text = nome; _nome.font = UiKit.fonte("titulo"); _nome.font_size = 64; _nome.pixel_size = 0.0042; _nome.outline_size = 18; _nome.modulate = Color("fff6dc"); _nome.outline_modulate = Color("1b2450"); _nome.no_depth_test = true; _nome.render_priority = 4; _nome.outline_render_priority = 3; _nome.position = Vector3(0, 0.50, 0.1); add_child(_nome)
+		_nome.text = nome; _nome.font = UiKit.fonte("titulo"); _nome.font_size = 64; _nome.pixel_size = 0.0042; _nome.outline_size = 18; _nome.modulate = Color("fff6dc"); _nome.outline_modulate = Color("1b2450"); _nome.no_depth_test = true; _nome.render_priority = 4; _nome.outline_render_priority = 3; _nome.position = Vector3(0, -0.52, 0.1); add_child(_nome)
 	func _process(dt: float) -> void:
 		if _sai: return
 		_t += dt; var k := 1.22 + 0.07 * sin(_t * 5.0) if viva else 0.82 + (0.22 * absf(sin(_t * 4.0)) if chama else 0.0); _anel.scale = _anel.scale.lerp(Vector3.ONE * k, 1.0 - exp(-dt * 12.0)); _mt.albedo_color = Color("ffd25e") if viva else Color("ffe9b0", 0.95) if chama else Color("8fc4ff", 0.75); _nome.visible = viva

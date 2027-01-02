@@ -239,7 +239,15 @@ func _pede_traco() -> String:
 func lugar(nome: String, linha := "") -> void:
 	for c in _lugar.get_children(): c.queue_free()
 	var s := area.size; var f := UiKit.fonte("titulo"); var w := f.get_string_size(nome, HORIZONTAL_ALIGNMENT_LEFT, -1, 84).x; var y := s.y * 0.30; var b := UiKit.figura(UiKit.tx("placa.png"), Rect2(s.x / 2 - w / 2 - 90, y - 26, w + 210, 190), Color(UiKit.TINTA, 0.80)); b.pivot_offset = Vector2(0, 90); b.scale.x = 0.0; _lugar.add_child(b); var a := UiKit.rotulo(nome, 84, UiKit.PAPEL, "titulo"); a.position = Vector2(s.x / 2 - w / 2, y - 6); a.modulate.a = 0.0; _lugar.add_child(a); var c := UiKit.rotulo(linha, 28, UiKit.CLARO, "historia"); c.size.x = s.x; c.position = Vector2(0, y + 104); c.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; c.modulate.a = 0.0; _lugar.add_child(c); _lugar.modulate.a = 1.0
-	_lugar.position.y = _lugar_desce(); Sound.toca("pincelada"); var tw := create_tween().set_parallel(); tw.tween_property(b, "scale:x", 1.0, 0.55).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT); tw.tween_property(a, "modulate:a", 1.0, 0.5).set_delay(0.30); tw.tween_property(c, "modulate:a", 1.0, 0.5).set_delay(0.65); tw.chain().tween_interval(1.9); tw.chain().tween_property(_lugar, "modulate:a", 0.0, 0.7)
+	_lugar.position.y = _lugar_desce(); Sound.toca("pincelada"); if _lugar_tw: _lugar_tw.kill()
+	_lugar.modulate.a = 1.0; var tw := create_tween().set_parallel(); _lugar_tw = tw; tw.tween_property(b, "scale:x", 1.0, 0.55).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT); tw.tween_property(a, "modulate:a", 1.0, 0.5).set_delay(0.30); tw.tween_property(c, "modulate:a", 1.0, 0.5).set_delay(0.65); tw.chain().tween_interval(1.9); tw.chain().tween_property(_lugar, "modulate:a", 0.0, 0.7)
+
+var _lugar_tw: Tween
+## Vai começar um traço: o nome do lugar dá licença.
+func tira_lugar() -> void:
+	if _lugar.get_child_count() == 0 or _lugar.modulate.a <= 0.0: return
+	if _lugar_tw: _lugar_tw.kill()
+	_lugar_tw = create_tween(); _lugar_tw.tween_property(_lugar, "modulate:a", 0.0, 0.25)
 
 ## O quanto o nome do lugar desce para ficar abaixo de quem fala no alto; com a caixa de fala aberta embaixo, ele dá licença e sobe.
 func _lugar_desce() -> float: return maxf(0.0, lugar_da_voz(850.0).y + voz.position.y + 134.0 - area.size.y * 0.30) if not fala_.visible and (voz.ocupada() or not Game.cena) else 0.0

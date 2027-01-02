@@ -148,6 +148,7 @@ func comeca(n: int) -> void:
 	n = clampi(n, 0, lista().size() - 1); prepara(n); roda(n)
 
 func prepara(n: int) -> void:
+	if Game.invocacoes: Game.invocacoes.visible = true                                    # se a missão recomeçou no meio de um traço
 	if _pedras.is_empty():                                                                # a mobília da história entra uma vez só
 		_pedras_do_rio(); for r: Dictionary in Chapters.antes_no_lugar(capitulo): for p: Array in r.get("portoes", []): _poe_portao(p[0], p[1])
 		for p: Array in roteiro.get("portoes", []): _poe_portao(p[0], p[1])
@@ -274,7 +275,7 @@ func _passo(p: Dictionary) -> void:
 		"uivo": Sound.toca("uivo", -3.0)
 		"chefe": await _chefe(p)
 		"interior": await _interior(p)
-		"muro": _muro = p.get("x", INF); _limites()
+		"muro": _muro = p.get("x", INF); _atras = p.get("atras", _atras); _limites()       # `atras`: daqui não se volta mais (o que ficou lá já afundou)
 		"musica": Sound.musica(p.nome, p.get("seg", 1.6))
 		"pagina": Game.ganha_pagina(p.nome); if p.get("mostra", true): await _em_quadro(Game.hud.conquista.pagina.bind(p.nome))
 		"ganha": _ganha(p)
@@ -460,10 +461,20 @@ func _mergulho(p: Dictionary) -> void:
 	c.pegou.disconnect(conta); alvo_x = INF
 	for q: Array in p.get("leva", []): _muda_gente([q[0], j.global_position.x - lado * float(q[1]), q[2], lado])
 
+## Vai pintar em `p`: quem vem andando com ele sai da frente do traço (quem a história pôs num lugar fica). As páginas somem só enquanto o pincel trabalha.
+func abre_vista(p: Vector3) -> void:
+	Game.hud.tira_lugar(); Game.invocacoes.visible = false; var l := signf(Game.jogador.global_position.x - p.x); if l == 0.0: l = -1.0
+	var k := 0
+	for v: Villager in gente.values():
+		var d := v.global_position.x - p.x; if not v.visible or v._atras <= 0.0 or v._vai_x != INF or absf(d) > 1.5 or absf(v.global_position.y - p.y) > 1.2: continue
+		var x := p.x + (l * (2.7 + 0.8 * k) if d * l > -0.4 else -l * 2.1); if not Game.nivel.buraco_em(x).is_empty() or absf(Game.nivel.altura(x) - v.global_position.y) > 0.5: continue
+		v.corre(x); k += 1
+func fecha_vista() -> void: Game.invocacoes.visible = true
+
 func _pinta_lacuna(g: Node3D) -> void:
 	var luta := em_luta; _pintando = true; Game.hud.oferece(""); entra_cena(); Game.hud.cala(); rito.sozinho = Game.auto
 	if luta: _para_tudo(true)                                                              # no meio da luta, o mundo espera a pincelada
-	await g.pinta(rito); if g.id not in Game.dados.lacunas: Game.dados.lacunas.append(g.id)
+	abre_vista(g.global_position); await g.pinta(rito); fecha_vista(); if g.id not in Game.dados.lacunas: Game.dados.lacunas.append(g.id)
 	if luta: _para_tudo(false); _acesas.append(g.id)
 	_premia(g); await sai_cena(0.5 if luta else 0.8); _pintando = false
 
@@ -533,7 +544,7 @@ func _viu(f: Node3D, abre: bool) -> void:
 	var k: String = ("bau" if f.que == "bau" else "") if abre else "lacre_" + f.que; if k != "" and Game.ajuste.ensina.has(k): Game.ensina(k)
 
 func _abre_fechadura(f: Node3D) -> void:
-	_pintando = true; Game.hud.oferece(""); entra_cena(); Game.hud.cala(); rito.sozinho = Game.auto; Game.combate.gotas.visible = false; var r: Variant = await f.abre_com(rito); Game.combate.gotas.visible = true; var p: String = r.get("id", "") if r is Dictionary else ""
+	_pintando = true; Game.hud.oferece(""); entra_cena(); Game.hud.cala(); rito.sozinho = Game.auto; Game.combate.gotas.visible = false; abre_vista(f.global_position); var r: Variant = await f.abre_com(rito); Game.combate.gotas.visible = true; fecha_vista(); var p: String = r.get("id", "") if r is Dictionary else ""
 	if f.id not in Game.dados.fechaduras: Game.dados.fechaduras.append(f.id)
 	Game.dados.vistas.erase(f.id); if p != "": await _da_premio(p, f.global_position + Vector3(0, 1.1, 0.4))
 	abriu.emit(f.id, p); await sai_cena(0.8); _pintando = false; if explorando: _guarda_aqui()

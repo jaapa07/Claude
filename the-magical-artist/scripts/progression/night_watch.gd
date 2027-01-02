@@ -66,10 +66,11 @@ func quer_azul(p: Vector3) -> bool: var l := ao_alcance(p); return l != null and
 func pinta(l: Node3D) -> void:
 	if convite(l) == "": return
 	var luta := m.em_luta; m._pintando = true; Game.hud.oferece(""); Game.hud.falta(""); m.entra_cena(); Game.hud.cala(); m.rito.sozinho = Game.auto; if luta: m._para_tudo(true)
+	m.abre_vista(l.global_position)                                                       # ninguém entre ele e o traço
 	if l.estado == "quebrada": Game.molhado = 0.0; await l.refaz(m.rito)
 	else: if l.estado == "acesa": l.estado = "apagada"                                      # reavivar é acender de novo
 	if l.estado == "apagada": await l.acende(m.rito)
-	if luta: m._para_tudo(false)
+	m.fecha_vista(); if luta: m._para_tudo(false)
 	await m.sai_cena(0.45 if luta else 0.8); Game.jogador.inv = maxf(Game.jogador.inv, 0.7); m._pintando = false
 
 ## O passo "lampada": {id ou ids, que: "acende" | "refaz" | "apaga" | "quebra"}. Acender e refazer são do jogador; o resto acontece sozinho.

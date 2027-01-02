@@ -140,7 +140,7 @@ func pinta(r: Array) -> void:
 	var leva := func(u: float) -> void:
 		for k in q: var c := k if s > 0.0 else q - 1 - k; var v := clampf(u * (q + 0.35) - k, 0.0, 1.0); est[r[0] + c] = lerpf(de[c], 0.0, smoothstep(0.0, 0.9, v)); azul[r[0] + c] = v
 		_mudou = true
-	await m.rito.conduz("", plano, [l], leva, 0.9); leva.call(1.4)
+	Game.invocacoes.visible = false; await m.rito.conduz("", plano, [l], leva, 0.9); Game.invocacoes.visible = true; leva.call(1.4)
 	for i in range(r[0], r[1] + 1): _fecha(i); est[i] = 0.0; azul[i] = 1.0; Game.combate.fx.onda(Vector3(centro(i), nivel.terreno(centro(i)) + 0.05, 0.4), 1.7, Color("7fd8ff"), 0.6, 0.13)
 	feitos += 1; Sound.toca("completo"); Game.combate.fx.clarao(Vector3(meio, y + 0.5, 0.8), 3.4, 0.4, 1.0, 1.2); m.rito.guarda(); plano.queue_free(); pintou.emit(meio)
 	for e: Variant in parados: if is_instance_valid(e): e.process_mode = Node.PROCESS_MODE_INHERIT
