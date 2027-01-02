@@ -84,6 +84,7 @@ func monta(nome: String) -> void:
 	if dados.has("papel"): papel = PaperFloor.new(); add_child(papel); papel.monta(self, dados.papel)
 	if dados.has("espelho"): espelho = load("res://scripts/world/mirror.gd").new(); add_child(espelho); espelho.monta(self, dados.espelho)
 	if dados.has("degelo"): degelo = load("res://scripts/world/thaw.gd").new(); add_child(degelo); degelo.monta(self, dados.degelo)
+	if dados.has("luar"): RenderingServer.global_shader_parameter_set("luz_cor", Vector4(1.12, 0.84, 0.50, 1.0 - float(dados.luar)))      # quanto o escuro desta fase é mais claro: 0 = como em toda noite
 	if dados.has("breu"): breu = load("res://scripts/world/deep_dark.gd").new(); add_child(breu); breu.monta(self, dados.breu)
 	if dados.has("orbe"): orbe = load("res://scripts/world/past_orb.gd").new(); add_child(orbe); orbe.monta(self, dados.orbe)
 	if dados.has("oficina"): Workshop.new().monta(self, dados.oficina)                # as estátuas e os blocos que caem (capítulo 26)
@@ -126,6 +127,7 @@ var _lua := Vector4(0.62, 0.17, 0.060, 0.0)
 func luz_em(p: Vector3) -> float: return NightLight.em(p)
 func _exit_tree() -> void:
 	NightLight.limpa(); RenderingServer.global_shader_parameter_set("noite", 0.0)
+	if dados.has("luar"): RenderingServer.global_shader_parameter_set("luz_cor", Vector4(1.12, 0.84, 0.50, 1.0))
 	if dados.has("neblina"): FogLight.limpa()
 
 ## A neblina branca do capítulo 3, "mundo por pintar" (só em fases com "neblina" no arquivo): 1 = fechada, 0 = nenhuma. Quem abre pedaços dela é FogLight.

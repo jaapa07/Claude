@@ -10,6 +10,9 @@
 	"lugares": [[-20, "na duna dos dois navios"], [27, "no convés"], [59, "na escada do porão"], [71, "no porão das redes"], [102, "no porão da carga"], [134, "nos beliches"], [151, "no fundo do navio"], [163, "no salão do Capitão"], [196, "no rombo do casco"]],
 	"quedas": ["No escuro, a flecha chega antes de você.", "Levanta. O navio esperou cem anos, espera mais um pouco.", "Acenda primeiro. Lute depois.", "Quando a âncora crava no chão, ele demora a puxar."],
 	"fim": {"frase": "Trinta e um nomes subiram ao convés e viram o sol."},
+	"pedidos": [
+		{"id": "a_ultima_ronda", "x": 148.2, "raio": 1.5, "de": "a_mesa_posta", "vivo": "watch_log", "sempre": true, "convite": "Ler o diário", "objetivo": "Há um diário ao lado da cama pequena", "chama": ["dylan", "Tem um livro ali. A água apagou metade."], "passos": [{"tipo": "cena", "nome": "last_round", "linhas": ["Primeira ronda. Acendi o lampião do meio.", "Contei trinta e um. Todos dormindo.", "O pequeno tem medo do escuro. Deixei luz para ele."], "antes": [["heroi", "É o diário de quem ficava acordado. Faltam três linhas."], ["tinta", "A água levou a letra, não o gesto. Passe o Azul por cima, devagar."]], "depois": [[["dylan", "Estou ouvindo o passo dele. Ele pisa leve, para não acordar ninguém."]], [["sigrid", "Trinta e um. Toda noite, até dar certo."]], [["menina", "Ele deixou a dele. E voltou no escuro."]]], "fim": [["heroi", "Ele só queria que alguém terminasse a ronda."], ["tinta", "Terminou. E o que ele acendeu neste navio não apaga mais."]]}], "premio": {"tinta": 10, "aviso": "Os lampiões da ronda ficam acesos"}, "depois": ["tinta", "Tem um no salão do Capitão. Vai ajudar."]}
+	],
 	"depois": {"x": 200.0, "lado": -1, "porta": 222.0, "gente": [["sigrid", 202.4, -0.6, -1], ["dylan", 204.0, -0.9, -1], ["menina", 205.0, -1.2, -1], ["mapeiro", 206.4, -1.7, -1], ["kellan", 208.4, -1.5, -1]], "objetivo": "Volte ao que ficou fechado (%d)", "acabou": "Volte para o rombo", "sair": "Encerrar", "voz": ["tinta", "O navio está vazio e claro. Bom lugar para abrir o que ficou fechado."], "voz_fim": ["tinta", "Tudo aberto. Até as janelas."]},
 	"missoes": [
 		{"id": "dois_navios", "titulo": "Dois navios iguais", "inicio": {"x": -9.0, "z": 0.4, "lado": 1, "noite": 0.0, "muro": 4.0, "gente": [["kellan", -10.6, -1.4, 1], ["menina", -11.6, -1.1, 1], ["dylan", -12.5, -0.9, 1], ["mapeiro", -13.6, -1.7, 1]]}, "passos": [
@@ -61,8 +64,8 @@
 			{"tipo": "espera", "seg": 0.6},
 			{"tipo": "salvar"}
 		]},
-		{"id": "luz_de_longe", "titulo": "Luz de longe", "inicio": {"x": 60.0, "z": 0.4, "lado": 1, "noite": 1.0, "muro": 84.0, "gente": [["sigrid", 58.6, -0.6, 1], ["dylan", 57.6, -0.9, 1], ["menina", 56.8, -1.2, 1], ["kellan", 55.8, -1.5, 1], ["mapeiro", 55.0, -1.8, 1]]}, "passos": [
-			{"tipo": "noite", "k": 1.0, "seg": 0.6},
+		{"id": "luz_de_longe", "titulo": "Luz de longe", "inicio": {"x": 60.0, "z": 0.4, "lado": 1, "noite": 0.9, "muro": 84.0, "gente": [["sigrid", 58.6, -0.6, 1], ["dylan", 57.6, -0.9, 1], ["menina", 56.8, -1.2, 1], ["kellan", 55.8, -1.5, 1], ["mapeiro", 55.0, -1.8, 1]]}, "passos": [
+			{"tipo": "noite", "k": 0.9, "seg": 0.6},
 			{"tipo": "musica", "nome": "noite", "seg": 1.2},
 			{"tipo": "segue", "quem": "sigrid", "a": 1.5},
 			{"tipo": "segue", "quem": "dylan", "a": 2.5},
@@ -92,7 +95,7 @@
 			{"tipo": "espera", "seg": 0.8},
 			{"tipo": "salvar"}
 		]},
-		{"id": "a_mesa_posta", "titulo": "A mesa posta", "inicio": {"x": 100.0, "z": 0.4, "lado": 1, "noite": 1.0, "muro": 114.0, "lampadas": {"pe_da_escada": "azul", "alto_1": "azul", "alto_2": "azul", "alto_3": "azul"}, "gente": [["sigrid", 98.6, -0.6, 1], ["dylan", 97.6, -0.9, 1], ["menina", 96.8, -1.2, 1], ["kellan", 95.8, -1.5, 1], ["mapeiro", 95.0, -1.8, 1]]}, "passos": [
+		{"id": "a_mesa_posta", "titulo": "A mesa posta", "inicio": {"x": 100.0, "z": 0.4, "lado": 1, "noite": 0.9, "muro": 114.0, "lampadas": {"pe_da_escada": "azul", "alto_1": "azul", "alto_2": "azul", "alto_3": "azul"}, "gente": [["sigrid", 98.6, -0.6, 1], ["dylan", 97.6, -0.9, 1], ["menina", 96.8, -1.2, 1], ["kellan", 95.8, -1.5, 1], ["mapeiro", 95.0, -1.8, 1]]}, "passos": [
 			{"tipo": "segue", "quem": "sigrid", "a": 1.5},
 			{"tipo": "segue", "quem": "dylan", "a": 2.5},
 			{"tipo": "segue", "quem": "menina", "a": 3.4},
@@ -108,7 +111,7 @@
 			{"tipo": "ir", "x": 122.4},
 			{"tipo": "voz", "quem": "mapeiro", "texto": "Caixotes! Cem anos sem dono! Alguém devia cuidar deles!"},
 			{"tipo": "objetivo", "texto": "Acenda a carga"},
-			{"tipo": "jogo", "nome": "bow_lamps", "ids": ["alto_5", "alto_6"], "falas": {"1": ["dylan", "Do outro lado! Três! Não, quatro!"], "2": ["mapeiro", "Só tem corda aqui. Cem anos guardando corda."]}, "luta": {"tipo": "luta", "arena": [121.6, 133.4], "ondas": [[["papel", 131.0, 0.2], ["mancha_viva", 132.0, -0.4]], [["olho", 131.0, -0.6], ["papel", 123.0, 0.3], ["papel", 131.6, 0.1]]], "musica": "noite_luta", "depois": "noite", "dist": 11.4}},
+			{"tipo": "jogo", "nome": "only_lit", "ids": ["alto_5", "alto_8", "alto_6"], "primeiro": "alto_5", "raio": 2.7, "objetivo": "Acenda onde ele está e bata na luz", "luta": {"tipo": "luta", "arena": [121.6, 133.4], "ondas": [[["sopro", 131.4, 0.0]]], "musica": "noite_luta", "depois": "noite", "dist": 11.4}, "falas": {"chega": ["dylan", "Do outro lado! Um só. Ele está puxando o ar."], "sopro": ["sigrid", "Ele veio soprar a luz! Bata agora!"], "susto": ["tinta", "Bem em cima! Na luz ele não escorre."], "engasgo": ["menina", "Engasgou! Bem feito!"], "engoliu": ["tinta", "Ele engole página acesa! Só lampião serve."], "tudo": ["sigrid", "Apagou tudo! Flecha, rápido!"], "fim": ["mapeiro", "Só tem corda aqui. Cem anos guardando corda."]}},
 			{"tipo": "muro", "x": 149.0},
 			{"tipo": "ir", "x": 136.4},
 			{"tipo": "musica", "nome": "triste", "seg": 1.4},
@@ -123,7 +126,7 @@
 			{"tipo": "espera", "seg": 0.4},
 			{"tipo": "salvar"}
 		]},
-		{"id": "o_capitao", "titulo": "O Capitão", "inicio": {"x": 153.0, "z": 0.4, "lado": 1, "noite": 1.0, "muro": 168.0, "gente": [["sigrid", 151.6, -0.6, 1], ["dylan", 150.6, -0.9, 1], ["menina", 149.8, -1.2, 1], ["kellan", 148.8, -1.5, 1], ["mapeiro", 148.0, -1.8, 1]]}, "passos": [
+		{"id": "o_capitao", "titulo": "O Capitão", "inicio": {"x": 153.0, "z": 0.4, "lado": 1, "noite": 0.9, "muro": 168.0, "gente": [["sigrid", 151.6, -0.6, 1], ["dylan", 150.6, -0.9, 1], ["menina", 149.8, -1.2, 1], ["kellan", 148.8, -1.5, 1], ["mapeiro", 148.0, -1.8, 1]]}, "passos": [
 			{"tipo": "segue", "quem": "sigrid", "a": 1.5},
 			{"tipo": "segue", "quem": "dylan", "a": 2.5},
 			{"tipo": "segue", "quem": "menina", "a": 3.4},

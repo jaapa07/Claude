@@ -117,7 +117,7 @@ func _marca_fotos(chave: String) -> void:
 func _foto(nome: String, seg: float) -> void:
 	await get_tree().create_timer(maxf(seg - 0.12, 0.01), true, false, true).timeout; RenderingServer.render_loop_enabled = true
 	await get_tree().create_timer(0.12, true, false, true).timeout; await RenderingServer.frame_post_draw
-	get_viewport().get_texture().get_image().save_png("%s/%s_%04d.png" % [_pasta, nome, roundi(seg * 100)]); RenderingServer.render_loop_enabled = false; _faltam -= 1
+	get_viewport().get_texture().get_image().save_png("%s/%s_%04d.png" % [_pasta, nome, roundi(seg * 100)]); print("    peso %s: %d mil triângulos, %d chamadas" % [nome, Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME) / 1000.0, Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)]); RenderingServer.render_loop_enabled = false; _faltam -= 1
 	if _faltam <= 0: await get_tree().process_frame; _fecha(0)
 
 ## Abre cada tela pedida assim que o jogador tem o comando e fotografa.

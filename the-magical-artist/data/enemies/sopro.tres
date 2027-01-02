@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+[ext_resource type="Script" path="res://scripts/enemy_ai/enemy_data.gd" id="1"]
+[resource]
+script = ExtResource("1")
+nome = "O Sopro do Porão"
+vida = 165.0
+dano = 11.0
+velocidade = 3.0
+raio = 0.72
+alto = 1.55
+escala = 1.75
+tinta = 30.0
+brilho = 20.0
+imagens = 0
+pagina = ""

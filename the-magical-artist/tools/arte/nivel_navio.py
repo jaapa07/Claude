@@ -26,7 +26,7 @@ def navio():
     # ---- 3. do lado de fora, atrás do casco
     P('ds_ossada', 219., -9., 10, 1., y=Y(219., -9.) - .6); P('ds_mastro_vela_c', 215.4, -2.75, 0, 1.); P('rocha_b', 211., -5.4, 40, 1.4)
     f.lacunas = [dict(id='ponte_carga', que='ponte', x=118., esc=1.125, de=115.2, ate=120.8)]
-    f.lampadas = [dict(id='pe_da_escada', x=72.6, z=-2.35), dict(id='beira_do_vao', x=112.9, z=-2.35), dict(id='mesa', x=137.0, z=-2.35)] + [dict(id=i, x=x, z=-1.1, alto=a, raio=r, flecha=True) for i, x, a, r in (('alto_1', 80., 3.5, 4.8), ('alto_2', 89., 3.5, 4.8), ('alto_3', 98.4, 3.5, 4.8), ('alto_4', 107., 3.5, 4.6), ('alto_5', 124.6, 3.5, 4.6), ('alto_6', 131.6, 3.5, 4.4), ('alto_7', 145.4, 3.5, 4.8), ('salao_1', 166.6, 5.0, 5.4), ('salao_2', 174.6, 5.4, 5.4), ('salao_3', 183.4, 5.4, 5.4), ('salao_4', 191.4, 5.0, 5.4))]
+    f.lampadas = [dict(id='pe_da_escada', x=72.6, z=-2.35), dict(id='beira_do_vao', x=112.9, z=-2.35), dict(id='mesa', x=137.0, z=-2.35)] + [dict(id=i, x=x, z=-1.1, alto=a, raio=r, flecha=True) for i, x, a, r in (('alto_1', 80., 3.5, 4.8), ('alto_2', 89., 3.5, 4.8), ('alto_3', 98.4, 3.5, 4.8), ('alto_4', 107., 3.5, 4.6), ('alto_5', 124.6, 3.5, 4.6), ('alto_6', 131.6, 3.5, 4.4), ('alto_8', 128.1, 3.5, 4.4), ('alto_7', 145.4, 3.5, 4.8), ('salao_1', 166.6, 5.0, 5.4), ('salao_2', 174.6, 5.4, 5.4), ('salao_3', 183.4, 5.4, 5.4), ('salao_4', 191.4, 5.0, 5.4))]
     for k, x in (('inicio', -9.), ('conves', 34.), ('porao', 74.), ('salao', 179.), ('fim', 214.)): f.marcos[k] = [x, X(x), 0, 0]
     fora = lambda x, z: abs(z) > 2.7 and (x < 26 or x > 209)
     f.mascaras = lambda x, z: (0 * x + .5, 0 * x, 0 * x); f.semeia(-16, 26, [(-7.5, -2.8), (2.8, 5.)], .13, [5, 11, 11], ['seco', 'seco', 'moita'], (.35, .75), fora); f.semeia(209, FIM, [(-7.5, -2.8), (2.8, 5.)], .13, [5, 11, 11], ['seco', 'seco', 'moita'], (.35, .75), fora)
@@ -37,6 +37,7 @@ def navio():
     d['deserto'] = dict(sombras=[[-10., -4., -2.6, 1.7], [7., 20., -2.6, 1.8], [38.6, 46.4, -2.6, 2.2], [53.6, 58., -2.6, 2.2], [212.6, 218., -2.6, 1.7]], toldos=[], canais=[], tarde=[900, 901])
     B = lambda id, abre, x, yaw=0, **k: dict(dict(id=id, que='bau', abre=abre, x=x, z=-2.2, yaw=yaw, premios=['gota', 'coracao', 'pena']), **k)
     d['fechaduras'] = [B('bau_conves', 'pincel', 30.4, 6, selo='selo_onda'), B('bau_redes', 'escorpiao', 94., -4), B('bau_carga', 'lanterna', 128., 5), B('bau_rombo', 'golem', 210.4, -6)]
+    d['luar'] = 0.5                         # o escuro do porão é mais claro que uma noite comum: o celular pode estar ao sol
     d['sem_sombra'] = ['ds_mastro_vela', 'ds_mastro_vela_b', 'ds_mastro_vela_c', 'ds_ossada', 'nv_nau', 'nv_lampiao']
     json.dump(d, open(arq, 'w'), ensure_ascii=False, separators=(',', ':'))
 if __name__ == '__main__': navio()
