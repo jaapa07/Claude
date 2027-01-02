@@ -7,6 +7,7 @@ var corpo: FestivalBody
 var mov := ""
 var _geada := 1.0
 var _cores := []
+var adornos: Array[ShaderMaterial] = []       # o que veste por cima do corpo (CityWear)
 
 func _init(g: Array) -> void:
 	corpo = FestivalBody.new(g[3], -1, int(g[4]), int(g[5])); add_child(corpo); rotation_degrees.y = float(g[2]); scale = Vector3.ONE * float(g[9]); mov = g[6]; corpo.tinta(0.0); corpo.ganha_rosto(int(g[8]))
@@ -18,6 +19,7 @@ func _init(g: Array) -> void:
 func geada(v: float) -> void:
 	_geada = v; var g := Color("bcd8ee"); var n := ["pano", "estampa", "pele", "cabelo"]; var q := [0.46, 0.40, 0.42, 0.62]
 	for m in corpo.mats: for i in 4: m.set_shader_parameter(n[i], (_cores[i] as Color).lerp(g, q[i] * v))
+	for m in adornos: m.set_shader_parameter("tint", Color.WHITE.lerp(g, 0.6 * v))
 func cabeca() -> Vector3: return corpo.rosto()
 
 func _osso(n: String) -> int: return corpo.skel.find_bone(n + _lado)

@@ -19,6 +19,7 @@ static func monta() -> void:
 			var g := q.duplicate(); g[0] = x + float(q[0]); while g.size() < 12: g.append(0.0)
 			g.append(true); var p := FrozenPerson.new(g); Game.nivel.gelo.add_child(p); p.position = Vector3(g[0], Game.nivel.altura(g[0]) + float(q[11] if q.size() > 11 else 0.0), g[1]); Game.nivel.gelo.gente.append(p); l.append(p)
 			if d.get("cabelo", []).size() >= l.size() and d.cabelo[l.size() - 1] != "": p._cores[3] = Color(d.cabelo[l.size() - 1]); p.geada(1.0)
+		CityWear.veste(l[0], id)
 		if d.get("abraca", false): _abraca(l[0], 1.0); _abraca(l[1], 0.8)
 		var o: Node3D = null; if d.has("objeto"): o = _objeto(d.objeto); Game.nivel.add_child(o); o.global_position = ponto(id, d.objeto.de)
 		cenas[id] = {"gente": l, "objeto": o, "acordada": false}
