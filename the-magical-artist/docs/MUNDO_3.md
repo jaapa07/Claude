@@ -120,6 +120,8 @@ Proposta, ainda não aprovada pelo autor:
 - **Uso:** mais raro que o especial comum, com a barra cheia duas vezes. Contra chefe, tira bastante vida, mas não o prende.
 - **Peso:** usa o mesmo modelo dela com a tinta por cima, sem textura nova grande.
 
+**Ela anda com o Sakray como raposa (ideia do autor).** Depois do 22, a Freya acompanha o grupo em forma de raposa branca e vira gente para conversar e nas cenas. No super especial, a raposa salta, se desfaz em tinta e vira a Freya de nove caudas. A raposa do livro (página "raposa", do 22) continua sendo um desenho, de tinta escura: as duas não podem se confundir.
+
 ## Para o autor rever
 Escolhas feitas para não parar. Todas são fáceis de trocar: nomes em `data/elenco.json`, falas no gerador do capítulo, desenhos guardados.
 
